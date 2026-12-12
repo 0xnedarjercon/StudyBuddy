@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div>
+    <label for="lookback-slider">Lookback Window: <span id="lookback-value">60</span> seconds</label>
+    <input type="range" id="lookback-slider" min="15" max="300" step="15" value="60" />
+  </div>
+
+  <div>
+    <label>Context Preview (Live Transcript):</label>
+    <div id="context-preview">Play a YouTube video with CC enabled to preview captured text...</div>
+  </div>
+
+  <button id="open-sidepanel-btn">Open Study Side Panel</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+    <div>
+    <button id="bind-yt-btn" class="bind-btn">Use Current Tab as YouTube Source</button>
+    <div id="bound-yt-label" class="tab-badge badge-red">
+      <span id="yt-status-dot" class="status-dot"></span>
+      <span id="yt-status-text">Disconnected — No YouTube tab selected</span>
+    </div>
+  </div>
+
+
+  <div>
+    <label for="ai-mode">AI Destination:</label>
+    <select id="ai-mode">
+      <option value="ollama">Local Ollama (localhost:11434)</option>
+      <option value="tab">Browser AI Tab (Gemini / ChatGPT)</option>
+      <option value="api">OpenAI API Key</option>
+    </select>
+  </div>
+
+  <div id="tab-target-section" style="display: none;">
+    <button id="bind-ai-btn" class="bind-btn">Use Current Tab as AI Target</button>
+    <div id="bound-ai-label" class="tab-badge">No AI tab selected yet</div>
+  </div>
+
+  <div id="ollama-section">
+    <label for="ollama-model">Ollama Model Name:</label>
+    <input type="text" id="ollama-model" value="qwen3.5:4b" placeholder="e.g., qwen3.5:4b" />
+    <label style="display: flex; align-items: center; gap: 6px; margin-top: 5px; font-weight: normal; cursor: pointer;">
+      <input type="checkbox" id="enable-thinking" style="width: auto; margin: 0;" />
+      <span>Enable Deep Thinking</span>
+    </label>
+  </div>
+
+  <div id="api-section" style="display: none;">
+    <label for="openai-api-key">OpenAI API Key:</label>
+    <input type="password" id="openai-api-key" autocomplete="off" placeholder="sk-..." />
+    <label for="openai-model" style="margin-top: 5px;">OpenAI Model:</label>
+    <input type="text" id="openai-model" value="gpt-4o-mini" placeholder="e.g., gpt-4o-mini" />
+  </div>
+
+  <div>
+    <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #444;">
+      <span>Lookback: <span id="slider-val">60</span>s</span>
+      <span id="chunk-count" style="color: #666; font-weight: normal;"></span>
+    </div>
+    <input type="range" id="lookback-slider" min="15" max="300" step="15" value="60" />
+  </div>
+
+  <div>
+    <label for="context-box">Transcript Context (Editable):</label>
+    <textarea id="context-box" placeholder="Play YouTube with CC on to see live transcript..."></textarea>
+  </div>
+
+  <div>
+    <label for="question">Your Question:</label>
+    <textarea id="question" placeholder="Ask about this part of the video..."></textarea>
+  </div>
+
+  <button id="ask-btn">Pause Video & Ask AI</button>
+  <div id="quick-prompts">
+    <button type="button" class="quick-prompt-btn" data-prompt="Explain this in more detail.">Explain in more detail</button>
+    <button type="button" class="quick-prompt-btn" data-prompt="Give some examples.">Give some examples</button>
+    <button type="button" class="quick-prompt-btn" data-prompt="Summarize the key points.">Summarize key points</button>
+    <button type="button" class="quick-prompt-btn" data-prompt="Explain this like I'm 12 (ELI12).">Explain like I'm 12 (ELI12)</button>
+  </div>
+  <button id="start-quiz-btn" class="secondary-btn">Start Quiz</button>
+  <div id="status">Ready.</div>
+
+  <div id="quiz-section" style="display: none;">
+    <div id="quiz-progress"></div>
+    <div id="quiz-question"></div>
+    <div id="quiz-options"></div>
+    <div id="quiz-feedback"></div>
+    <button id="quiz-next-btn" style="display: none;">Next Question</button>
+  </div>
+
+  <div id="chat-thread"></div>
+
+  <div id="followup-section">
+    <input type="text" id="followup-input" placeholder="Ask a follow-up question..." />
+    <button id="followup-btn">Send</button>
+  </div>
+
+  <button id="back-to-youtube-btn" style="display: none;">Back to YouTube</button>
+
+  <script src="../vendor/katex/katex.min.js"></script>
+  <script src="../vendor/katex/contrib/auto-render.min.js"></script>
+  <script src="../shared/markdown.js"></script>
+  <script src="sidepanel-chat.js"></script>
+  <script src="sidepanel-youtube.js"></script>
+  <script src="sidepanel.js"></script>
+
+</body>
+</html>
+
