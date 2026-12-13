@@ -1,4 +1,4 @@
-YouTube Free AI Study Companion (Chrome Extension)
+# YouTube Free AI Study Companion (Chrome Extension)
 
 A Chrome Manifest V3 extension that captures live closed captions (CC) from YouTube videos, lets users configure a rolling lookback transcript window in a docked Side Panel, and sends the context + question to Local Ollama (localhost:11434), a bound Browser AI Tab (Gemini or ChatGPT), or the OpenAI API. The browser-tab mode pastes prompts without submitting them.
 
@@ -17,10 +17,12 @@ StudyBuddy/
 │   ├── background/                # MV3 service worker entry point
 │   ├── content/                   # YouTube caption capture content scripts
 │   ├── popup/                     # Browser action popup
-│   ├── sidepanel/                 # Docked side-panel UI and feature modules
+│   ├── sidepanel/                 # Docked side-panel UI, modules, and bundled recommendations
 │   ├── shared/                    # Ollama, OpenAI, tab injection, and Markdown helpers
 │   └── vendor/katex/              # Local offline KaTeX bundle
-├── backend/                       # Optional local FastAPI and debug-log servers
+├── backend/                       # Local FastAPI API and debug logging endpoint
+│   ├── recommendations.json       # Additional server-provided recommendations
+│   └── add_recommendation.py     # Fetch YouTube metadata and add a catalog entry
 ├── docs/                          # Project documentation
 └── logs/                          # Runtime debug log output
 Use code with caution.
@@ -37,7 +39,7 @@ Key Design Decisions & Gotchas (Read Before Modifying)
 3. Browser AI Tab Injection (tab-injector.js):
 	• Gemini's Quill editor ignores direct .innerHTML or .value assignments. Prompts must be inserted using a synthetic ClipboardEvent("paste") with DataTransfer, falling back to document.execCommand("insertText").
 	• Web-tab mode is paste-only. It never clicks Send or dispatches Enter.
-	• Gemini's strict CSP blocks fetch to 127.0.0.1; logs inside tab-injector.js must be relayed via chrome.runtime.sendMessage({ type: "RELAY_LOG", ... }).
+	• Gemini's strict CSP blocks direct local fetches; logs inside tab-injector.js must be relayed via chrome.runtime.sendMessage({ type: "RELAY_LOG", ... }) to the FastAPI server.
 4. KaTeX & Math Formatting:
 	• Reading .innerText directly from Gemini splits math symbols across individual lines. tab-injector.js clones the response node and replaces .katex / .katex-display elements with their <annotation encoding="application/x-tex"> source wrapped in $ ... $ or $$ ... $$.
 	• MV3 CSP blocks external CDNs; KaTeX is bundled locally in extension/vendor/katex/ and invoked via renderMathInElement() in extension/sidepanel/sidepanel-chat.js.
@@ -63,7 +65,7 @@ AI_RESULT
 SWITCH_BACK_TO_YOUTUBE
 	tab-injector.js → background.js	Refocuses ytTabId immediately after submitting prompt in browser AI tab.
 RELAY_LOG
-	tab-injector.js → background.js	Forwards debug logs to http://127.0.0.1:8765/log.
+	tab-injector.js → background.js	Forwards debug logs to http://127.0.0.1:8000/log.
 
 
 Common Extension Tasks
@@ -72,6 +74,50 @@ Common Extension Tasks
 • Change default Ollama model or generation parameters: Edit runOllamaChat() in extension/shared/ollama-service.js.
 • Change the direct OpenAI API model or request format: Edit runOpenAiChat() in extension/shared/openai-service.js.
 • Quiz requests are sent to `POST http://127.0.0.1:8000/api/quiz` with the bound YouTube URL, chapter, and context. The server caches one TSV quiz per video/chapter. The TSV has 7 fields: question, A, B, C, D, correct letter, and explanation.
+• Voice input uses the browser's SpeechRecognition API and inserts the transcript into the question field. It does not submit automatically; review the transcript and click Ask AI. Depending on the browser, audio may be sent to its speech recognition service.
+• Recommendations are bundled in `extension/sidepanel/recommendations.json`, so the core catalog works without the backend. The side panel also loads `GET http://127.0.0.1:8000/api/recommendations` and merges server entries with the bundled catalog, deduplicating folders and videos by ID. When the server is unavailable, the bundled recommendations remain usable. Both files use the recursive `recommendations` tree: folder nodes contain `id`, `title`, optional `youtube_url`, and `children`; video nodes are children with a `url`. Videos can list one or more `playlist_ids`. To add a video to the server catalog, run `python backend/add_recommendation.py "https://www.youtube.com/watch?v=VIDEO_ID" --playlist "Lectures->AI->Stanford CME295 Transformers & LLMs | Autumn 2026"`; add `--playlist-url "https://www.youtube.com/playlist?list=PLAYLIST_ID"` to link the leaf folder to an existing YouTube playlist. To bundle entries for all users of the extension, edit `extension/sidepanel/recommendations.json`. The side panel displays nested folders with a Back button and clickable breadcrumbs; descriptions are not displayed.
+
+Example hierarchy in either recommendations file:
+
+```json
+{
+  "recommendations": [
+    {
+      "id": "lectures",
+      "title": "Lectures",
+      "children": [
+        {
+          "id": "ai",
+          "title": "AI",
+          "children": [
+            {
+              "id": "stanford-cme",
+              "title": "Stanford CME",
+              "youtube_url": "https://www.youtube.com/playlist?list=PLAYLIST_ID",
+              "children": [
+                {
+                  "id": "VIDEO_ID",
+                  "title": "Example lecture",
+                  "url": "https://www.youtube.com/watch?v=VIDEO_ID",
+                  "category": "Lecture",
+                  "description": "Stored in the catalog but not displayed.",
+                  "tags": [],
+                  "playlist_ids": ["stanford-cme"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
 • Modify prompt template: Edit the finalPrompt string construction inside the #ask-btn click handler in extension/sidepanel/sidepanel.js.
 • Context prompts use cached video/chapter identity. Follow-ups send `Context: X Question: Y`; the video, chapter, and context are refreshed only when the video or chapter changes.
 • Update Markdown or LaTeX rendering: Edit extension/shared/markdown.js or the renderMathInElement delimiters in extension/sidepanel/sidepanel-chat.js.
+
+Building the Documentation with Sphinx
+--------------------------------------
+
+Install the documentation dependencies with ``python -m pip install -r requirements-docs.txt``. Run ``python build_docs.py`` to build the Sphinx site into ``docs/_build/html``. Use ``python build_docs.py --strict`` to fail the build when Sphinx reports warnings. The root ``requirements.rst`` file is the Sphinx landing page and links to this guide and the SB, CE, and BS requirements documents.

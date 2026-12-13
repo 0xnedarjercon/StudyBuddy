@@ -5,7 +5,7 @@ Stack & Env
 
 • Chrome Extension (MV3), Vanilla JS/CSS, Local Offline KaTeX (extension/vendor/katex/).
 • Local LLM: Ollama (http://localhost:11434/api/chat, OLLAMA_ORIGINS="*").
-• Debug Logger: Optional HTTP POST http://127.0.0.1:8765/log ({source, message, data}).
+• Debug Logger: FastAPI HTTP POST http://127.0.0.1:8000/log ({source, message, data}); writes to logs/extension_debug.log.
 
 File Map (extension/)
 
@@ -32,7 +32,7 @@ Message Bus (chrome.runtime.sendMessage)
 • AI_STATUS (bg/injector -> sidepanel): {text}.
 • AI_RESULT (bg/injector -> sidepanel): {header, thinking, answer, isFinal}.
 • SWITCH_BACK_TO_YOUTUBE (injector -> background): Activates ytTabId.
-• RELAY_LOG (injector -> background): Bypasses AI tab CSP to log to 127.0.0.1:8765.
+• RELAY_LOG (injector -> background): Bypasses AI tab CSP to log to 127.0.0.1:8000.
 
 Storage Keys (chrome.storage.local)
 
