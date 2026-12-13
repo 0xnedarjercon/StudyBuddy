@@ -1,3 +1,5 @@
+.. _studybuddy-docs:
+
 Project Documentation
 =====================
 
@@ -13,7 +15,7 @@ Welcome to the documentation. Use the table of contents below to navigate throug
    docs/03_requirements-BS
 
 Indices and tables
-==================
+------------------
 
 * :ref:`genindex`
 * :ref:`modindex`
