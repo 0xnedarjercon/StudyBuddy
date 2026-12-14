@@ -2,4 +2,4 @@ extension_debug.log
 docs/_build/
 .venv/
 __pycache__/
-
+*.log

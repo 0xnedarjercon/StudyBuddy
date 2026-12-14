@@ -2,13 +2,17 @@ const chatThread = document.getElementById("chat-thread");
 const followupSection = document.getElementById("followup-section");
 let currentAiBubble = null;
 
-/** implements:REQ-CE-Cht-008 */
+/**
+ * implements:REQ-CE-CHT-008
+ */
 function clearChatThread() {
   chatThread.innerHTML = "";
   currentAiBubble = null;
 }
 
-/** implements:REQ-CE-Cht-008 */
+/**
+ * implements:REQ-CE-CHT-010
+ */
 function appendUserBubble(text) {
   chatThread.style.display = "flex";
   followupSection.style.display = "flex";
@@ -20,7 +24,10 @@ function appendUserBubble(text) {
   currentAiBubble = null;
 }
 
-/** implements:REQ-CE-Cht-008 */
+/**
+ * implements:REQ-CE-CHT-010
+ * implements:REQ-CE-CHT-011
+ */
 function updateOrCreateAiBubble(answerText, thinkingText, isFinal) {
   chatThread.style.display = "flex";
   followupSection.style.display = "flex";

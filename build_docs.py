@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 def main():
-    """implements:REQ-SB-Doc-001"""
+
     parser = argparse.ArgumentParser(
         description="Build the StudyBuddy documentation with Sphinx."
     )

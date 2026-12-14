@@ -11,30 +11,53 @@ needs_types = [
         "prefix": "REQ-",
         "color": "#BFD8D2",
         "style": "node",
-    }
+    },
+    {
+        "directive": "impl",
+        "title": "Implementation",
+        "prefix": "IMPL-",
+        "color": "#CDE8FF",
+        "style": "node",
+    },
+    {
+        "directive": "test",
+        "title": "Test",
+        "prefix": "TEST-",
+        "color": "#F9D5E5",
+        "style": "node",
+    },
 ]
 needs_fields = {
     "priority": {
         "schema": {"type": "string", "enum": ["Must", "H", "M", "L"]},
-        "nullable": False,
+        "nullable": True,
     },
-    "satisfied_by": {"schema": {"type": "string"}, "nullable": False},
-    "verification": {"schema": {"type": "string"}},
     "status": {
         "schema": {
             "type": "string",
-            "enum": ["Implemented", "Not implemented", "Partially implemented"],
+            "enum": ["draft", "open", "in_progress", "implemented", "verified", "deprecated"],
         }
     },
 }
 needs_links = {
-    "satisfies": {
-        "incoming": "is satisfied by",
-        "outgoing": "satisfies",
+    "satisfied_by": {
+        "incoming": "satisfies",
+        "outgoing": "satisfied by",
         "copy": False,
-    }
+    },
+    "verified_by": {
+        "incoming": "verified by",
+        "outgoing": "verified by",
+        "copy": False,
+    },
+    "verifies": {
+        "incoming": "verified by",
+        "outgoing": "verifies",
+        "copy": False,
+    },
 }
-needs_id_regex = r"^REQ-[A-Za-z0-9_-]+$"
+needs_id_regex = r"^((REQ|IMPL|TEST)-[A-Z][A-Z0-9]*-[A-Za-z][A-Za-z0-9]*-[0-9]{3}|IMPL-[A-Za-z0-9_-]+-[A-Za-z_$][A-Za-z0-9_$]*)$"
+
 
 root_doc = "requirements"
 source_suffix = {

@@ -28,7 +28,9 @@ const quizFeedback = document.getElementById("quiz-feedback");
 const quizNextBtn = document.getElementById("quiz-next-btn");
 const playlistBackButton = document.getElementById("playlist-back");
 const playlistBreadcrumb = document.getElementById("playlist-breadcrumb");
-const recommendationSearchInput = document.getElementById("recommendation-search");
+const recommendationSearchInput = document.getElementById(
+  "recommendation-search",
+);
 const recommendationCategorySelect = document.getElementById(
   "recommendation-category",
 );
@@ -75,12 +77,16 @@ const API_PROVIDERS = {
   },
 };
 
-/** implements:REQ-CE-Ais-004 */
+/**
+ * implements:REQ-CE-AIS-004
+ */
 function getApiProviderSettings(provider = apiProviderSelect.value) {
   return API_PROVIDERS[provider] || API_PROVIDERS.openai;
 }
 
-/** implements:REQ-CE-Ais-004 */
+/**
+ * implements:REQ-CE-AIS-004
+ */
 function updateApiProviderUI(keys = {}, models = {}) {
   const provider = apiProviderSelect.value;
   const settings = getApiProviderSettings(provider);
@@ -92,7 +98,7 @@ function updateApiProviderUI(keys = {}, models = {}) {
   apiModelInput.value = models[provider] || settings.model;
 }
 
-/** implements:REQ-CE-Ais-005 */
+/** implements:REQ-CE-AIS-005 */
 function getAiSourceIdentity() {
   if (aiModeSelect.value === "tab") {
     return `tab:${boundAiLabel.dataset.tabId || ""}`;
@@ -103,14 +109,14 @@ function getAiSourceIdentity() {
   return `ollama:${ollamaModelInput.value.trim() || "qwen3.5:4b"}`;
 }
 
-/** implements:REQ-CE-Ais-005 */
+/** implements:REQ-CE-AIS-005 */
 function setAiIndicator(state, message) {
   boundAiLabel.classList.remove("badge-red", "badge-yellow", "badge-green");
   boundAiLabel.classList.add(`badge-${state}`);
   aiStatusText.textContent = message;
 }
 
-/** implements:REQ-CE-Ais-005 */
+/** implements:REQ-CE-AIS-005 */
 async function refreshAiIndicator() {
   if (aiModeSelect.value === "tab") {
     const tabId = boundAiLabel.dataset.tabId;
@@ -122,7 +128,8 @@ async function refreshAiIndicator() {
     try {
       const tab = await chrome.tabs.get(Number(tabId));
       if (sourceIdentity !== getAiSourceIdentity()) return;
-      boundAiLabel.dataset.tabTitle = tab.title || boundAiLabel.dataset.tabTitle;
+      boundAiLabel.dataset.tabTitle =
+        tab.title || boundAiLabel.dataset.tabTitle;
     } catch (error) {
       if (sourceIdentity === getAiSourceIdentity()) {
         setAiIndicator("red", `AI tab disconnected: ${error.message}`);
@@ -153,7 +160,7 @@ async function refreshAiIndicator() {
   const sourceIdentity = getAiSourceIdentity();
   setAiIndicator("yellow", "Checking local Ollama...");
   const controller = new AbortController();
-  const timeout = setTimeout(/** implements:REQ-CE-Ais-005 */ () => controller.abort(), 2000);
+  const timeout = setTimeout(() => controller.abort(), 2000);
   try {
     const response = await fetch("http://localhost:11434/api/tags", {
       signal: controller.signal,
@@ -175,12 +182,12 @@ async function refreshAiIndicator() {
   }
 }
 
-/** implements:REQ-SB-Cht-003 */
+/** implements:REQ-CE-CHT-013 */
 function getSpeechRecognitionConstructor() {
   return window.SpeechRecognition || window.webkitSpeechRecognition;
 }
 
-/** implements:REQ-SB-Cht-003 */
+/** implements:REQ-CE-CHT-013 */
 function setVoiceInputRecording(recording) {
   voiceInputButton.setAttribute("aria-pressed", String(recording));
   voiceInputButton.setAttribute(
@@ -190,17 +197,18 @@ function setVoiceInputRecording(recording) {
   voiceInputLabel.textContent = recording ? "Stop" : "Speak";
 }
 
-/** implements:REQ-SB-Cht-003 */
+/** implements:REQ-CE-CHT-013 */
 function appendVoiceTranscript(transcript) {
   const existingText = questionInput.value;
   const separator = existingText && !/\s$/.test(existingText) ? " " : "";
   questionInput.value = `${existingText}${separator}${transcript}`;
 }
 
-/** implements:REQ-SB-Cht-003 */
+/** implements:REQ-CE-CHT-013 */
 function speechRecognitionErrorMessage(errorCode) {
   const messages = {
-    "not-allowed": "Microphone access was denied. Allow microphone access and try again.",
+    "not-allowed":
+      "Microphone access was denied. Allow microphone access and try again.",
     "service-not-allowed": "The browser speech service is unavailable.",
     "audio-capture": "No microphone was found.",
     "no-speech": "No speech was detected. Try again.",
@@ -209,13 +217,12 @@ function speechRecognitionErrorMessage(errorCode) {
   return messages[errorCode] || `Speech recognition error: ${errorCode}.`;
 }
 
-/** implements:REQ-SB-Cht-003 */
+/** implements:REQ-CE-CHT-013 */
 function startVoiceInput() {
   const SpeechRecognition = getSpeechRecognitionConstructor();
   if (!SpeechRecognition) {
     voiceInputButton.disabled = true;
-    speechStatus.textContent =
-      "Voice input is not supported by this browser.";
+    speechStatus.textContent = "Voice input is not supported by this browser.";
     return;
   }
 
@@ -278,7 +285,7 @@ function startVoiceInput() {
   }
 }
 
-/** implements:REQ-SB-Cht-003 */
+/** implements:REQ-CE-CHT-013 */
 function stopVoiceInput() {
   if (!activeSpeechRecognition) return false;
   voiceInputButton.disabled = true;
@@ -293,7 +300,9 @@ function stopVoiceInput() {
   }
 }
 
-/** implements:REQ-CE-Lib-002 */
+/** IMPL-CE-LIB-001
+ * implements:REQ-CE-LIB-002
+ */
 function normalizeRecommendationCatalog(catalog) {
   if (
     catalog &&
@@ -308,7 +317,7 @@ function normalizeRecommendationCatalog(catalog) {
 
   const playlists = [];
   const videosById = new Map();
-  const visit = /** implements:REQ-CE-Lib-002 */ (node, parentId = null) => {
+  const visit = (node, parentId = null) => {
     if (!node || typeof node !== "object" || Array.isArray(node)) {
       throw new Error("Recommendation nodes must be objects.");
     }
@@ -355,19 +364,21 @@ function normalizeRecommendationCatalog(catalog) {
     if (!Array.isArray(children)) {
       throw new Error(`Children for folder "${node.title}" must be an array.`);
     }
-    children.forEach(/** implements:REQ-CE-Lib-002 */ (child) => visit(child, node.id));
+    children.forEach((child) => visit(child, node.id));
   };
-  catalog.recommendations.forEach(/** implements:REQ-CE-Lib-002 */ (node) => visit(node));
+  catalog.recommendations.forEach((node) => visit(node));
   return { playlists, videos: [...videosById.values()] };
 }
 
-/** implements:REQ-CE-Lib-002 */
+/** IMPL-CE-LIB-001
+ * implements:REQ-CE-LIB-002
+ */
 function mergeRecommendationCatalogs(...catalogs) {
   const playlistsById = new Map();
   const videosById = new Map();
 
-  catalogs.forEach(/** implements:REQ-CE-Lib-002 */ (catalog) => {
-    catalog.playlists.forEach(/** implements:REQ-CE-Lib-002 */ (playlist) => {
+  catalogs.forEach((catalog) => {
+    catalog.playlists.forEach((playlist) => {
       const existing = playlistsById.get(playlist.id);
       if (existing) {
         existing.youtube_url ||= playlist.youtube_url;
@@ -375,7 +386,7 @@ function mergeRecommendationCatalogs(...catalogs) {
         playlistsById.set(playlist.id, { ...playlist });
       }
     });
-    catalog.videos.forEach(/** implements:REQ-CE-Lib-002 */ (video) => {
+    catalog.videos.forEach((video) => {
       const existing = videosById.get(video.id);
       if (existing) {
         existing.playlist_ids = [
@@ -403,17 +414,19 @@ function mergeRecommendationCatalogs(...catalogs) {
   };
 }
 
-/** implements:REQ-CE-Lib-004 */
+/**
+ * implements:REQ-CE-LIB-004
+ */
 function applyRecommendationUpdates(catalog, updates) {
-  const playlists = new Map(catalog.playlists.map(/** implements:REQ-CE-Lib-004 */ (item) => [item.id, item]));
-  const videos = new Map(catalog.videos.map(/** implements:REQ-CE-Lib-004 */ (item) => [item.id, item]));
+  const playlists = new Map(catalog.playlists.map((item) => [item.id, item]));
+  const videos = new Map(catalog.videos.map((item) => [item.id, item]));
 
-  (updates.delete_playlists || []).forEach(/** implements:REQ-CE-Lib-004 */ (id) => playlists.delete(id));
-  (updates.delete_videos || []).forEach(/** implements:REQ-CE-Lib-004 */ (id) => videos.delete(id));
-  (updates.upsert_playlists || []).forEach(/** implements:REQ-CE-Lib-004 */ (item) => 
+  (updates.delete_playlists || []).forEach((id) => playlists.delete(id));
+  (updates.delete_videos || []).forEach((id) => videos.delete(id));
+  (updates.upsert_playlists || []).forEach((item) =>
     playlists.set(item.id, item),
   );
-  (updates.upsert_videos || []).forEach(/** implements:REQ-CE-Lib-004 */ (item) => videos.set(item.id, item));
+  (updates.upsert_videos || []).forEach((item) => videos.set(item.id, item));
 
   return {
     playlists: [...playlists.values()],
@@ -445,9 +458,13 @@ async function cacheContextIdentity(identity) {
   });
 }
 
-/** implements:REQ-CE-Lib-005 */
+/**
+ * implements:REQ-CE-LIB-005
+ */
 function getPlaylistPath(playlistId) {
-  const byId = new Map(recommendationPlaylists.map(/** implements:REQ-CE-Lib-005 */ (playlist) => [playlist.id, playlist]));
+  const byId = new Map(
+    recommendationPlaylists.map((playlist) => [playlist.id, playlist]),
+  );
   const path = [];
   let current = byId.get(playlistId);
 
@@ -458,14 +475,20 @@ function getPlaylistPath(playlistId) {
   return path;
 }
 
-/** implements:REQ-CE-Lib-005 */
+/**
+ * implements:REQ-CE-LIB-005
+ */
 function getDescendantPlaylistIds(playlistId) {
   const descendants = new Set([playlistId]);
   let changed = true;
   while (changed) {
     changed = false;
     for (const playlist of recommendationPlaylists) {
-      if (playlist.parent_id && descendants.has(playlist.parent_id) && !descendants.has(playlist.id)) {
+      if (
+        playlist.parent_id &&
+        descendants.has(playlist.parent_id) &&
+        !descendants.has(playlist.id)
+      ) {
         descendants.add(playlist.id);
         changed = true;
       }
@@ -474,15 +497,18 @@ function getDescendantPlaylistIds(playlistId) {
   return descendants;
 }
 
-/** implements:REQ-CE-Lib-005 */
+/**
+ * renders the folder history
+ * implements:REQ-CE-LIB-005
+ */
 function renderPlaylistBreadcrumb() {
   playlistBreadcrumb.replaceChildren();
-  const addCrumb = /** implements:REQ-CE-Lib-005 */ (label, playlistId) => {
+  const addCrumb = (label, playlistId) => {
     const crumb = document.createElement("button");
     crumb.type = "button";
     crumb.className = "playlist-crumb";
     crumb.textContent = label;
-    crumb.addEventListener("click", /** implements:REQ-CE-Lib-005 */ () => {
+    crumb.addEventListener("click", () => {
       selectedPlaylistId = playlistId;
       recommendationVideosExpanded = false;
       renderRecommendations();
@@ -492,7 +518,7 @@ function renderPlaylistBreadcrumb() {
 
   addCrumb("All videos", null);
   const path = selectedPlaylistId ? getPlaylistPath(selectedPlaylistId) : [];
-  path.forEach(/** implements:REQ-CE-Lib-005 */ (playlist) => {
+  path.forEach((playlist) => {
     const separator = document.createElement("span");
     separator.textContent = "›";
     separator.setAttribute("aria-hidden", "true");
@@ -503,7 +529,9 @@ function renderPlaylistBreadcrumb() {
   playlistBackButton.style.display = selectedPlaylistId ? "block" : "none";
 }
 
-/** implements:REQ-CE-Lib-005 */
+/**
+ * implements:REQ-CE-LIB-005
+ */
 function renderPlaylistFolder(playlist) {
   const button = document.createElement("button");
   button.type = "button";
@@ -515,17 +543,17 @@ function renderPlaylistFolder(playlist) {
 
   const descendants = getDescendantPlaylistIds(playlist.id);
   const childCount = recommendationPlaylists.filter(
-    /** implements:REQ-CE-Lib-005 */ (item) => item.parent_id === playlist.id,
+    (item) => item.parent_id === playlist.id,
   ).length;
-  const videoCount = recommendations.filter(/** implements:REQ-CE-Lib-005 */ (video) => 
-    (video.playlist_ids || []).some(/** implements:REQ-CE-Lib-005 */ (id) => descendants.has(id)),
+  const videoCount = recommendations.filter((video) =>
+    (video.playlist_ids || []).some((id) => descendants.has(id)),
   ).length;
   const meta = document.createElement("span");
   meta.className = "recommendation-meta";
   meta.textContent = `${playlist.youtube_url ? "YouTube playlist" : "Folder"} · ${childCount} subfolders · ${videoCount} videos`;
 
   button.append(title, meta);
-  button.addEventListener("click", /** implements:REQ-CE-Lib-005 */ () => {
+  button.addEventListener("click", () => {
     selectedPlaylistId = playlist.id;
     recommendationVideosExpanded = false;
     renderRecommendations();
@@ -533,7 +561,9 @@ function renderPlaylistFolder(playlist) {
   return button;
 }
 
-/** implements:REQ-CE-Lib-001 */
+/**
+ * implements:REQ-CE-LIB-001
+ */
 function renderRecommendationVideo(video, searching) {
   const button = document.createElement("button");
   button.type = "button";
@@ -544,7 +574,11 @@ function renderRecommendationVideo(video, searching) {
   title.textContent = video.title;
 
   const playlistNames = (video.playlist_ids || [])
-    .map(/** implements:REQ-CE-Lib-001 */ (id) => getPlaylistPath(id).map(/** implements:REQ-CE-Lib-001 */ (playlist) => playlist.title).join(" › "))
+    .map((id) =>
+      getPlaylistPath(id)
+        .map((playlist) => playlist.title)
+        .join(" › "),
+    )
     .filter(Boolean);
   const meta = document.createElement("span");
   meta.className = "recommendation-meta";
@@ -557,13 +591,12 @@ function renderRecommendationVideo(video, searching) {
     .join(" · ");
 
   button.append(title, meta);
-  button.addEventListener("click", /** implements:REQ-CE-Lib-001 */ () => openRecommendedVideo(video));
+  button.addEventListener("click", () => openRecommendedVideo(video));
   return button;
 }
 
 /**
- * implements:REQ-CE-Lib-001
- * implements:REQ-SB-Sug-001
+ * implements:REQ-CE-LIB-001
  */
 function renderRecommendations() {
   const search = recommendationSearchInput.value.trim().toLowerCase();
@@ -578,16 +611,15 @@ function renderRecommendations() {
   const folders = search
     ? []
     : recommendationPlaylists.filter(
-        /** implements:REQ-CE-Lib-001 */ (playlist) => 
-          (playlist.parent_id || null) === selectedPlaylistId,
+        (playlist) => (playlist.parent_id || null) === selectedPlaylistId,
       );
-  folders.forEach(/** implements:REQ-CE-Lib-001 */ (playlist) => 
+  folders.forEach((playlist) =>
     recommendationsList.appendChild(renderPlaylistFolder(playlist)),
   );
 
-  const filteredVideos = recommendations.filter(/** implements:REQ-CE-Lib-001 */ (video) => {
-    const playlistNames = (video.playlist_ids || []).flatMap(/** implements:REQ-CE-Lib-001 */ (id) => 
-      getPlaylistPath(id).map(/** implements:REQ-CE-Lib-001 */ (playlist) => playlist.title),
+  const filteredVideos = recommendations.filter((video) => {
+    const playlistNames = (video.playlist_ids || []).flatMap((id) =>
+      getPlaylistPath(id).map((playlist) => playlist.title),
     );
     const searchable = [
       video.title,
@@ -600,7 +632,7 @@ function renderRecommendations() {
       .toLowerCase();
     const inFolder =
       !visiblePlaylistIds ||
-      (video.playlist_ids || []).some(/** implements:REQ-CE-Lib-001 */ (id) => visiblePlaylistIds.has(id));
+      (video.playlist_ids || []).some((id) => visiblePlaylistIds.has(id));
     const ungroupedAtRoot =
       selectedPlaylistId || search || (video.playlist_ids || []).length === 0;
     return (
@@ -626,10 +658,10 @@ function renderRecommendations() {
     videoList.id = "recommendation-video-list";
     videoList.className = "recommendation-video-list";
     videoList.hidden = !recommendationVideosExpanded;
-    filteredVideos.forEach(/** implements:REQ-CE-Lib-001 */ (video) => 
+    filteredVideos.forEach((video) =>
       videoList.appendChild(renderRecommendationVideo(video, Boolean(search))),
     );
-    videoToggle.addEventListener("click", /** implements:REQ-CE-Lib-001 */ () => {
+    videoToggle.addEventListener("click", () => {
       recommendationVideosExpanded = !recommendationVideosExpanded;
       videoList.hidden = !recommendationVideosExpanded;
       videoToggle.textContent = `${recommendationVideosExpanded ? "Hide" : "Show"} videos (${filteredVideos.length})`;
@@ -647,7 +679,8 @@ function renderRecommendations() {
   } else if (selectedPlaylistId && !search && !category) {
     recommendationStatus.textContent = "This folder is empty.";
   } else if (recommendations.length) {
-    recommendationStatus.textContent = "No videos or folders match these filters.";
+    recommendationStatus.textContent =
+      "No videos or folders match these filters.";
   } else {
     recommendationStatus.textContent =
       "No recommendations yet. Add entries to the extension or server catalog.";
@@ -658,9 +691,11 @@ function renderRecommendations() {
 }
 
 /**
- * implements:REQ-CE-Lib-002
- * implements:REQ-CE-Lib-003
- * implements:REQ-SB-Sug-002
+ * IMPL-CE-LIB-001
+ * implements:REQ-CE-LIB-002
+ * IMPL-CE-LIB-001
+ * implements:REQ-CE-LIB-003
+ * implements:REQ-SB-SUG-002
  */
 async function loadRecommendations() {
   try {
@@ -731,12 +766,14 @@ async function loadRecommendations() {
     );
     recommendations = catalog.videos;
     recommendationPlaylists = catalog.playlists;
-    const categories = [...new Set(recommendations.map(/** implements:REQ-CE-Lib-003 */ (video) => video.category))]
+    const categories = [
+      ...new Set(recommendations.map((video) => video.category)),
+    ]
       .filter(Boolean)
-      .sort(/** implements:REQ-CE-Lib-003 */ (a, b) => a.localeCompare(b));
+      .sort((a, b) => a.localeCompare(b));
     recommendationCategorySelect.replaceChildren(
       new Option("All categories", ""),
-      ...categories.map(/** implements:REQ-CE-Lib-003 */ (category) => new Option(category, category)),
+      ...categories.map((category) => new Option(category, category)),
     );
     renderRecommendations();
   } catch (error) {
@@ -744,20 +781,22 @@ async function loadRecommendations() {
   }
 }
 
-/** implements:REQ-CE-Lib-001 */
+/** IMPL-CE-LIB-001
+ * implements:REQ-CE-LIB-008
+ */
 async function waitForTabLoad(tabId) {
-  await new Promise(/** implements:REQ-CE-Lib-001 */ (resolve, reject) => {
+  await new Promise((resolve, reject) => {
     let timeout;
-    const cleanup = /** implements:REQ-CE-Lib-001 */ () => {
+    const cleanup = () => {
       chrome.tabs.onUpdated.removeListener(onUpdated);
       clearTimeout(timeout);
     };
-    const finish = /** implements:REQ-CE-Lib-001 */ (error) => {
+    const finish = (error) => {
       cleanup();
       if (error) reject(error);
       else resolve();
     };
-    const onUpdated = /** implements:REQ-CE-Lib-001 */ (updatedTabId, changeInfo) => {
+    const onUpdated = (updatedTabId, changeInfo) => {
       if (updatedTabId === tabId && changeInfo.status === "complete") {
         finish();
       }
@@ -765,19 +804,22 @@ async function waitForTabLoad(tabId) {
 
     chrome.tabs.onUpdated.addListener(onUpdated);
     timeout = setTimeout(
-      /** implements:REQ-CE-Lib-001 */ () => finish(new Error("Timed out waiting for the YouTube page to load.")),
+      () =>
+        finish(new Error("Timed out waiting for the YouTube page to load.")),
       30000,
     );
     chrome.tabs
       .get(tabId)
-      .then(/** implements:REQ-CE-Lib-001 */ (tab) => {
+      .then((tab) => {
         if (tab.status === "complete") finish();
       })
       .catch(finish);
   });
 }
 
-/** implements:REQ-CE-Lib-001 */
+/**
+ * implements:REQ-CE-LIB-008
+ */
 async function openRecommendedVideo(video) {
   try {
     const tab = await chrome.tabs.create({ url: video.url, active: true });
@@ -798,7 +840,8 @@ async function openRecommendedVideo(video) {
     if (!ping) throw new Error("Could not attach the YouTube caption reader.");
 
     recommendationStatus.textContent = `YouTube source: ${video.title}`;
-    statusEl.textContent = "Recommended video opened and connected as the source.";
+    statusEl.textContent =
+      "Recommended video opened and connected as the source.";
     refreshContextBox(true);
   } catch (error) {
     recommendationStatus.textContent = `Could not open video: ${error.message}`;
@@ -807,8 +850,8 @@ async function openRecommendedVideo(video) {
 }
 
 /**
- * implements:REQ-CE-Ais-001
- * implements:REQ-CE-Ais-003
+ * implements:REQ-CE-AIS-001
+ * implements:REQ-CE-AIS-003
  * implements:REQ-SB-Gen-002
  */
 function updateModeUI(mode) {
@@ -844,7 +887,9 @@ chrome.storage.local.get(
     "openaiModel",
     "aiConversationSource",
   ],
-  /** implements:REQ-SB-Gen-001 */ (data) => {
+  /** IMPL-SB-GEN-001
+   * implements:REQ-SB-Gen-001
+   */ (data) => {
     if (data.ytTabId) {
       boundYtTabId = data.ytTabId;
       cachedVideoTitle = data.ytTabTitle || "YouTube Video";
@@ -868,8 +913,10 @@ chrome.storage.local.get(
     if (data.ollamaModel) ollamaModelInput.value = data.ollamaModel;
     const apiKeys = { ...(data.apiKeys || {}) };
     const apiModels = { ...(data.apiModels || {}) };
-    if (data.openaiApiKey && !apiKeys.openai) apiKeys.openai = data.openaiApiKey;
-    if (data.openaiModel && !apiModels.openai) apiModels.openai = data.openaiModel;
+    if (data.openaiApiKey && !apiKeys.openai)
+      apiKeys.openai = data.openaiApiKey;
+    if (data.openaiModel && !apiModels.openai)
+      apiModels.openai = data.openaiModel;
     apiProviderSelect.value = API_PROVIDERS[data.apiProvider]
       ? data.apiProvider
       : "openai";
@@ -882,48 +929,69 @@ chrome.storage.local.get(
       slider.value = data.lookbackSeconds;
       sliderVal.textContent = data.lookbackSeconds;
     }
-    aiConversationStarted =
-      data.aiConversationSource === getAiSourceIdentity();
+    aiConversationStarted = data.aiConversationSource === getAiSourceIdentity();
     updateModeUI(mode);
   },
 );
 
 recommendationSearchInput.addEventListener("input", renderRecommendations);
 recommendationCategorySelect.addEventListener("change", renderRecommendations);
-playlistBackButton.addEventListener("click", /** implements:REQ-CE-Lib-001 */ () => {
-  const current = recommendationPlaylists.find(
-    /** implements:REQ-CE-Lib-001 */ (playlist) => playlist.id === selectedPlaylistId,
-  );
-  selectedPlaylistId = current?.parent_id || null;
-  recommendationVideosExpanded = false;
-  renderRecommendations();
-});
-voiceInputButton.addEventListener("click", /** implements:REQ-SB-Cht-003 */ () => {
-  if (activeSpeechRecognition) {
-    stopVoiceInput();
-  } else {
-    startVoiceInput();
-  }
-});
+playlistBackButton.addEventListener(
+  "click",
+  /** IMPL-CE-LIB-001
+   * implements:REQ-CE-LIB-001
+   */ () => {
+    const current = recommendationPlaylists.find(
+      /** IMPL-CE-LIB-001
+       * implements:REQ-CE-LIB-001
+       */ (playlist) => playlist.id === selectedPlaylistId,
+    );
+    selectedPlaylistId = current?.parent_id || null;
+    recommendationVideosExpanded = false;
+    renderRecommendations();
+  },
+);
+voiceInputButton.addEventListener(
+  "click",
+  /** implements:REQ-SB-Cht-003 */ () => {
+    if (activeSpeechRecognition) {
+      stopVoiceInput();
+    } else {
+      startVoiceInput();
+    }
+  },
+);
 if (!getSpeechRecognitionConstructor()) {
   voiceInputButton.disabled = true;
   speechStatus.textContent = "Voice input is not supported by this browser.";
 }
 loadRecommendations();
 
-aiModeSelect.addEventListener("change", /** implements:REQ-CE-Ais-001 */ () => {
+/**
+ * Resets the active AI conversation state and saves the newly selected AI mode.
+ *
+ * Implements: REQ-CE-AIS-001
+ */
+function handleAiModeChange() {
   aiConversationStarted = false;
-  chrome.storage.local.set({ aiConversationSource: "" });
-  chrome.storage.local.set({ aiMode: aiModeSelect.value });
+  chrome.storage.local.set({
+    aiConversationSource: "",
+    aiMode: aiModeSelect.value,
+  });
   updateModeUI(aiModeSelect.value);
-});
-ollamaModelInput.addEventListener("input", /** implements:REQ-CE-Ais-003 */ () => 
+}
+
+aiModeSelect.addEventListener("change", handleAiModeChange);
+
+ollamaModelInput.addEventListener("input", () =>
   chrome.storage.local.set({ ollamaModel: ollamaModelInput.value.trim() }),
 );
-thinkingCheckbox.addEventListener("change", /** implements:REQ-CE-Ais-003 */ () => 
+
+thinkingCheckbox.addEventListener("change", () =>
   chrome.storage.local.set({ enableThinking: thinkingCheckbox.checked }),
 );
-apiProviderSelect.addEventListener("change", /** implements:REQ-CE-Ais-004 */ async () => {
+
+apiProviderSelect.addEventListener("change", async () => {
   const { apiKeys = {}, apiModels = {} } = await chrome.storage.local.get([
     "apiKeys",
     "apiModels",
@@ -936,29 +1004,63 @@ apiProviderSelect.addEventListener("change", /** implements:REQ-CE-Ais-004 */ as
   updateApiProviderUI(apiKeys, apiModels);
   refreshAiIndicator();
 });
-apiKeyInput.addEventListener("input", /** implements:REQ-CE-Ais-004 */ async () => {
+/**
+ * Saves the API key for the active provider and refreshes the AI status indicator.
+ *
+ * Implements: REQ-CE-AIS-004
+ *
+ * @returns {Promise<void>}
+ */
+async function handleApiKeyInput() {
   const { apiKeys = {} } = await chrome.storage.local.get("apiKeys");
   apiKeys[apiProviderSelect.value] = apiKeyInput.value.trim();
   await chrome.storage.local.set({ apiKeys });
   refreshAiIndicator();
-});
-apiModelInput.addEventListener("input", /** implements:REQ-CE-Ais-004 */ async () => {
+}
+
+/**
+ * Saves the custom model name for the active provider, resets conversation state, and refreshes the indicator.
+ *
+ * Implements: REQ-CE-AIS-004
+ *
+ * @returns {Promise<void>}
+ */
+async function handleApiModelInput() {
   const { apiModels = {} } = await chrome.storage.local.get("apiModels");
   apiModels[apiProviderSelect.value] = apiModelInput.value.trim();
   aiConversationStarted = false;
   await chrome.storage.local.set({ apiModels, aiConversationSource: "" });
   refreshAiIndicator();
-});
-showApiKeyCheckbox.addEventListener("change", /** implements:REQ-CE-Ais-004 */ () => {
+}
+
+/**
+ * Toggles the API key input field between plain text and masked password visibility.
+ *
+ * Implements: REQ-CE-AIS-004
+ */
+function handleShowApiKeyToggle() {
   apiKeyInput.type = showApiKeyCheckbox.checked ? "text" : "password";
-});
-ollamaModelInput.addEventListener("change", /** implements:REQ-CE-Ais-003 */ () => {
+}
+
+/**
+ * Resets the active AI conversation state and refreshes the indicator when the Ollama model changes.
+ *
+ * Implements: REQ-CE-AIS-003
+ */
+function handleOllamaModelChange() {
   aiConversationStarted = false;
   chrome.storage.local.set({ aiConversationSource: "" });
   refreshAiIndicator();
-});
+}
 
-/** implements:REQ-CE-Vis-001 */
+apiKeyInput.addEventListener("input", handleApiKeyInput);
+apiModelInput.addEventListener("input", handleApiModelInput);
+showApiKeyCheckbox.addEventListener("change", handleShowApiKeyToggle);
+ollamaModelInput.addEventListener("change", handleOllamaModelChange);
+
+/**
+ * implements:REQ-CE-VIS-001
+ */
 async function bindYouTubeTab() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab?.id || !tab.url?.includes("youtube.com")) {
@@ -983,9 +1085,11 @@ async function bindYouTubeTab() {
   refreshContextBox(true);
 }
 
-document.getElementById("bind-yt-btn").addEventListener("click", bindYouTubeTab);
+document
+  .getElementById("bind-yt-btn")
+  .addEventListener("click", bindYouTubeTab);
 
-/** implements:REQ-CE-Ais-002 */
+/** implements:REQ-CE-AIS-002 */
 async function bindAiTab() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab?.id) return;
@@ -1007,8 +1111,8 @@ document.getElementById("bind-ai-btn").addEventListener("click", bindAiTab);
  * implements:REQ-CE-Cht-002
  * implements:REQ-CE-Cht-003
  * implements:REQ-CE-Cht-004
- * implements:REQ-SB-Cht-002
- * implements:REQ-SB-Gen-001
+ * implements:REQ-CE-Cht-008
+
  */
 async function askQuestion() {
   if (activeSpeechRecognition) {
@@ -1033,11 +1137,11 @@ async function askQuestion() {
     mode === "api"
       ? apiModelInput.value.trim() || providerSettings.model
       : ollamaModelInput.value.trim() || "qwen3.5:4b";
-  const { aiTabId, aiTabTitle, apiKeys = {} } = await chrome.storage.local.get([
-    "aiTabId",
-    "aiTabTitle",
-    "apiKeys",
-  ]);
+  const {
+    aiTabId,
+    aiTabTitle,
+    apiKeys = {},
+  } = await chrome.storage.local.get(["aiTabId", "aiTabTitle", "apiKeys"]);
   if (mode === "tab" && !aiTabId)
     return (statusEl.textContent = "Select an AI target tab first.");
   if (mode === "api" && !(apiKeys[provider] || apiKeyInput.value.trim()))
@@ -1098,8 +1202,11 @@ async function askQuestion() {
     if (identityChanged) clearChatThread();
     appendUserBubble(question);
   }
-  navigator.clipboard.writeText(finalPrompt).catch(/** implements:REQ-CE-Cht-002 */ () => {});
-  setAiIndicator("yellow", `Sending to ${mode === "api" ? providerSettings.name : mode === "ollama" ? "Ollama" : aiTabTitle || "AI tab"}...`);
+  navigator.clipboard.writeText(finalPrompt).catch(() => {});
+  setAiIndicator(
+    "yellow",
+    `Sending to ${mode === "api" ? providerSettings.name : mode === "ollama" ? "Ollama" : aiTabTitle || "AI tab"}...`,
+  );
   statusEl.textContent =
     mode === "tab"
       ? "Video paused. Pasting prompt into the AI tab..."
@@ -1119,179 +1226,234 @@ async function askQuestion() {
 
 document.getElementById("ask-btn").addEventListener("click", askQuestion);
 
-/** implements:REQ-SB-Gen-001 */
-function parseQuizText(text) {
-  const cleaned = text
-    .replace(/```(?:text|tsv|csv)?/gi, "")
-    .replace(/```/g, "")
-    .trim();
+/** IMPL-SB-GEN-001
+ * implements:REQ-SB-Gen-001
+ */
+// function parseQuizText(text) {
+//   const cleaned = text
+//     .replace(/```(?:text|tsv|csv)?/gi, "")
+//     .replace(/```/g, "")
+//     .trim();
 
-  return cleaned
-    .split(/\r?\n/)
-    .map(/** implements:REQ-SB-Gen-001 */ (line) => line.trim())
-    .filter(Boolean)
-    .map(/** implements:REQ-SB-Gen-001 */ (line) => line.split("\t"))
-    .filter(/** implements:REQ-SB-Gen-001 */ (fields) => fields.length >= 6)
-    .map(/** implements:REQ-SB-Gen-001 */ (fields) => ({
-      question: fields[0].replace(/^Q\d*[:.)\s-]*/i, "").trim(),
-      options: fields.slice(1, 5).map(/** implements:REQ-SB-Gen-001 */ (option) => option.trim()),
-      answer: fields[5].trim().toUpperCase().replace(/[^A-D]/g, "").slice(0, 1),
-      explanation: fields[6]?.trim() || "",
-    }))
-    .filter(
-      /** implements:REQ-SB-Gen-001 */ (item) => 
-        item.question &&
-        item.options.length === 4 &&
-        item.options.every(Boolean) &&
-        /^[A-D]$/.test(item.answer),
-    );
-}
+//   return cleaned
+//     .split(/\r?\n/)
+//     .map(
+//       /** IMPL-SB-GEN-001
+//        * implements:REQ-SB-Gen-001
+//        */ (line) => line.trim(),
+//     )
+//     .filter(Boolean)
+//     .map(
+//       /** IMPL-SB-GEN-001
+//        * implements:REQ-SB-Gen-001
+//        */ (line) => line.split("\t"),
+//     )
+//     .filter(
+//       /** IMPL-SB-GEN-001
+//        * implements:REQ-SB-Gen-001
+//        */ (fields) => fields.length >= 6,
+//     )
+//     .map(
+//       /** IMPL-SB-GEN-001
+//        * implements:REQ-SB-Gen-001
+//        */ (fields) => ({
+//         question: fields[0].replace(/^Q\d*[:.)\s-]*/i, "").trim(),
+//         options: fields.slice(1, 5).map(
+//           /** IMPL-SB-GEN-001
+//            * implements:REQ-SB-Gen-001
+//            */ (option) => option.trim(),
+//         ),
+//         answer: fields[5]
+//           .trim()
+//           .toUpperCase()
+//           .replace(/[^A-D]/g, "")
+//           .slice(0, 1),
+//         explanation: fields[6]?.trim() || "",
+//       }),
+//     )
+//     .filter(
+//       /** IMPL-SB-GEN-001
+//        * implements:REQ-SB-Gen-001
+//        */ (item) =>
+//         item.question &&
+//         item.options.length === 4 &&
+//         item.options.every(Boolean) &&
+//         /^[A-D]$/.test(item.answer),
+//     );
+// }
 
-/** implements:REQ-SB-Gen-001 */
-function renderQuizQuestion() {
-  quizAnswered = false;
-  quizFeedback.textContent = "";
-  quizNextBtn.style.display = "none";
+/** IMPL-SB-GEN-001
+ * implements:REQ-SB-Gen-001
+ */
+// function renderQuizQuestion() {
+//   quizAnswered = false;
+//   quizFeedback.textContent = "";
+//   quizNextBtn.style.display = "none";
 
-  if (quizIndex >= quizQuestions.length) {
-    quizProgress.textContent = `Quiz complete`;
-    quizQuestion.textContent = `Score: ${quizScore} / ${quizQuestions.length}`;
-    quizOptions.innerHTML =
-      '<button id="quiz-restart-btn" class="secondary-btn">Start Another Quiz</button>';
-    quizFeedback.textContent =
-      quizScore === quizQuestions.length
-        ? "Perfect score!"
-        : "Review the explanations and try again.";
-    document
-      .getElementById("quiz-restart-btn")
-      .addEventListener("click", startQuiz);
-    return;
-  }
+//   if (quizIndex >= quizQuestions.length) {
+//     quizProgress.textContent = `Quiz complete`;
+//     quizQuestion.textContent = `Score: ${quizScore} / ${quizQuestions.length}`;
+//     quizOptions.innerHTML =
+//       '<button id="quiz-restart-btn" class="secondary-btn">Start Another Quiz</button>';
+//     quizFeedback.textContent =
+//       quizScore === quizQuestions.length
+//         ? "Perfect score!"
+//         : "Review the explanations and try again.";
+//     document
+//       .getElementById("quiz-restart-btn")
+//       .addEventListener("click", startQuiz);
+//     return;
+//   }
 
-  const item = quizQuestions[quizIndex];
-  quizProgress.textContent = `Question ${quizIndex + 1} of ${quizQuestions.length}`;
-  quizQuestion.textContent = item.question;
-  quizOptions.innerHTML = "";
+//   const item = quizQuestions[quizIndex];
+//   quizProgress.textContent = `Question ${quizIndex + 1} of ${quizQuestions.length}`;
+//   quizQuestion.textContent = item.question;
+//   quizOptions.innerHTML = "";
 
-  item.options.forEach(/** implements:REQ-SB-Gen-001 */ (option, optionIndex) => {
-    const letter = String.fromCharCode(65 + optionIndex);
-    const label = document.createElement("label");
-    label.className = "quiz-option";
-    label.innerHTML = `<input type="radio" name="quiz-answer" value="${letter}" /><span><strong>${letter})</strong> ${option}</span>`;
-    label.querySelector("input").addEventListener("change", /** implements:REQ-SB-Gen-001 */ () => {
-      if (quizAnswered) return;
-      quizAnswered = true;
-      const correct = letter === item.answer;
-      if (correct) quizScore++;
+//   item.options.forEach(
+//     /** IMPL-SB-GEN-001
+//      * implements:REQ-SB-Gen-001
+//      */ (option, optionIndex) => {
+//       const letter = String.fromCharCode(65 + optionIndex);
+//       const label = document.createElement("label");
+//       label.className = "quiz-option";
+//       label.innerHTML = `<input type="radio" name="quiz-answer" value="${letter}" /><span><strong>${letter})</strong> ${option}</span>`;
+//       label.querySelector("input").addEventListener(
+//         "change",
+//         /** IMPL-SB-GEN-001
+//          * implements:REQ-SB-Gen-001
+//          */ () => {
+//           if (quizAnswered) return;
+//           quizAnswered = true;
+//           const correct = letter === item.answer;
+//           if (correct) quizScore++;
 
-      quizOptions.querySelectorAll(".quiz-option").forEach(/** implements:REQ-SB-Gen-001 */ (optionLabel) => {
-        const radio = optionLabel.querySelector("input");
-        if (radio.value === item.answer) optionLabel.classList.add("correct");
-        if (radio.checked && !correct) optionLabel.classList.add("incorrect");
-        radio.disabled = true;
-      });
+//           quizOptions.querySelectorAll(".quiz-option").forEach(
+//             /** IMPL-SB-GEN-001
+//              * implements:REQ-SB-Gen-001
+//              */ (optionLabel) => {
+//               const radio = optionLabel.querySelector("input");
+//               if (radio.value === item.answer)
+//                 optionLabel.classList.add("correct");
+//               if (radio.checked && !correct)
+//                 optionLabel.classList.add("incorrect");
+//               radio.disabled = true;
+//             },
+//           );
 
-      quizFeedback.textContent = `${correct ? "Correct." : `Incorrect. The answer is ${item.answer}.`}${item.explanation ? ` ${item.explanation}` : ""}`;
-      quizNextBtn.style.display = "block";
-    });
-    quizOptions.appendChild(label);
-  });
-}
+//           quizFeedback.textContent = `${correct ? "Correct." : `Incorrect. The answer is ${item.answer}.`}${item.explanation ? ` ${item.explanation}` : ""}`;
+//           quizNextBtn.style.display = "block";
+//         },
+//       );
+//       quizOptions.appendChild(label);
+//     },
+//   );
+// }
 
-/** implements:REQ-SB-Gen-001 */
-async function startQuiz() {
-  if (!boundYtTabId) {
-    statusEl.textContent = "Connect a YouTube tab first.";
-    return;
-  }
+/** IMPL-SB-GEN-001
+ * implements:REQ-SB-Gen-001
+ */
+// async function startQuiz() {
+//   if (!boundYtTabId) {
+//     statusEl.textContent = "Connect a YouTube tab first.";
+//     return;
+//   }
 
-  const res = await sendMessageWithAutoInject(boundYtTabId, {
-    type: "PAUSE_AND_GET_CONTEXT",
-    lookbackSeconds: Number(slider.value),
-  });
-  if (!res) {
-    statusEl.textContent = "Could not connect to YouTube tab.";
-    return;
-  }
+//   const res = await sendMessageWithAutoInject(boundYtTabId, {
+//     type: "PAUSE_AND_GET_CONTEXT",
+//     lookbackSeconds: Number(slider.value),
+//   });
+//   if (!res) {
+//     statusEl.textContent = "Could not connect to YouTube tab.";
+//     return;
+//   }
 
-  const title = res.title || cachedVideoTitle;
-  const chapter = res.chapter || "No chapter detected";
-  const cleanContext =
-    ((userEditedContext ? contextBox.value : res.cleanText) || "")
-      .replace(/[\r\n]+/g, " ")
-      .replace(/\s+/g, " ")
-      .trim() || "(No captions captured)";
+//   const title = res.title || cachedVideoTitle;
+//   const chapter = res.chapter || "No chapter detected";
+//   const cleanContext =
+//     ((userEditedContext ? contextBox.value : res.cleanText) || "")
+//       .replace(/[\r\n]+/g, " ")
+//       .replace(/\s+/g, " ")
+//       .trim() || "(No captions captured)";
 
-  quizQuestions = [];
-  quizIndex = 0;
-  quizScore = 0;
-  quizSection.style.display = "block";
-  document.getElementById("chat-thread").style.display = "none";
-  document.getElementById("followup-section").style.display = "none";
-  quizProgress.textContent = "Generating quiz...";
-  quizQuestion.textContent = "";
-  quizOptions.innerHTML = "";
-  quizFeedback.textContent = "";
-  statusEl.textContent = "Generating quiz...";
+//   quizQuestions = [];
+//   quizIndex = 0;
+//   quizScore = 0;
+//   quizSection.style.display = "block";
+//   document.getElementById("chat-thread").style.display = "none";
+//   document.getElementById("followup-section").style.display = "none";
+//   quizProgress.textContent = "Generating quiz...";
+//   quizQuestion.textContent = "";
+//   quizOptions.innerHTML = "";
+//   quizFeedback.textContent = "";
+//   statusEl.textContent = "Generating quiz...";
 
-  try {
-    const tab = await chrome.tabs.get(boundYtTabId);
-    const youtubeUrl = tab.url || "";
-    if (!youtubeUrl.includes("youtube.com") && !youtubeUrl.includes("youtu.be")) {
-      quizProgress.textContent = "Could not load quiz";
-      quizQuestion.textContent = "The bound tab does not contain a YouTube URL.";
-      return;
-    }
+//   try {
+//     const tab = await chrome.tabs.get(boundYtTabId);
+//     const youtubeUrl = tab.url || "";
+//     if (
+//       !youtubeUrl.includes("youtube.com") &&
+//       !youtubeUrl.includes("youtu.be")
+//     ) {
+//       quizProgress.textContent = "Could not load quiz";
+//       quizQuestion.textContent =
+//         "The bound tab does not contain a YouTube URL.";
+//       return;
+//     }
 
-    const response = await fetch("http://127.0.0.1:8000/api/quiz", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        youtube_url: youtubeUrl,
-        chapter,
-        context: cleanContext,
-      }),
-    });
+//     const response = await fetch("http://127.0.0.1:8000/api/quiz", {
+//       method: "POST",
+//       headers: { "Content-Type": "application/json" },
+//       body: JSON.stringify({
+//         youtube_url: youtubeUrl,
+//         chapter,
+//         context: cleanContext,
+//       }),
+//     });
 
-    if (!response.ok) {
-      throw new Error(`Quiz server returned HTTP ${response.status}`);
-    }
+//     if (!response.ok) {
+//       throw new Error(`Quiz server returned HTTP ${response.status}`);
+//     }
 
-    const payload = await response.json();
-    quizQuestions = parseQuizText(payload.quiz_tsv || "");
-    if (!quizQuestions.length) {
-      quizProgress.textContent = "Could not load quiz";
-      quizQuestion.textContent =
-        "The server did not return the required TSV quiz format.";
-      quizOptions.innerHTML = "";
-      quizFeedback.textContent = "";
-      return;
-    }
+//     const payload = await response.json();
+//     quizQuestions = parseQuizText(payload.quiz_tsv || "");
+//     if (!quizQuestions.length) {
+//       quizProgress.textContent = "Could not load quiz";
+//       quizQuestion.textContent =
+//         "The server did not return the required TSV quiz format.";
+//       quizOptions.innerHTML = "";
+//       quizFeedback.textContent = "";
+//       return;
+//     }
 
-    quizRequestPending = false;
-    quizIndex = 0;
-    quizScore = 0;
-    statusEl.textContent = payload.cached ? "Quiz loaded." : "Quiz generated.";
-    renderQuizQuestion();
-  } catch (error) {
-    quizRequestPending = false;
-    quizProgress.textContent = "Could not load quiz";
-    quizQuestion.textContent =
-      "Start the local API server on http://127.0.0.1:8000.";
-    quizOptions.innerHTML = "";
-    quizFeedback.textContent = error.message;
-    statusEl.textContent = `Quiz error: ${error.message}`;
-  }
-}
+//     quizRequestPending = false;
+//     quizIndex = 0;
+//     quizScore = 0;
+//     statusEl.textContent = payload.cached ? "Quiz loaded." : "Quiz generated.";
+//     renderQuizQuestion();
+//   } catch (error) {
+//     quizRequestPending = false;
+//     quizProgress.textContent = "Could not load quiz";
+//     quizQuestion.textContent =
+//       "Start the local API server on http://127.0.0.1:8000.";
+//     quizOptions.innerHTML = "";
+//     quizFeedback.textContent = error.message;
+//     statusEl.textContent = `Quiz error: ${error.message}`;
+//   }
+// }
 
 startQuizBtn.addEventListener("click", startQuiz);
 
-quizNextBtn.addEventListener("click", /** implements:REQ-SB-Gen-001 */ () => {
-  quizIndex++;
-  renderQuizQuestion();
-});
+// quizNextBtn.addEventListener(
+//   "click", () => {
+//     quizIndex++;
+//     renderQuizQuestion();
+//   },
+// );
 
-/** implements:REQ-CE-Cht-008 */
+/**
+ * implements:REQ-CE-Cht-010
+ */
 async function sendFollowUp(suggestedPrompt = "") {
   if (aiModeSelect.value === "tab") return;
   const text = suggestedPrompt || followupInput.value.trim();
@@ -1354,7 +1516,10 @@ async function sendFollowUp(suggestedPrompt = "") {
   if (identityChanged) clearChatThread();
   appendUserBubble(text);
   const { apiKeys = {} } = await chrome.storage.local.get("apiKeys");
-  setAiIndicator("yellow", `Sending to ${mode === "api" ? providerSettings.name : "Ollama"}...`);
+  setAiIndicator(
+    "yellow",
+    `Sending to ${mode === "api" ? providerSettings.name : "Ollama"}...`,
+  );
   chrome.runtime.sendMessage({
     type: identityChanged ? "OPEN_AI_WITH_PROMPT" : "FOLLOW_UP_PROMPT",
     mode,
@@ -1367,20 +1532,43 @@ async function sendFollowUp(suggestedPrompt = "") {
 }
 
 document.getElementById("followup-btn").addEventListener("click", sendFollowUp);
-document.querySelectorAll(".quick-prompt-btn").forEach(/** implements:REQ-CE-Cht-008 */ (button) => {
-  button.addEventListener("click", /** implements:REQ-CE-Cht-008 */ () => {
-    questionInput.value = button.dataset.prompt || "";
-    document.getElementById("ask-btn").click();
-  });
-});
-followupInput.addEventListener("keydown", /** implements:REQ-CE-Cht-008 */ (e) => {
-  if (e.key === "Enter") {
-    e.preventDefault();
+
+/**
+ * Populates the main question input with a quick-prompt preset and submits it.
+ *
+ * Implements: REQ-CE-CHT-012
+ *
+ * @param {MouseEvent} event - Click event from a `.quick-prompt-btn` button.
+ */
+function handleQuickPromptClick(event) {
+  const button = event.currentTarget;
+  questionInput.value = button.dataset.prompt || "";
+  document.getElementById("ask-btn").click();
+}
+
+/**
+ * Submits the follow-up message when the user presses Enter inside the follow-up input.
+ *
+ * REQ-CE-CHT-014
+ *
+ * @param {KeyboardEvent} event - Keydown event from `followupInput`.
+ */
+function handleFollowupKeydown(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
     sendFollowUp();
   }
+}
+
+document.querySelectorAll(".quick-prompt-btn").forEach((button) => {
+  button.addEventListener("click", handleQuickPromptClick);
 });
 
-/** implements:REQ-CE-Cht-007 */
+followupInput.addEventListener("keydown", handleFollowupKeydown);
+
+/**
+ * implements:REQ-CE-CHT-007
+ */
 async function returnToYouTube() {
   const { ytTabId } = await chrome.storage.local.get(["ytTabId"]);
   if (!ytTabId) {
@@ -1394,7 +1582,8 @@ async function returnToYouTube() {
     type: "RESUME_VIDEO",
   });
   if (!resumed?.ok) {
-    statusEl.textContent = "Returned to YouTube, but could not resume playback.";
+    statusEl.textContent =
+      "Returned to YouTube, but could not resume playback.";
     return;
   }
   statusEl.textContent = "Returned to YouTube and resumed playback.";
@@ -1402,46 +1591,97 @@ async function returnToYouTube() {
 
 backToYoutubeBtn.addEventListener("click", returnToYouTube);
 
-chrome.runtime.onMessage.addListener(/** implements:REQ-CE-Cht-007 */ (msg) => {
-  if (msg.type === "AI_STATUS") {
-    statusEl.textContent = msg.text;
-    const normalized = (msg.text || "").toLowerCase();
-    if (normalized.includes("error") || normalized.includes("failed") || normalized.includes("could not")) {
-      setAiIndicator("red", msg.text);
-    } else if (normalized.includes("prompt pasted into")) {
-      aiConversationStarted = true;
-      chrome.storage.local.set({ aiConversationSource: getAiSourceIdentity() });
-      setAiIndicator("green", msg.text);
-    } else if (!aiConversationStarted) {
-      setAiIndicator("yellow", msg.text);
-    }
-  }
-  else if (msg.type === "AI_RESULT") {
-    statusEl.textContent = msg.header || "Answer:";
+/**
+ * Updates the UI status label and AI connection badge based on an incoming status message.
+ *
+ * Implements: REQ-CE-AIS-005
+ *
+ * @param {string} statusText - Status text received from the AI worker.
+ */
+function handleAiStatusMessage(statusText) {
+  statusEl.textContent = statusText;
+  const normalized = (statusText || "").toLowerCase();
+
+  if (
+    normalized.includes("error") ||
+    normalized.includes("failed") ||
+    normalized.includes("could not")
+  ) {
+    setAiIndicator("red", statusText);
+  } else if (normalized.includes("prompt pasted into")) {
     aiConversationStarted = true;
-    chrome.storage.local.set({ aiConversationSource: getAiSourceIdentity() });
-    refreshAiIndicator();
-    if (msg.quiz) {
-      if (!msg.isFinal) return;
-      quizRequestPending = false;
-      quizQuestions = parseQuizText(msg.answer || "");
-      if (!quizQuestions.length) {
-        quizProgress.textContent = "Could not load quiz";
-        quizQuestion.textContent =
-          "The AI did not return the required TSV format. Start the quiz again.";
-        quizOptions.innerHTML = "";
-        quizFeedback.textContent = "";
-        return;
-      }
-      quizIndex = 0;
-      quizScore = 0;
-      renderQuizQuestion();
-      return;
-    }
-    updateOrCreateAiBubble(
-      msg.answer || "",
-      msg.thinking || "",
-      Boolean(msg.isFinal),
-    );
+    chrome.storage.local.set({
+      aiConversationSource: getAiSourceIdentity(),
+    });
+    setAiIndicator("green", statusText);
+  } else if (!aiConversationStarted) {
+    setAiIndicator("yellow", statusText);
   }
-});
+}
+
+// /**
+//  * Parses a completed quiz response and renders the first question or an error state.
+//  *
+//  * Implements: REQ-XXX
+//  *
+//  * @param {string} rawAnswer - Raw TSV quiz output from the AI model.
+//  */
+// function handleQuizResult(rawAnswer) {
+//   quizRequestPending = false;
+//   quizQuestions = parseQuizText(rawAnswer || "");
+
+//   if (!quizQuestions.length) {
+//     quizProgress.textContent = "Could not load quiz";
+//     quizQuestion.textContent =
+//       "The AI did not return the required TSV format. Start the quiz again.";
+//     quizOptions.innerHTML = "";
+//     quizFeedback.textContent = "";
+//     return;
+//   }
+
+//   quizIndex = 0;
+//   quizScore = 0;
+//   renderQuizQuestion();
+// }
+
+/**
+ * Processes an incoming AI response message for either quiz mode or chat bubbles.
+ *
+ * mplements: REQ-XXX
+ *
+ * @param {Object} msg - The AI_RESULT runtime message payload.
+ */
+function handleAiResultMessage(msg) {
+  statusEl.textContent = msg.header || "Answer:";
+  aiConversationStarted = true;
+  chrome.storage.local.set({ aiConversationSource: getAiSourceIdentity() });
+  refreshAiIndicator();
+
+  // if (msg.quiz) {
+  //   if (!msg.isFinal) return;
+  //   handleQuizResult(msg.answer || "");
+  //   return;
+  // }
+
+  updateOrCreateAiBubble(
+    msg.answer || "",
+    msg.thinking || "",
+    Boolean(msg.isFinal),
+  );
+}
+
+/**
+ * Routes incoming runtime messages from the AI worker to the sidepanel UI handlers.
+ * implements: REQ-CE-CHT-007
+ * implements: REQ-CE-CHT-008
+ * @param {Object} msg - Incoming extension runtime message.
+ */
+function handleSidepanelRuntimeMessage(msg) {
+  if (msg.type === "AI_STATUS") {
+    handleAiStatusMessage(msg.text);
+  } else if (msg.type === "AI_RESULT") {
+    handleAiResultMessage(msg);
+  }
+}
+
+chrome.runtime.onMessage.addListener(handleSidepanelRuntimeMessage);

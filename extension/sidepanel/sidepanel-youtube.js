@@ -9,14 +9,24 @@ let boundYtTabId = null;
 let cachedVideoTitle = "YouTube Video";
 let userEditedContext = false;
 
-/** implements:REQ-CE-Vis-002 */
+/**
+ * Updates the YouTube connection badge color and status label in the UI.
+ * Implements: REQ-CE-VIS-002: Connect Status
+ *
+ * @param {"red"|"yellow"|"green"} state - Badge color state.
+ * @param {string} message - Status message displayed next to the badge.
+ */
 function setYtIndicator(state, message) {
   boundYtLabel.classList.remove("badge-red", "badge-yellow", "badge-green");
   boundYtLabel.classList.add(`badge-${state}`);
   ytStatusText.textContent = message;
 }
 
-/** implements:REQ-CE-Set-001 */
+/**
+ * Saves the updated lookback slider value and triggers a forced context refresh.
+ *
+ * Implements: REQ-CE-SET-001: Settings Menu
+ */
 function updateLookbackSetting() {
   const secs = Number(slider.value);
   sliderVal.textContent = secs;
@@ -25,21 +35,38 @@ function updateLookbackSetting() {
   refreshContextBox(true);
 }
 
-/** implements:REQ-CE-Set-001 */
+/**
+ * Updates the YouTube connection badge color and status label in the UI.
+ *
+ * Implements: REQ-CE-SET-002: Connect Status
+ *
+ */
 function initializeLookbackSetting() {
   slider.addEventListener("input", updateLookbackSetting);
 }
-
-contextBox.addEventListener("input", /** implements:REQ-CE-Vis-003 */ () => {
-  userEditedContext = true;
-});
-
 initializeLookbackSetting();
 
-/** implements:REQ-CE-Vis-003 */
+/**
+ * implements:REQ-CE-VIS-003: Collect Context
+ */
+contextBox.addEventListener("input", () => {
+  userEditedContext = true;
+});
+/**
+ * implements:REQ-CE-VIS-003: Collect Context
+ * implements:REQ-CE-LIB-008
+ * implements:REQ-CE-CHT-001
+ * implements:REQ-CE-CHT-002
+ * implements:REQ-CE-CHT-003
+ * implements:REQ-CE-CHT-004
+ * implements:REQ-CE-CHT-008
+ * implements:REQ-CE-CHT-010
+ * implements:REQ-CE-CHT-007
+ * implements:REQ-CE-LIB-008
+ */
 async function sendMessageWithAutoInject(tabId, payload) {
-  return new Promise(/** implements:REQ-CE-Vis-003 */ (resolve) => {
-    chrome.tabs.sendMessage(tabId, payload, /** implements:REQ-CE-Vis-003 */ async (res) => {
+  return new Promise((resolve) => {
+    chrome.tabs.sendMessage(tabId, payload, async (res) => {
       if (!chrome.runtime.lastError && res) {
         resolve(res);
         return;
@@ -49,8 +76,8 @@ async function sendMessageWithAutoInject(tabId, payload) {
           target: { tabId },
           files: ["content/content.js"],
         });
-        setTimeout(/** implements:REQ-CE-Vis-003 */ () => {
-          chrome.tabs.sendMessage(tabId, payload, /** implements:REQ-CE-Vis-003 */ (retryRes) => 
+        setTimeout(() => {
+          chrome.tabs.sendMessage(tabId, payload, (retryRes) =>
             resolve(retryRes || null),
           );
         }, 200);
@@ -61,7 +88,9 @@ async function sendMessageWithAutoInject(tabId, payload) {
   });
 }
 
-/** implements:REQ-CE-Vis-003 */
+/**
+ * implements:REQ-CE-VIS-003: Collect Context
+ */
 async function refreshContextBox(force = false) {
   if (!boundYtTabId) {
     setYtIndicator("red", "Disconnected — No YouTube tab selected");
@@ -71,7 +100,7 @@ async function refreshContextBox(force = false) {
   chrome.tabs.sendMessage(
     boundYtTabId,
     { type: "GET_CONTEXT", lookbackSeconds: Number(slider.value) },
-    /** implements:REQ-CE-Vis-003 */ (res) => {
+    (res) => {
       if (chrome.runtime.lastError || !res) {
         setYtIndicator("red", "Disconnected — Refresh or rebind YouTube tab");
         return;
@@ -102,5 +131,4 @@ async function refreshContextBox(force = false) {
     },
   );
 }
-
-setInterval(/** implements:REQ-CE-Vis-003 */ () => refreshContextBox(false), 2000);
+setInterval(() => refreshContextBox(false), 2000);

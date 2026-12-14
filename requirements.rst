@@ -10,9 +10,11 @@ Welcome to the documentation. Use the table of contents below to navigate throug
    :caption: Contents:
 
    docs/README
-   docs/01_requirements-SB
-   docs/02_requirements-CE
-   docs/03_requirements-BS
+   docs/01_L1_REQ_SB
+   docs/02_L2_REQ_CE
+   docs/03_L2_REQ_BS
+   docs/04_implementations
+
 
 Indices and tables
 ------------------

@@ -3,7 +3,7 @@
  * implements:REQ-SB-Cht-001
  */
 function injectPromptOnly(promptText, tabTitle) {
-  const log = /** implements:REQ-CE-Cht-006 */ (message, data = null) => {
+  const log = (message, data = null) => {
     chrome.runtime.sendMessage({
       type: "RELAY_LOG",
       source: "ai-tab-injector",
@@ -64,7 +64,7 @@ function injectPromptOnly(promptText, tabTitle) {
     }),
   );
 
-  setTimeout(/** implements:REQ-CE-Cht-006 */ () => {
+  setTimeout(() => {
     if (!editor.textContent.includes(promptText)) {
       editor.focus();
       if (!editor.textContent.trim()) {

@@ -25,8 +25,9 @@ const STUDY_ASSISTANT_INSTRUCTION =
   "You are a helpful study assistant. Give clear, concise answers.";
 
 /**
- * implements:REQ-CE-Cht-008
- * implements:REQ-SB-Gen-003
+ *
+ * implements:REQ-CE-CHT-010
+ * implements:REQ-CE-CHT-011
  */
 async function runApiChat(
   providerId,
@@ -62,9 +63,7 @@ async function runApiChat(
   const storageKey = `apiMessages_${providerId}`;
   const stored = await chrome.storage.local.get(storageKey);
   const messages =
-    isNewTopic || !Array.isArray(stored[storageKey])
-      ? []
-      : stored[storageKey];
+    isNewTopic || !Array.isArray(stored[storageKey]) ? [] : stored[storageKey];
   messages.push({ role: "user", content: userPrompt });
 
   chrome.runtime.sendMessage({
@@ -85,7 +84,8 @@ async function runApiChat(
         : provider.format === "anthropic"
           ? await requestAnthropic(apiKey, model, messages)
           : await requestGoogle(apiKey, model, messages);
-    const finalOutput = answer.trim() || `No response returned by ${provider.name}.`;
+    const finalOutput =
+      answer.trim() || `No response returned by ${provider.name}.`;
     messages.push({ role: "assistant", content: finalOutput });
     await chrome.storage.local.set({ [storageKey]: messages });
     chrome.runtime.sendMessage({
@@ -103,7 +103,10 @@ async function runApiChat(
   }
 }
 
-/** implements:REQ-SB-Gen-003 */
+/** IMPL-SB-GEN-003
+ * implements:REQ-CE-CHT-010
+ * implements:REQ-CE-CHT-011
+ */
 async function requestOpenAiCompatible(
   provider,
   apiKey,
@@ -127,7 +130,7 @@ async function requestOpenAiCompatible(
     }),
   });
   if (!res.ok) {
-    const errorData = await res.json().catch(/** implements:REQ-SB-Gen-003 */ () => ({}));
+    const errorData = await res.json().catch(() => ({}));
     throw new Error(
       errorData.error?.message || `API request failed (HTTP ${res.status})`,
     );
@@ -167,7 +170,10 @@ async function requestOpenAiCompatible(
   return fullAnswer;
 }
 
-/** implements:REQ-SB-Gen-003 */
+/** IMPL-SB-GEN-003
+ * implements:REQ-CE-CHT-010
+ * implements:REQ-CE-CHT-011
+ */
 async function requestAnthropic(apiKey, model, messages) {
   const res = await fetch(API_PROVIDER_CONFIG.anthropic.endpoint, {
     method: "POST",
@@ -184,22 +190,27 @@ async function requestAnthropic(apiKey, model, messages) {
       messages,
     }),
   });
-  const payload = await res.json().catch(/** implements:REQ-SB-Gen-003 */ () => ({}));
+  const payload = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(payload.error?.message || `API request failed (HTTP ${res.status})`);
+    throw new Error(
+      payload.error?.message || `API request failed (HTTP ${res.status})`,
+    );
   }
   return (payload.content || [])
-    .filter(/** implements:REQ-SB-Gen-003 */ (item) => item.type === "text")
-    .map(/** implements:REQ-SB-Gen-003 */ (item) => item.text || "")
+    .filter((item) => item.type === "text")
+    .map((item) => item.text || "")
     .join("");
 }
 
-/** implements:REQ-SB-Gen-003 */
+/** IMPL-SB-GEN-003
+ * implements:REQ-CE-CHT-010
+ * implements:REQ-CE-CHT-011
+ */
 async function requestGoogle(apiKey, model, messages) {
   const endpoint =
     `${API_PROVIDER_CONFIG.google.endpoint}/${encodeURIComponent(model)}:generateContent` +
     `?key=${encodeURIComponent(apiKey)}`;
-  const contents = messages.map(/** implements:REQ-SB-Gen-003 */ (message) => ({
+  const contents = messages.map((message) => ({
     role: message.role === "assistant" ? "model" : "user",
     parts: [{ text: message.content }],
   }));
@@ -214,11 +225,13 @@ async function requestGoogle(apiKey, model, messages) {
       generationConfig: { maxOutputTokens: 2048 },
     }),
   });
-  const payload = await res.json().catch(/** implements:REQ-SB-Gen-003 */ () => ({}));
+  const payload = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(payload.error?.message || `API request failed (HTTP ${res.status})`);
+    throw new Error(
+      payload.error?.message || `API request failed (HTTP ${res.status})`,
+    );
   }
   return (payload.candidates?.[0]?.content?.parts || [])
-    .map(/** implements:REQ-SB-Gen-003 */ (part) => part.text || "")
+    .map((part) => part.text || "")
     .join("");
 }

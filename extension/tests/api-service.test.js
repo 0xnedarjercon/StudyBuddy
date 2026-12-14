@@ -9,23 +9,29 @@ const serviceSource = fs.readFileSync(
   "utf8",
 );
 
-/** implements:REQ-CE-Cht-008 */
+/** verifies:REQ-CE-Cht-008 */
 function createService(responseFactory) {
   const calls = [];
   const messages = [];
   const storage = {};
   const chrome = {
-    runtime: { sendMessage: /** implements:REQ-CE-Cht-008 */ (message) => messages.push(message) },
+    runtime: {
+      sendMessage: /** verifies:REQ-CE-Cht-008 */ (message) =>
+        messages.push(message),
+    },
     storage: {
       local: {
-        get: /** implements:REQ-CE-Cht-008 */ async (key) => ({ [key]: storage[key] }),
-        set: /** implements:REQ-CE-Cht-008 */ async (values) => Object.assign(storage, values),
+        get: /** verifies:REQ-CE-Cht-008 */ async (key) => ({
+          [key]: storage[key],
+        }),
+        set: /** verifies:REQ-CE-Cht-008 */ async (values) =>
+          Object.assign(storage, values),
       },
     },
   };
   const sandbox = {
     chrome,
-    fetch: /** implements:REQ-CE-Cht-008 */ async (...args) => {
+    fetch: /** verifies:REQ-CE-Cht-008 */ async (...args) => {
       calls.push(args);
       return responseFactory(...args);
     },
@@ -36,15 +42,27 @@ function createService(responseFactory) {
   return { runApiChat: sandbox.runApiChat, calls, messages };
 }
 
-/** implements:REQ-CE-Cht-008 */
+/** verifies:REQ-CE-Cht-008 */
 function successfulJsonResponse(payload) {
   return {
     ok: true,
-    json: /** implements:REQ-CE-Cht-008 */ async () => payload,
+    json: /** verifies:REQ-CE-Cht-008 */ async () => payload,
   };
 }
 
-test("OpenAI and Grok use compatible chat-completion APIs", /** implements:REQ-CE-Cht-008 */ async () => {
+test("OpenAI and Grok use compatible chat-completion APIs", /**
+ * TEST-CE-CHT-001
+ * verifies:REQ-CE-Cht-008
+ *
+ * Args:
+ *   None.
+ *
+ * Returns:
+ *   A promise resolving after assertions complete.
+ *
+ * Raises:
+ *   AssertionError: If provider requests or responses are incompatible.
+ */ async () => {
   for (const [provider, endpoint] of [
     ["openai", "https://api.openai.com/v1/chat/completions"],
     ["grok", "https://api.x.ai/v1/chat/completions"],
@@ -53,64 +71,136 @@ test("OpenAI and Grok use compatible chat-completion APIs", /** implements:REQ-C
       `data: ${JSON.stringify({ choices: [{ delta: { content: "Answer" } }] })}\n\n`,
     );
     let read = false;
-    const service = createService(/** implements:REQ-CE-Cht-008 */ () => ({
-      ok: true,
-      body: {
-        getReader: /** implements:REQ-CE-Cht-008 */ () => ({
-          read: /** implements:REQ-CE-Cht-008 */ async () => {
-            if (read) return { done: true, value: new Uint8Array() };
-            read = true;
-            return { done: false, value: stream };
-          },
-        }),
-      },
-    }));
+    const service = createService(
+      /** verifies:REQ-CE-Cht-008 */ () => ({
+        ok: true,
+        body: {
+          getReader: /** verifies:REQ-CE-Cht-008 */ () => ({
+            read: /** verifies:REQ-CE-Cht-008 */ async () => {
+              if (read) return { done: true, value: new Uint8Array() };
+              read = true;
+              return { done: false, value: stream };
+            },
+          }),
+        },
+      }),
+    );
 
-    await service.runApiChat(provider, "secret-key", "test-model", "Question", true);
+    await service.runApiChat(
+      provider,
+      "secret-key",
+      "test-model",
+      "Question",
+      true,
+    );
 
     assert.equal(service.calls[0][0], endpoint);
-    assert.equal(service.calls[0][1].headers.Authorization, "Bearer secret-key");
+    assert.equal(
+      service.calls[0][1].headers.Authorization,
+      "Bearer secret-key",
+    );
     const request = JSON.parse(service.calls[0][1].body);
     assert.equal(request.messages.at(-1).content, "Question");
     assert.equal(
-      service.messages.filter(/** implements:REQ-CE-Cht-008 */ (message) => message.type === "AI_RESULT").at(-1)
-        .answer,
+      service.messages
+        .filter(
+          /** verifies:REQ-CE-Cht-008 */ (message) =>
+            message.type === "AI_RESULT",
+        )
+        .at(-1).answer,
       "Answer",
     );
   }
 });
 
-test("Anthropic sends its Messages API format and displays returned text", /** implements:REQ-CE-Cht-008 */ async () => {
-  const service = createService(/** implements:REQ-CE-Cht-008 */ () => 
-    successfulJsonResponse({ content: [{ type: "text", text: "Claude answer" }] }),
+test("Anthropic sends its Messages API format and displays returned text", /**
+ * TEST-CE-CHT-001
+ * verifies:REQ-CE-Cht-008
+ *
+ * Args:
+ *   None.
+ *
+ * Returns:
+ *   A promise resolving after assertions complete.
+ *
+ * Raises:
+ *   AssertionError: If the Anthropic request or response handling fails.
+ */ async () => {
+  const service = createService(
+    /** verifies:REQ-CE-Cht-008 */ () =>
+      successfulJsonResponse({
+        content: [{ type: "text", text: "Claude answer" }],
+      }),
   );
 
-  await service.runApiChat("anthropic", "secret-key", "claude-model", "Question", true);
+  await service.runApiChat(
+    "anthropic",
+    "secret-key",
+    "claude-model",
+    "Question",
+    true,
+  );
 
   assert.equal(service.calls[0][0], "https://api.anthropic.com/v1/messages");
   assert.equal(service.calls[0][1].headers["x-api-key"], "secret-key");
-  assert.equal(JSON.parse(service.calls[0][1].body).messages[0].content, "Question");
   assert.equal(
-    service.messages.filter(/** implements:REQ-CE-Cht-008 */ (message) => message.type === "AI_RESULT").at(-1)
-      .answer,
+    JSON.parse(service.calls[0][1].body).messages[0].content,
+    "Question",
+  );
+  assert.equal(
+    service.messages
+      .filter(
+        /** verifies:REQ-CE-Cht-008 */ (message) =>
+          message.type === "AI_RESULT",
+      )
+      .at(-1).answer,
     "Claude answer",
   );
 });
 
-test("Google Gemini sends contents and displays candidate text", /** implements:REQ-CE-Cht-008 */ async () => {
-  const service = createService(/** implements:REQ-CE-Cht-008 */ () => 
-    successfulJsonResponse({
-      candidates: [{ content: { parts: [{ text: "Gemini answer" }] } }],
-    }),
+test("Google Gemini sends contents and displays candidate text", /**
+ * TEST-CE-CHT-001
+ * verifies:REQ-CE-Cht-008
+ *
+ * Args:
+ *   None.
+ *
+ * Returns:
+ *   A promise resolving after assertions complete.
+ *
+ * Raises:
+ *   AssertionError: If the Gemini request or response handling fails.
+ */ async () => {
+  const service = createService(
+    /** verifies:REQ-CE-Cht-008 */ () =>
+      successfulJsonResponse({
+        candidates: [{ content: { parts: [{ text: "Gemini answer" }] } }],
+      }),
   );
 
-  await service.runApiChat("google", "secret-key", "gemini-model", "Question", true);
+  await service.runApiChat(
+    "google",
+    "secret-key",
+    "gemini-model",
+    "Question",
+    true,
+  );
 
-  assert.match(service.calls[0][0], /models\/gemini-model:generateContent\?key=secret-key$/);
-  assert.equal(JSON.parse(service.calls[0][1].body).contents[0].parts[0].text, "Question");
+  assert.match(
+    service.calls[0][0],
+    /models\/gemini-model:generateContent\?key=secret-key$/,
+  );
   assert.equal(
-    service.messages.filter(/** implements:REQ-CE-Cht-008 */ (message) => message.type === "AI_RESULT").at(-1)
-      .answer,
+    JSON.parse(service.calls[0][1].body).contents[0].parts[0].text,
+    "Question",
+  );
+  assert.equal(
+    service.messages
+      .filter(
+        /** verifies:REQ-CE-Cht-008 */ (message) =>
+          message.type === "AI_RESULT",
+      )
+      .at(-1).answer,
     "Gemini answer",
   );
 });

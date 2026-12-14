@@ -37,7 +37,10 @@ VERSION_PATTERN = re.compile(r"^(\d+)\.(\d+)(?:\.(\d+))?$")
 
 
 def configure_http_logger():
-    """implements:REQ-BS-Deb-001"""
+    """
+    implements:REQ-BS-DEB-001
+
+    """
     LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
     logger = logging.getLogger("studybuddy.http")
     logger.setLevel(logging.INFO)
@@ -60,11 +63,13 @@ HTTP_LOGGER = configure_http_logger()
 
 class RequestResponseLoggingMiddleware:
     def __init__(self, app):
-        """implements:REQ-BS-Deb-001"""
+        """
+    implements:REQ-BS-DEB-001
+    """
         self.app = app
 
     async def __call__(self, scope, receive, send):
-        """implements:REQ-BS-Deb-001"""
+
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
@@ -75,7 +80,9 @@ class RequestResponseLoggingMiddleware:
         started = time.monotonic()
 
         async def receive_and_count():
-            """implements:REQ-BS-Deb-001"""
+            """
+    implements:REQ-BS-DEB-001
+    """
             nonlocal request_size
             message = await receive()
             if message["type"] == "http.request":
@@ -83,7 +90,9 @@ class RequestResponseLoggingMiddleware:
             return message
 
         async def send_and_count(message):
-            """implements:REQ-BS-Deb-001"""
+            """IMPL-BS-DEB-001
+    implements:REQ-BS-DEB-001
+    """
             nonlocal response_size, status_code
             if message["type"] == "http.response.start":
                 status_code = message["status"]
@@ -109,23 +118,27 @@ class RequestResponseLoggingMiddleware:
 app.add_middleware(RequestResponseLoggingMiddleware)
 
 
-def get_openai_client():
-    """implements:REQ-SB-Gen-001"""
-    global client
-    if client is None:
-        try:
-            client = OpenAI()
-        except Exception as exc:
-            raise HTTPException(
-                status_code=503,
-                detail="OpenAI API key is not configured on the server.",
-            ) from exc
-    return client
+# def get_openai_client():
+#     """
+#     implements:REQ-SB-Gen-001
+#     """
+#     global client
+#     if client is None:
+#         try:
+#             client = OpenAI()
+#         except Exception as exc:
+#             raise HTTPException(
+#                 status_code=503,
+#                 detail="OpenAI API key is not configured on the server.",
+#             ) from exc
+#     return client
 
 
 @app.post("/log")
 async def receive_log(request: Request):
-    """implements:REQ-BS-Deb-001"""
+    """IMPL-BS-DEB-001
+    implements:REQ-BS-DEB-001
+    """
     raw_body = (await request.body()).decode("utf-8", errors="replace")
 
     try:
@@ -158,21 +171,24 @@ async def receive_log(request: Request):
 # In-memory store (replace with PostgreSQL / SQLite / vector DB in production)
 VIDEO_DB = {}  # { video_id: { "transcript": [], "slides": "", "faqs": [], "quiz": "" } }
 
-def get_video_record(video_id: str):
-    """implements:REQ-SB-Gen-001"""
-    if video_id not in VIDEO_DB:
-        VIDEO_DB[video_id] = {
-            "transcript": [],
-            "slides": "",
-            "faqs": [],
-            "quiz": "",
-            "quiz_chapter": "",
-        }
-    else:
-        record = VIDEO_DB[video_id]
-        record.setdefault("quiz", "")
-        record.setdefault("quiz_chapter", "")
-    return VIDEO_DB[video_id]
+# def get_video_record(video_id: str):
+#     """
+#     implements:REQ-SB-Gen-001
+
+#     """
+#     if video_id not in VIDEO_DB:
+#         VIDEO_DB[video_id] = {
+#             "transcript": [],
+#             "slides": "",
+#             "faqs": [],
+#             "quiz": "",
+#             "quiz_chapter": "",
+#         }
+#     else:
+#         record = VIDEO_DB[video_id]
+#         record.setdefault("quiz", "")
+#         record.setdefault("quiz_chapter", "")
+#     return VIDEO_DB[video_id]
 
 class SyncPayload(BaseModel):
     video_id: str
@@ -230,7 +246,9 @@ class RecommendationUpdatePayload(BaseModel):
 
 
 def flatten_recommendation_tree(catalog):
-    """implements:REQ-BS-Lib-001"""
+    """
+    implements:REQ-BS-LIB-001
+    """
     if "recommendations" not in catalog:
         return catalog
 
@@ -242,7 +260,7 @@ def flatten_recommendation_tree(catalog):
     videos_by_id = {}
 
     def visit(node, parent_id=None):
-        """implements:REQ-BS-Lib-001"""
+
         if not isinstance(node, dict):
             raise ValueError("Every recommendation node must be an object.")
 
@@ -286,7 +304,10 @@ def flatten_recommendation_tree(catalog):
 
 
 def parse_recommendation_version(version):
-    """implements:REQ-BS-Lib-001"""
+    """
+    implements:REQ-BS-LIB-001
+
+    """
     match = VERSION_PATTERN.fullmatch(version)
     if not match:
         raise ValueError("Recommendation version must use MAJOR.MINOR or MAJOR.MINOR.PATCH.")
@@ -294,7 +315,9 @@ def parse_recommendation_version(version):
 
 
 def version_from_recommendation_path(path):
-    """implements:REQ-BS-Lib-001"""
+    """ 
+    implements:REQ-BS-LIB-001
+    """
     match = re.match(r"^(\d+)_(\d+)(?:_(\d+))?_recommendations$", path.stem)
     if not match:
         return None
@@ -302,7 +325,10 @@ def version_from_recommendation_path(path):
 
 
 def find_recommendation_version_file(version):
-    """implements:REQ-BS-Lib-001"""
+    """ 
+    implements:REQ-BS-LIB-001
+
+    """
     requested = parse_recommendation_version(version)
     paths = [
         *BACKEND_DIR.glob("*_recommendations.json"),
@@ -319,7 +345,10 @@ def find_recommendation_version_file(version):
 
 
 def read_recommendation_file(path, fallback_version=None):
-    """implements:REQ-BS-Lib-001"""
+    """
+    implements:REQ-BS-LIB-001
+
+    """
     try:
         catalog = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(catalog, dict):
@@ -337,7 +366,9 @@ def read_recommendation_file(path, fallback_version=None):
 
 
 def validate_recommendation_catalog(catalog):
-    """implements:REQ-BS-Lib-001"""
+    """
+    implements:REQ-BS-LIB-001
+    """
     if not isinstance(catalog, dict):
         raise ValueError("Recommendation catalog must contain an object.")
     normalized = flatten_recommendation_tree(catalog)
@@ -388,7 +419,9 @@ def validate_recommendation_catalog(catalog):
 
 
 def load_current_recommendation_catalog():
-    """implements:REQ-BS-Lib-001"""
+    """ 
+    implements:REQ-BS-LIB-001
+    """
     if ALL_RECOMMENDATIONS_PATH.exists():
         return read_recommendation_file(ALL_RECOMMENDATIONS_PATH)
 
@@ -420,8 +453,11 @@ def load_current_recommendation_catalog():
 
 
 def recommendation_catalog_delta(previous, current):
-    """implements:REQ-BS-Lib-002
-    implements:REQ-BS-str-001"""
+    """
+    implements:REQ-BS-LIB-002
+    implements:REQ-BS-STR-001
+
+    """
     previous_playlists = {item.id: item for item in previous.playlists}
     current_playlists = {item.id: item for item in current.playlists}
     previous_videos = {item.id: item for item in previous.videos}
@@ -448,7 +484,10 @@ def recommendation_catalog_delta(previous, current):
 
 
 def as_sync_response(version, full, catalog=None, updates=None):
-    """implements:REQ-BS-Lib-002"""
+    """
+    implements:REQ-BS-LIB-002
+
+    """
     return RecommendationSyncResponse(
         version=version,
         full=full,
@@ -462,7 +501,10 @@ def as_sync_response(version, full, catalog=None, updates=None):
     response_model=RecommendationSyncResponse,
 )
 def get_recommendations(version: str | None = None):
-    """implements:REQ-BS-Lib-002"""
+    """IMPL-BS-LIB-002
+    implements:REQ-BS-LIB-002
+
+    """
     current_version, current_tree = load_current_recommendation_catalog()
     try:
         current = validate_recommendation_catalog(current_tree)
@@ -510,7 +552,9 @@ def get_recommendations(version: str | None = None):
 
 
 def atomic_write_json(path, payload):
-    """implements:REQ-BS-Lib-003"""
+    """
+    implements:REQ-BS-LIB-003
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = None
     try:
@@ -536,7 +580,9 @@ def update_recommendations(
     payload: RecommendationUpdatePayload,
     admin_token: str | None = Header(default=None, alias="X-Admin-Token"),
 ):
-    """implements:REQ-BS-Lib-003"""
+    """
+    implements:REQ-BS-LIB-003
+    """
     configured_token = os.environ.get("RECOMMENDATIONS_ADMIN_TOKEN")
     if not configured_token:
         raise HTTPException(
@@ -588,122 +634,136 @@ def update_recommendations(
     return {"status": "updated", "version": version}
 
 
-@app.post("/api/transcript/sync")
-def sync_transcript(payload: SyncPayload):
-    """implements:REQ-SB-Gen-001"""
-    record = get_video_record(payload.video_id)
-    record["transcript"].extend(payload.chunks)
-    return {"status": "ok", "total_chunks": len(record["transcript"])}
+# @app.post("/api/transcript/sync")
+# def sync_transcript(payload: SyncPayload):
+#     """IMPL-SB-GEN-001
+#     implements:REQ-SB-Gen-001
+#     """
+#     record = get_video_record(payload.video_id)
+#     record["transcript"].extend(payload.chunks)
+#     return {"status": "ok", "total_chunks": len(record["transcript"])}
 
-@app.post("/api/materials/upload")
-async def upload_materials(video_id: str = Form(...), file: UploadFile = File(...)):
-    """implements:REQ-SB-Gen-001"""
-    record = get_video_record(video_id)
-    raw = await file.read()
+# @app.post("/api/materials/upload")
+# async def upload_materials(video_id: str = Form(...), file: UploadFile = File(...)):
+#     """IMPL-SB-GEN-001
+#     implements:REQ-SB-Gen-001
 
-    if file.filename.endswith(".pdf"):
-        reader = PdfReader(io.BytesIO(raw))
-        extracted = "\n".join(page.extract_text() or "" for page in reader.pages)
-    else:
-        extracted = raw.decode("utf-8", errors="ignore")
+#     """
+#     record = get_video_record(video_id)
+#     raw = await file.read()
 
-    record["slides"] += f"\n--- {file.filename} ---\n{extracted}"
-    return {"message": f"Indexed {file.filename} ({len(extracted)} chars)"}
+#     if file.filename.endswith(".pdf"):
+#         reader = PdfReader(io.BytesIO(raw))
+#         extracted = "\n".join(page.extract_text() or "" for page in reader.pages)
+#     else:
+#         extracted = raw.decode("utf-8", errors="ignore")
 
-@app.get("/api/videos/{video_id}/faqs")
-def get_faqs(video_id: str):
-    """implements:REQ-SB-Gen-001"""
-    return get_video_record(video_id)["faqs"]
+#     record["slides"] += f"\n--- {file.filename} ---\n{extracted}"
+#     return {"message": f"Indexed {file.filename} ({len(extracted)} chars)"}
 
-def get_video_id(youtube_url: str) -> str:
-    """implements:REQ-SB-Gen-001"""
-    parsed = urlparse(youtube_url)
-    if parsed.hostname in {"youtu.be"}:
-        return parsed.path.strip("/")
-    return parse_qs(parsed.query).get("v", [""])[0]
+# @app.get("/api/videos/{video_id}/faqs")
+# def get_faqs(video_id: str):
+#     """IMPL-SB-GEN-001
+#     implements:REQ-SB-Gen-001
 
-@app.post("/api/quiz")
-def generate_quiz(payload: QuizPayload):
-    """implements:REQ-SB-Gen-001"""
-    video_id = get_video_id(payload.youtube_url) or uuid.uuid4().hex[:12]
-    record = get_video_record(video_id)
+#     """
+#     return get_video_record(video_id)["faqs"]
 
-    if record["quiz"] and record["quiz_chapter"] == payload.chapter:
-        return {
-            "quiz_tsv": record["quiz"],
-            "video_id": video_id,
-            "cached": True,
-        }
-    if True:
-        with open("./quiz.txt", 'r')as f:
-                  quiz_tsv = f.read()
-    else:
-        prompt = f"""Create 8 multiple-choice study questions.
-    YouTube URL: {payload.youtube_url}
-    Chapter: {payload.chapter or "No chapter detected"}
-    Context: {payload.context or "No transcript context available"}
+# def get_video_id(youtube_url: str) -> str:
+#     """IMPL-SB-GEN-001
 
-    Output only TSV. One question per line.
-    Exactly 7 tab-separated fields:
-    question<TAB>A<TAB>B<TAB>C<TAB>D<TAB>correct-letter<TAB>brief-explanation
-    Do not include a header, Markdown, numbering, or extra text."""
+#     """
+#     parsed = urlparse(youtube_url)
+#     if parsed.hostname in {"youtu.be"}:
+#         return parsed.path.strip("/")
+#     return parse_qs(parsed.query).get("v", [""])[0]
 
-        completion = get_openai_client().chat.completions.create(
-            model="gpt-4o-mini",
-            messages=[{"role": "user", "content": prompt}],
-        )
-        quiz_tsv = completion.choices[0].message.content or ""
-        record["quiz"] = quiz_tsv
-        record["quiz_chapter"] = payload.chapter
+# @app.post("/api/quiz")
+# def generate_quiz(payload: QuizPayload):
+#     """IMPL-SB-GEN-001
+#     implements:REQ-SB-Gen-001
+#     """
+#     video_id = get_video_id(payload.youtube_url) or uuid.uuid4().hex[:12]
+#     record = get_video_record(video_id)
 
-    return {
-        "quiz_tsv": quiz_tsv,
-        "video_id": video_id,
-        "cached": False,
-    }
+#     if record["quiz"] and record["quiz_chapter"] == payload.chapter:
+#         return {
+#             "quiz_tsv": record["quiz"],
+#             "video_id": video_id,
+#             "cached": True,
+#         }
+#     if True:
+#         with open("./quiz.txt", 'r')as f:
+#                   quiz_tsv = f.read()
+#     else:
+#         prompt = f"""Create 8 multiple-choice study questions.
+#     YouTube URL: {payload.youtube_url}
+#     Chapter: {payload.chapter or "No chapter detected"}
+#     Context: {payload.context or "No transcript context available"}
 
-@app.post("/api/chat")
-def chat_with_context(payload: ChatPayload):
-    """implements:REQ-SB-Gen-001"""
-    record = get_video_record(payload.video_id)
+#     Output only TSV. One question per line.
+#     Exactly 7 tab-separated fields:
+#     question<TAB>A<TAB>B<TAB>C<TAB>D<TAB>correct-letter<TAB>brief-explanation
+#     Do not include a header, Markdown, numbering, or extra text."""
 
-    # Filter transcript lines within +- 3 minutes of the current timestamp
-    nearby_captions = [
-        f"[{c['time']}s] {c['text']}"
-        for c in record["transcript"]
-        if abs(c["time"] - payload.current_time) <= 180
-    ]
-    transcript_context = "\n".join(nearby_captions) or "No captions captured yet."
-    slides_context = record["slides"][:6000] or "No external slides uploaded."
+#         completion = get_openai_client().chat.completions.create(
+#             model="gpt-4o-mini",
+#             messages=[{"role": "user", "content": prompt}],
+#         )
+#         quiz_tsv = completion.choices[0].message.content or ""
+#         record["quiz"] = quiz_tsv
+#         record["quiz_chapter"] = payload.chapter
 
-    prompt = f"""You are an AI study companion helping a student watching a YouTube lecture.
-Current video timestamp: {payload.current_time} seconds.
+#     return {
+#         "quiz_tsv": quiz_tsv,
+#         "video_id": video_id,
+#         "cached": False,
+#     }
 
-Recent Video Transcript:
-{transcript_context}
+# @app.post("/api/chat")
+# def chat_with_context(payload: ChatPayload):
+#     """IMPL-SB-GEN-001
+#     implements:REQ-SB-Gen-001
+#     """
+#     record = get_video_record(payload.video_id)
 
-Attached Lecture Slides / Notes:
-{slides_context}
+#     # Filter transcript lines within +- 3 minutes of the current timestamp
+#     nearby_captions = [
+#         f"[{c['time']}s] {c['text']}"
+#         for c in record["transcript"]
+#         if abs(c["time"] - payload.current_time) <= 180
+#     ]
+#     transcript_context = "\n".join(nearby_captions) or "No captions captured yet."
+#     slides_context = record["slides"][:6000] or "No external slides uploaded."
 
-Student Question: {payload.question}
-Answer clearly and concisely using both the video transcript and lecture slides when relevant."""
+#     prompt = f"""You are an AI study companion helping a student watching a YouTube lecture.
+# Current video timestamp: {payload.current_time} seconds.
 
-    completion = get_openai_client().chat.completions.create(
-        model="gpt-4o-mini",  # Or "qwen2.5:7b" if using local Ollama
-        messages=[{"role": "user", "content": prompt}],
-    )
-    answer = completion.choices[0].message.content
+# Recent Video Transcript:
+# {transcript_context}
 
-    # Save question as a timestamped FAQ item for future viewers
-    if payload.save_as_faq:
-        record["faqs"].append({
-            "id": str(uuid.uuid4())[:8],
-            "timestamp": payload.current_time,
-            "question": payload.question,
-            "answer": answer,
-        })
+# Attached Lecture Slides / Notes:
+# {slides_context}
 
-    return {"answer": answer, "faqs": record["faqs"]}
+# Student Question: {payload.question}
+# Answer clearly and concisely using both the video transcript and lecture slides when relevant."""
+
+#     completion = get_openai_client().chat.completions.create(
+#         model="gpt-4o-mini",  # Or "qwen2.5:7b" if using local Ollama
+#         messages=[{"role": "user", "content": prompt}],
+#     )
+#     answer = completion.choices[0].message.content
+
+#     # Save question as a timestamped FAQ item for future viewers
+#     if payload.save_as_faq:
+#         record["faqs"].append({
+#             "id": str(uuid.uuid4())[:8],
+#             "timestamp": payload.current_time,
+#             "question": payload.question,
+#             "answer": answer,
+#         })
+
+#     return {"answer": answer, "faqs": record["faqs"]}
 
 
 if __name__ == "__main__":

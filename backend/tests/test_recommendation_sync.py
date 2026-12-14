@@ -22,7 +22,18 @@ from backend.server import (
 
 class RecommendationSyncTests(unittest.TestCase):
     def test_loads_and_validates_the_versioned_catalog(self):
-        """implements:REQ-BS-Lib-001"""
+        """TEST-BS-LIB-001
+        verifies:REQ-BS-Lib-001
+
+        Args:
+            self: The test case instance.
+
+        Returns:
+            None.
+
+        Raises:
+            AssertionError: If catalog loading or validation fails.
+        """
         version, tree = load_current_recommendation_catalog()
         catalog = validate_recommendation_catalog(tree)
 
@@ -30,7 +41,18 @@ class RecommendationSyncTests(unittest.TestCase):
         self.assertEqual(len(catalog.videos), 9)
 
     def test_matching_version_returns_empty_delta(self):
-        """implements:REQ-BS-Lib-002"""
+        """TEST-BS-LIB-002
+        verifies:REQ-BS-Lib-002
+
+        Args:
+            self: The test case instance.
+
+        Returns:
+            None.
+
+        Raises:
+            AssertionError: If the unchanged-catalog delta is not empty.
+        """
         version, _ = load_current_recommendation_catalog()
 
         response = get_recommendations(version)
@@ -41,7 +63,18 @@ class RecommendationSyncTests(unittest.TestCase):
         self.assertEqual(response.updates.upsert_videos, [])
 
     def test_major_version_mismatch_returns_full_catalog(self):
-        """implements:REQ-BS-Lib-002"""
+        """TEST-BS-LIB-002
+        verifies:REQ-BS-Lib-002
+
+        Args:
+            self: The test case instance.
+
+        Returns:
+            None.
+
+        Raises:
+            AssertionError: If a major mismatch does not return the full catalog.
+        """
         response = get_recommendations("1.0.0")
 
         self.assertTrue(response.full)
@@ -49,7 +82,18 @@ class RecommendationSyncTests(unittest.TestCase):
         self.assertEqual(len(response.catalog.videos), 9)
 
     def test_minor_version_request_returns_a_delta(self):
-        """implements:REQ-BS-Lib-002"""
+        """TEST-BS-LIB-002
+        verifies:REQ-BS-Lib-002
+
+        Args:
+            self: The test case instance.
+
+        Returns:
+            None.
+
+        Raises:
+            AssertionError: If the minor-version delta is incorrect.
+        """
         old_catalog = {
             "recommendations": [
                 {
@@ -113,7 +157,18 @@ class RecommendationSyncTests(unittest.TestCase):
         self.assertEqual(response.updates.delete_videos, ["old-video"])
 
     def test_minor_delta_includes_added_changed_and_removed_items(self):
-        """implements:REQ-BS-Lib-002"""
+        """TEST-BS-LIB-002
+        verifies:REQ-BS-Lib-002
+
+        Args:
+            self: The test case instance.
+
+        Returns:
+            None.
+
+        Raises:
+            AssertionError: If added, changed, or removed items are incorrect.
+        """
         previous = RecommendationCatalog.model_validate(
             {
                 "playlists": [
@@ -175,7 +230,18 @@ class RecommendationSyncTests(unittest.TestCase):
         self.assertEqual(delta.delete_videos, ["removed-video"])
 
     def test_update_requires_token_and_writes_catalog_files(self):
-        """implements:REQ-BS-Lib-003"""
+        """TEST-BS-LIB-003
+        verifies:REQ-BS-Lib-003
+
+        Args:
+            self: The test case instance.
+
+        Returns:
+            None.
+
+        Raises:
+            AssertionError: If token enforcement or catalog writes fail.
+        """
         payload = RecommendationUpdatePayload(
             version="1.0.0",
             catalog={
@@ -246,9 +312,33 @@ class RecommendationSyncTests(unittest.TestCase):
 
 class RequestResponseLoggingTests(unittest.TestCase):
     def test_http_access_log_records_metadata_without_query_or_body(self):
-        """implements:REQ-BS-Deb-001"""
+        """
+        verifies:REQ-BS-DEB-001
+
+        Args:
+            self: The test case instance.
+
+        Returns:
+            None.
+
+        Raises:
+            AssertionError: If access-log metadata or privacy filtering fails.
+        """
         async def app(scope, receive, send):
-            """implements:REQ-BS-Deb-001"""
+            """TEST-BS-DEB-001
+            verifies:REQ-BS-DEB-001
+
+            Args:
+                scope: ASGI connection scope.
+                receive: ASGI receive callable.
+                send: ASGI send callable.
+
+            Returns:
+                None.
+
+            Raises:
+                Exception: If sending or receiving fails.
+            """
             await receive()
             await send({"type": "http.response.start", "status": 201, "headers": []})
             await send({"type": "http.response.body", "body": b"private response"})
@@ -267,11 +357,33 @@ class RequestResponseLoggingTests(unittest.TestCase):
         sent = []
 
         async def receive():
-            """implements:REQ-BS-Deb-001"""
+            """TEST-BS-DEB-001
+            verifies:REQ-BS-DEB-001
+
+            Args:
+                None.
+
+            Returns:
+                dict: The queued ASGI request message.
+
+            Raises:
+                None.
+            """
             return request
 
         async def send(message):
-            """implements:REQ-BS-Deb-001"""
+            """TEST-BS-DEB-001
+            verifies:REQ-BS-DEB-001
+
+            Args:
+                message: The ASGI response message.
+
+            Returns:
+                None.
+
+            Raises:
+                None.
+            """
             sent.append(message)
 
         logger = Mock()
