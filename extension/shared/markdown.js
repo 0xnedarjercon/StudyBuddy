@@ -1,3 +1,4 @@
+/** implements:REQ-CE-Cht-008 */
 function formatLatex(tex) {
   let s = tex.trim();
 
@@ -68,6 +69,7 @@ function formatLatex(tex) {
   return s.trim();
 }
 
+/** implements:REQ-CE-Cht-008 */
 function renderMarkdown(md) {
   if (!md) return "";
 
@@ -77,12 +79,12 @@ function renderMarkdown(md) {
     .replace(/>/g, "&gt;");
 
   const codeBlocks = [];
-  text = text.replace(/```[\w]*\n([\s\(\S\)]*?)```/g, (_, code) => {
+  text = text.replace(/```[\w]*\n([\s\(\S\)]*?)```/g, /** implements:REQ-CE-Cht-008 */ (_, code) => {
     codeBlocks.push(`<pre><code>${code}</code></pre>`);
     return `__CODE_BLOCK_${codeBlocks.length - 1}__`;
   });
 
-  text = text.replace(/((?:\|.+?\|\r?\n)+)/g, (tableBlock) => {
+  text = text.replace(/((?:\|.+?\|\r?\n)+)/g, /** implements:REQ-CE-Cht-008 */ (tableBlock) => {
     const rows = tableBlock.trim().split(/\r?\n/);
     if (rows.length < 2 || !rows[1].includes("---")) return tableBlock;
 
@@ -90,7 +92,7 @@ function renderMarkdown(md) {
     rows[0]
       .split("|")
       .slice(1, -1)
-      .forEach((h) => {
+      .forEach(/** implements:REQ-CE-Cht-008 */ (h) => {
         html += `<th>${h.trim()}</th>`;
       });
     html += "</tr></thead><tbody>";
@@ -99,7 +101,7 @@ function renderMarkdown(md) {
       const cells = rows[i].split("|").slice(1, -1);
       if (!cells.length) continue;
       html += "<tr>";
-      cells.forEach((c) => {
+      cells.forEach(/** implements:REQ-CE-Cht-008 */ (c) => {
         html += `<td>${c.trim()}</td>`;
       });
       html += "</tr>";
@@ -124,7 +126,7 @@ function renderMarkdown(md) {
   text = text.replace(/^## (.+)$/gm, "<h2>$1</h2>");
   text = text.replace(/^# (.+)$/gm, "<h1>$1</h1>");
   text = text.replace(/^\s*[-*]\s+(.+)$/gm, "<li>$1</li>");
-  text = text.replace(/(<li>.*<\/li>\n?)+/g, (match) => `<ul>${match}</ul>`);
+  text = text.replace(/(<li>.*<\/li>\n?)+/g, /** implements:REQ-CE-Cht-008 */ (match) => `<ul>${match}</ul>`);
 
   text = text.replace(/\n{2,}/g, "</p><p>").replace(/\n/g, "<br>");
   text = `<p>${text}</p>`;
@@ -132,7 +134,7 @@ function renderMarkdown(md) {
   text = text.replace(/(<\/(?:table|ul|pre|h[1-3])>)\s*<\/p>/g, "$1");
   text = text.replace(/<p><\/p>/g, "");
 
-  codeBlocks.forEach((block, idx) => {
+  codeBlocks.forEach(/** implements:REQ-CE-Cht-008 */ (block, idx) => {
     text = text.replace(`__CODE_BLOCK_${idx}__`, block);
   });
 

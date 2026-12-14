@@ -1,0 +1,282 @@
+{
+  "recommendations": [
+    {
+      "id": "lectures",
+      "title": "Lectures",
+      "parent_id": null,
+      "youtube_url": null,
+      "children": [
+        {
+          "id": "ai",
+          "title": "AI",
+          "parent_id": "lectures",
+          "youtube_url": null,
+          "children": [
+            {
+              "id": "stanford-cme295-autumn-2026",
+              "title": "Stanford CME295 Transformers & LLMs | Autumn 2026",
+              "youtube_url": "https://youtube.com/playlist?list=PLakGfbKCei80&si=HF2tNywj7nXIQq8X",
+              "parent_id": "ai",
+              "children": [
+                {
+                  "id": "114i2Kz-LZA",
+                  "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 1 - Transformers",
+                  "url": "https://www.youtube.com/watch?v=114i2Kz-LZA",
+                  "category": "Lecture",
+                  "description": "Stanford CME295 Transformers & LLMs (Autumn 2026) Lecture 1 on Transformers by Afshine Amidi and Shervine Amidi (Stanford Online). Covers tokenization, Word2Vec, RNN/LSTM, self-attention, Q/K/V, Transformer encoder and decoder, positional embeddings, residual connections, layer normalization, multi-head attention, and an end-to-end example.",
+                  "tags": [
+                    "stanford",
+                    "cme295",
+                    "transformers",
+                    "llms",
+                    "autumn-2026",
+                    "tokenization",
+                    "word2vec",
+                    "rnn",
+                    "lstm",
+                    "self-attention",
+                    "encoder-decoder"
+                  ],
+                  "playlist_ids": [
+                    "stanford-cme295-autumn-2026"
+                  ]
+                },
+                {
+                  "id": "GaIeu3npx04",
+                  "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 2 - Large Language Models",
+                  "url": "https://www.youtube.com/watch?v=GaIeu3npx04",
+                  "category": "Lecture",
+                  "description": "Stanford CME295 Transformers & LLMs (Autumn 2026) Lecture 2 on Large Language Models by Afshine Amidi and Shervine Amidi (Stanford Online). Covers BERT and encoder-only models, GPT and decoder-only models, scaling laws, mixture of experts (MoE), rotary position embeddings (RoPE), sliding window attention (SWA), group query attention (GQA), RMSNorm, decoding strategies, prompting, context rot, and chain of thought (CoT).",
+                  "tags": [
+                    "stanford",
+                    "cme295",
+                    "transformers",
+                    "llms",
+                    "autumn-2026",
+                    "bert",
+                    "gpt",
+                    "scaling-laws",
+                    "moe",
+                    "rope",
+                    "swa",
+                    "gqa",
+                    "rmsnorm",
+                    "chain-of-thought"
+                  ],
+                  "playlist_ids": [
+                    "stanford-cme295-autumn-2026"
+                  ]
+                },
+                {
+                  "id": "S3bCDcJhz4s",
+                  "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 3 - LLM training",
+                  "url": "https://www.youtube.com/watch?v=S3bCDcJhz4s",
+                  "category": "Lecture",
+                  "description": "Stanford CME295 Transformers & LLMs (Autumn 2026) Lecture 3 on LLM Training by Afshine Amidi and Shervine Amidi (Stanford Online). Covers pretraining, cross-entropy loss, data mixtures, midtraining, long context training, supervised fine-tuning (SFT), LoRA, preference tuning, Bradley-Terry formulation, RLHF, DPO, reasoning, GRPO, and on-policy distillation (OPD).",
+                  "tags": [
+                    "stanford",
+                    "cme295",
+                    "transformers",
+                    "llms",
+                    "autumn-2026",
+                    "pretraining",
+                    "sft",
+                    "lora",
+                    "rlhf",
+                    "dpo",
+                    "grpo",
+                    "reasoning",
+                    "distillation"
+                  ],
+                  "playlist_ids": [
+                    "stanford-cme295-autumn-2026"
+                  ]
+                },
+                {
+                  "id": "3Vaj0Oka_t4",
+                  "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 4 - Reinforcement Learning with LLMs",
+                  "url": "https://www.youtube.com/watch?v=3Vaj0Oka_t4",
+                  "category": "Lecture",
+                  "description": "Stanford CME295 Transformers & LLMs (Autumn 2026) Lecture 4 on Reinforcement Learning with LLMs by Afshine Amidi and Shervine Amidi (Stanford Online). Covers RL setup, reward design, policy gradient, derivation of the gradient, REINFORCE, importance sampling ratio, challenges of policy gradients, Proximal Policy Optimization (PPO), value function and advantage, policy ratio, ratio clipping, KL penalty, connection with DPO, Group Relative Policy Optimization (GRPO), comparison of GRPO and PPO, limitations of GRPO, DAPO, Dr. GRPO, On-Policy Distillation (OPD), and Self (OPSD) and Multi-Teacher (OPD) variants.",
+                  "tags": [
+                    "stanford",
+                    "cme295",
+                    "transformers",
+                    "llms",
+                    "autumn-2026",
+                    "reinforcement-learning",
+                    "policy-gradient",
+                    "reinforce",
+                    "importance-sampling",
+                    "ppo",
+                    "advantage",
+                    "kl-penalty",
+                    "dpo",
+                    "grpo",
+                    "dapo",
+                    "dr-grpo",
+                    "on-policy-distillation",
+                    "opsd"
+                  ],
+                  "playlist_ids": [
+                    "stanford-cme295-autumn-2026"
+                  ]
+                },
+                {
+                  "id": "25KIyaeI_Fg",
+                  "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 5 -  LLM Systems",
+                  "url": "https://www.youtube.com/watch?v=25KIyaeI_Fg",
+                  "category": "Lecture",
+                  "description": "Stanford CME295 Transformers & LLMs (Autumn 2026) Lecture 5 on LLM Systems by Afshine Amidi and Shervine Amidi (Stanford Online). Covers Flash Attention, distributed training, data parallelism (DP), Zero Redundancy Optimizer (ZeRO), tensor parallelism (TP), pipeline parallelism (PP), context parallelism (CP), expert parallelism (EP), inference optimizations, KV caching, paged attention, grouped-query attention (GQA), multi-head latent attention (MLA), speculative decoding, and multi-token prediction (MTP).",
+                  "tags": [
+                    "stanford",
+                    "cme295",
+                    "transformers",
+                    "llms",
+                    "autumn-2026",
+                    "llm-systems",
+                    "flash-attention",
+                    "distributed-training",
+                    "data-parallelism",
+                    "zero",
+                    "tensor-parallelism",
+                    "pipeline-parallelism",
+                    "context-parallelism",
+                    "expert-parallelism",
+                    "inference-optimizations",
+                    "kv-caching",
+                    "paged-attention",
+                    "gqa",
+                    "mla",
+                    "speculative-decoding",
+                    "multi-token-prediction"
+                  ],
+                  "playlist_ids": [
+                    "stanford-cme295-autumn-2026"
+                  ]
+                },
+                {
+                  "id": "nU2a2lm6vDE",
+                  "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 6 - AI Agents",
+                  "url": "https://www.youtube.com/watch?v=nU2a2lm6vDE",
+                  "category": "Lecture",
+                  "description": "Stanford CME295 Transformers & LLMs (Autumn 2026) Lecture 6 on AI Agents by Afshine Amidi and Shervine Amidi (Stanford Online). Covers retrieval-augmented generation (RAG), candidate retrieval (bi-encoder, cross-encoder, BM25), re-ranking, retrieval evaluation (NDCG, MRR, precision, recall), tool calling, tool selection, Model Context Protocol (MCP), harness engineering, Reason + Act (ReAct), context compaction, memory, and coding agents.",
+                  "tags": [
+                    "stanford",
+                    "cme295",
+                    "transformers",
+                    "llms",
+                    "autumn-2026",
+                    "ai-agents",
+                    "rag",
+                    "bi-encoder",
+                    "cross-encoder",
+                    "bm25",
+                    "re-ranking",
+                    "ndcg",
+                    "mrr",
+                    "tool-calling",
+                    "tool-selection",
+                    "mcp",
+                    "harness-engineering",
+                    "react",
+                    "context-compaction",
+                    "memory",
+                    "coding-agents"
+                  ],
+                  "playlist_ids": [
+                    "stanford-cme295-autumn-2026"
+                  ]
+                },
+                {
+                  "id": "uoSynlTDyMs",
+                  "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 7 - LLM Evaluation",
+                  "url": "https://www.youtube.com/watch?v=uoSynlTDyMs",
+                  "category": "Lecture",
+                  "description": "Stanford CME295 Transformers & LLMs (Autumn 2026) Lecture 7 on LLM Evaluation by Afshine Amidi and Shervine Amidi (Stanford Online). Covers human ratings, Cohen's kappa, rule-based metrics, Pass@k, BLEU, METEOR, ROUGE, LLM-as-a-Judge, prompt hillclimbing, structured outputs, position, verbosity, and self-enhancement bias, agent evaluation, benchmarks with Artificial Analysis, benchmaxxing, Pareto frontier, and best practices.",
+                  "tags": [
+                    "stanford",
+                    "cme295",
+                    "transformers",
+                    "llms",
+                    "autumn-2026",
+                    "llm-evaluation",
+                    "human-ratings",
+                    "cohens-kappa",
+                    "rule-based-metrics",
+                    "pass-at-k",
+                    "bleu",
+                    "meteor",
+                    "rouge",
+                    "llm-as-a-judge",
+                    "prompt-hillclimbing",
+                    "structured-outputs",
+                    "position-bias",
+                    "verbosity-bias",
+                    "self-enhancement-bias",
+                    "agent-evaluation",
+                    "artificial-analysis",
+                    "benchmaxxing",
+                    "pareto-frontier"
+                  ],
+                  "playlist_ids": [
+                    "stanford-cme295-autumn-2026"
+                  ]
+                },
+                {
+                  "id": "rkByitBwAQo",
+                  "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 8 - Diffusion LLMs",
+                  "url": "https://www.youtube.com/watch?v=rkByitBwAQo",
+                  "category": "Lecture",
+                  "description": "Stanford CME295 Transformers & LLMs (Autumn 2026) Lecture 8 on Diffusion LLMs by Afshine Amidi and Shervine Amidi (Stanford Online). Covers limitations of the autoregressive paradigm, motivation behind diffusion, continuous diffusion, discrete diffusion, masking, objective of masked diffusion, derivation of ELBO, loss derivation, training, inference, remasking, inference speed, and training signal.",
+                  "tags": [
+                    "stanford",
+                    "cme295",
+                    "transformers",
+                    "llms",
+                    "autumn-2026",
+                    "diffusion-llms",
+                    "autoregressive",
+                    "continuous-diffusion",
+                    "discrete-diffusion",
+                    "masking",
+                    "masked-diffusion",
+                    "elbo",
+                    "loss-derivation",
+                    "remasking",
+                    "inference-speed"
+                  ],
+                  "playlist_ids": [
+                    "stanford-cme295-autumn-2026"
+                  ]
+                },
+                {
+                  "id": "gx4J9WvG1cY",
+                  "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 9 - Trending Topics",
+                  "url": "https://www.youtube.com/watch?v=gx4J9WvG1cY",
+                  "category": "Lecture",
+                  "description": "Stanford CME295 Transformers & LLMs (Autumn 2026) Lecture 9 on Trending Topics by Afshine Amidi and Shervine Amidi (Stanford Online). Covers a recap of transformers, large language models, LLM training, reinforcement learning with LLMs, LLM systems, AI agents, LLM evaluation, and diffusion LLMs, plus multimodality, Jev and decision models, looped transformers, other research directions, and closing thoughts.",
+                  "tags": [
+                    "stanford",
+                    "cme295",
+                    "transformers",
+                    "llms",
+                    "autumn-2026",
+                    "trending-topics",
+                    "multimodality",
+                    "jev",
+                    "decision-models",
+                    "looped-transformers"
+                  ],
+                  "playlist_ids": [
+                    "stanford-cme295-autumn-2026"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

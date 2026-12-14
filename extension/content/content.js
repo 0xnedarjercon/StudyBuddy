@@ -4,22 +4,33 @@ if (!window._ytStudyCompanionLoaded) {
   let captionHistory = [];
   let lastLoggedLine = "";
   let currentVideoId = null;
+  const CAPTION_RETENTION_MS = 5 * 60 * 1000;
 
+  /** implements:REQ-CE-Vis-004 */
+  function pruneCaptionHistory() {
+    const oldestAllowed = Date.now() - CAPTION_RETENTION_MS;
+    captionHistory = captionHistory.filter(
+      /** implements:REQ-CE-Vis-004 */ (item) => item.capturedAt >= oldestAllowed,
+    );
+  }
+
+  /** implements:REQ-BS-Deb-001 */
   function remoteLog(message, data = null) {
-    const logUrl = ["http://127.0.0.1", "8765/log"].join(":");
-    fetch(logUrl, {
+    fetch("http://127.0.0.1:8000/log", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ source: "content.js", message, data }),
-    }).catch(() => {});
+    }).catch(/** implements:REQ-BS-Deb-001 */ () => {});
   }
 
   remoteLog("Content script loaded on YouTube", { url: window.location.href });
 
+  /** implements:REQ-CE-Vis-003 */
   function getVideoId() {
     return new URLSearchParams(window.location.search).get("v");
   }
 
+  /** implements:REQ-CE-Vis-001 */
   function resetIfVideoChanged() {
     const vid = getVideoId();
     if (vid && vid !== currentVideoId) {
@@ -36,13 +47,13 @@ if (!window._ytStudyCompanionLoaded) {
     }
   }
 
-  const observer = new MutationObserver(() => {
+  const observer = new MutationObserver(/** implements:REQ-CE-Vis-003 */ () => {
     resetIfVideoChanged();
     const segments = document.querySelectorAll(".ytp-caption-segment");
     if (!segments.length) return;
 
     const text = Array.from(segments)
-      .map((el) => el.textContent.trim())
+      .map(/** implements:REQ-CE-Vis-003 */ (el) => el.textContent.trim())
       .join(" ")
       .replace(/\s+/g, " ")
       .trim();
@@ -57,7 +68,11 @@ if (!window._ytStudyCompanionLoaded) {
         const currentTime = Math.floor(
           document.querySelector("video")?.currentTime || 0,
         );
-        captionHistory.push({ time: currentTime, text: newPart });
+        captionHistory.push({
+          time: currentTime,
+          capturedAt: Date.now(),
+          text: newPart,
+        });
       }
     }
   });
@@ -67,19 +82,21 @@ if (!window._ytStudyCompanionLoaded) {
     subtree: true,
     characterData: true,
   });
+  setInterval(pruneCaptionHistory, CAPTION_RETENTION_MS);
   window.addEventListener("yt-navigate-finish", resetIfVideoChanged);
 
+  /** implements:REQ-CE-Vis-003 */
   function getCleanContext(lookbackSeconds) {
     const video = document.querySelector("video");
     const now = Math.floor(video?.currentTime || 0);
     const windowSecs = Number(lookbackSeconds) || 60;
 
     const matched = captionHistory.filter(
-      (item) => item.time >= now - windowSecs && item.time <= now,
+      /** implements:REQ-CE-Vis-003 */ (item) => item.time >= now - windowSecs && item.time <= now,
     );
 
     const cleanText = matched
-      .map((item) => item.text)
+      .map(/** implements:REQ-CE-Vis-003 */ (item) => item.text)
       .join(" ")
       .replace(/[\r\n]+/g, " ")
       .replace(/\s+/g, " ")
@@ -108,7 +125,7 @@ if (!window._ytStudyCompanionLoaded) {
     };
   }
 
-  chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  chrome.runtime.onMessage.addListener(/** implements:REQ-CE-Vis-003 */ (msg, sender, sendResponse) => {
     if (msg.type === "PING") {
       resetIfVideoChanged();
       sendResponse({ ok: true });
@@ -136,6 +153,21 @@ if (!window._ytStudyCompanionLoaded) {
 
       const data = getCleanContext(msg.lookbackSeconds);
       sendResponse({ ok: true, ...data });
+      return;
+    }
+
+    if (msg.type === "RESUME_VIDEO") {
+      const video = document.querySelector("video");
+      if (!video) {
+        sendResponse({ ok: false });
+        return;
+      }
+
+      video
+        .play()
+        .then(/** implements:REQ-CE-Vis-003 */ () => sendResponse({ ok: true }))
+        .catch(/** implements:REQ-CE-Vis-003 */ (error) => sendResponse({ ok: false, error: error.message }));
+      return true;
     }
   });
 }

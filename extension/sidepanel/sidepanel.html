@@ -14,19 +14,35 @@
     </div>
   </div>
 
+  <section id="recommendations-section">
+    <label for="recommendation-search">Recommended videos</label>
+    <div id="playlist-navigation">
+      <button id="playlist-back" type="button" class="bind-btn" style="display: none;">Back</button>
+      <div id="playlist-breadcrumb"></div>
+    </div>
+    <input id="recommendation-search" type="search" placeholder="Search videos, topics, or tags..." />
+    <select id="recommendation-category" aria-label="Filter recommendations by category">
+      <option value="">All categories</option>
+    </select>
+    <div id="recommendation-status" role="status">Loading recommendations...</div>
+    <div id="recommendations-list"></div>
+  </section>
 
   <div>
     <label for="ai-mode">AI Destination:</label>
     <select id="ai-mode">
       <option value="ollama">Local Ollama (localhost:11434)</option>
-      <option value="tab">Browser AI Tab (Gemini / ChatGPT)</option>
-      <option value="api">OpenAI API Key</option>
+      <option value="tab">Browser AI Tab (Google / Anthropic / Grok / OpenAI)</option>
+      <option value="api">Provider API Key</option>
     </select>
   </div>
 
   <div id="tab-target-section" style="display: none;">
     <button id="bind-ai-btn" class="bind-btn">Use Current Tab as AI Target</button>
-    <div id="bound-ai-label" class="tab-badge">No AI tab selected yet</div>
+  </div>
+  <div id="bound-ai-label" class="tab-badge badge-red">
+    <span class="status-dot"></span>
+    <span id="ai-status-text">No AI source selected</span>
   </div>
 
   <div id="ollama-section">
@@ -39,10 +55,21 @@
   </div>
 
   <div id="api-section" style="display: none;">
-    <label for="openai-api-key">OpenAI API Key:</label>
-    <input type="password" id="openai-api-key" autocomplete="off" placeholder="sk-..." />
-    <label for="openai-model" style="margin-top: 5px;">OpenAI Model:</label>
-    <input type="text" id="openai-model" value="gpt-4o-mini" placeholder="e.g., gpt-4o-mini" />
+    <label for="api-provider">API Provider:</label>
+    <select id="api-provider">
+      <option value="openai">OpenAI</option>
+      <option value="google">Google Gemini</option>
+      <option value="anthropic">Anthropic Claude</option>
+      <option value="grok">xAI Grok</option>
+    </select>
+    <label id="api-key-label" for="api-key">OpenAI API Key:</label>
+    <input type="password" id="api-key" autocomplete="off" placeholder="Enter API key" />
+    <label style="display: flex; align-items: center; gap: 6px; margin-top: 5px; font-weight: normal; cursor: pointer;">
+      <input type="checkbox" id="show-api-key" style="width: auto; margin: 0;" />
+      <span>Show key</span>
+    </label>
+    <label id="api-model-label" for="api-model" style="margin-top: 5px;">OpenAI Model:</label>
+    <input type="text" id="api-model" value="gpt-4o-mini" placeholder="e.g., gpt-4o-mini" />
   </div>
 
   <div>
@@ -59,8 +86,19 @@
   </div>
 
   <div>
-    <label for="question">Your Question:</label>
+    <div class="question-header">
+      <label for="question">Your Question:</label>
+      <button id="voice-input-btn" type="button" class="voice-input-btn" aria-label="Start voice input" aria-pressed="false" title="Dictate a question using browser speech recognition">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"></path>
+          <path d="M19 11a7 7 0 0 1-14 0M12 18v4m-4 0h8"></path>
+        </svg>
+        <span id="voice-input-label">Speak</span>
+      </button>
+    </div>
     <textarea id="question" placeholder="Ask about this part of the video..."></textarea>
+    <div id="speech-status" role="status" aria-live="polite"></div>
+    <div class="voice-input-note">Uses browser speech recognition; your browser may send audio to its recognition service.</div>
   </div>
 
   <button id="ask-btn">Pause Video & Ask AI</button>
@@ -88,7 +126,7 @@
     <button id="followup-btn">Send</button>
   </div>
 
-  <button id="back-to-youtube-btn" style="display: none;">Back to YouTube</button>
+  <button id="back-to-youtube-btn">Resume YouTube</button>
 
   <script src="../vendor/katex/katex.min.js"></script>
   <script src="../vendor/katex/contrib/auto-render.min.js"></script>

@@ -1,13 +1,21 @@
 const boundAiLabel = document.getElementById("bound-ai-label");
+const aiStatusText = document.getElementById("ai-status-text");
 const aiModeSelect = document.getElementById("ai-mode");
 const tabTargetSection = document.getElementById("tab-target-section");
 const ollamaSection = document.getElementById("ollama-section");
 const ollamaModelInput = document.getElementById("ollama-model");
 const thinkingCheckbox = document.getElementById("enable-thinking");
 const apiSection = document.getElementById("api-section");
-const openAiApiKeyInput = document.getElementById("openai-api-key");
-const openAiModelInput = document.getElementById("openai-model");
+const apiProviderSelect = document.getElementById("api-provider");
+const apiKeyLabel = document.getElementById("api-key-label");
+const apiKeyInput = document.getElementById("api-key");
+const showApiKeyCheckbox = document.getElementById("show-api-key");
+const apiModelLabel = document.getElementById("api-model-label");
+const apiModelInput = document.getElementById("api-model");
 const questionInput = document.getElementById("question");
+const voiceInputButton = document.getElementById("voice-input-btn");
+const voiceInputLabel = document.getElementById("voice-input-label");
+const speechStatus = document.getElementById("speech-status");
 const followupInput = document.getElementById("followup-input");
 const statusEl = document.getElementById("status");
 const backToYoutubeBtn = document.getElementById("back-to-youtube-btn");
@@ -18,31 +26,791 @@ const quizQuestion = document.getElementById("quiz-question");
 const quizOptions = document.getElementById("quiz-options");
 const quizFeedback = document.getElementById("quiz-feedback");
 const quizNextBtn = document.getElementById("quiz-next-btn");
+const playlistBackButton = document.getElementById("playlist-back");
+const playlistBreadcrumb = document.getElementById("playlist-breadcrumb");
+const recommendationSearchInput = document.getElementById("recommendation-search");
+const recommendationCategorySelect = document.getElementById(
+  "recommendation-category",
+);
+const recommendationStatus = document.getElementById("recommendation-status");
+const recommendationsList = document.getElementById("recommendations-list");
 
 let quizQuestions = [];
 let quizIndex = 0;
 let quizScore = 0;
 let quizAnswered = false;
 let quizRequestPending = false;
+let recommendations = [];
+let recommendationPlaylists = [];
+let selectedPlaylistId = null;
+let recommendationLoadNote = "";
+let recommendationVideosExpanded = false;
+let activeSpeechRecognition = null;
+let aiConversationStarted = false;
 
+const API_PROVIDERS = {
+  openai: {
+    name: "OpenAI",
+    model: "gpt-4o-mini",
+    placeholder: "e.g., gpt-4o-mini",
+    keyPlaceholder: "sk-...",
+  },
+  google: {
+    name: "Google Gemini",
+    model: "gemini-2.0-flash",
+    placeholder: "e.g., gemini-2.0-flash",
+    keyPlaceholder: "Google AI API key",
+  },
+  anthropic: {
+    name: "Anthropic Claude",
+    model: "claude-3-5-haiku-20241022",
+    placeholder: "e.g., claude-3-5-haiku-20241022",
+    keyPlaceholder: "Anthropic API key",
+  },
+  grok: {
+    name: "xAI Grok",
+    model: "grok-2-latest",
+    placeholder: "e.g., grok-2-latest",
+    keyPlaceholder: "xAI API key",
+  },
+};
+
+/** implements:REQ-CE-Ais-004 */
+function getApiProviderSettings(provider = apiProviderSelect.value) {
+  return API_PROVIDERS[provider] || API_PROVIDERS.openai;
+}
+
+/** implements:REQ-CE-Ais-004 */
+function updateApiProviderUI(keys = {}, models = {}) {
+  const provider = apiProviderSelect.value;
+  const settings = getApiProviderSettings(provider);
+  apiKeyLabel.textContent = `${settings.name} API Key:`;
+  apiKeyInput.placeholder = settings.keyPlaceholder;
+  apiKeyInput.value = keys[provider] || "";
+  apiModelLabel.textContent = `${settings.name} Model:`;
+  apiModelInput.placeholder = settings.placeholder;
+  apiModelInput.value = models[provider] || settings.model;
+}
+
+/** implements:REQ-CE-Ais-005 */
+function getAiSourceIdentity() {
+  if (aiModeSelect.value === "tab") {
+    return `tab:${boundAiLabel.dataset.tabId || ""}`;
+  }
+  if (aiModeSelect.value === "api") {
+    return `api:${apiProviderSelect.value}:${apiModelInput.value.trim()}`;
+  }
+  return `ollama:${ollamaModelInput.value.trim() || "qwen3.5:4b"}`;
+}
+
+/** implements:REQ-CE-Ais-005 */
+function setAiIndicator(state, message) {
+  boundAiLabel.classList.remove("badge-red", "badge-yellow", "badge-green");
+  boundAiLabel.classList.add(`badge-${state}`);
+  aiStatusText.textContent = message;
+}
+
+/** implements:REQ-CE-Ais-005 */
+async function refreshAiIndicator() {
+  if (aiModeSelect.value === "tab") {
+    const tabId = boundAiLabel.dataset.tabId;
+    if (!tabId) {
+      setAiIndicator("red", "No AI tab selected");
+      return;
+    }
+    const sourceIdentity = getAiSourceIdentity();
+    try {
+      const tab = await chrome.tabs.get(Number(tabId));
+      if (sourceIdentity !== getAiSourceIdentity()) return;
+      boundAiLabel.dataset.tabTitle = tab.title || boundAiLabel.dataset.tabTitle;
+    } catch (error) {
+      if (sourceIdentity === getAiSourceIdentity()) {
+        setAiIndicator("red", `AI tab disconnected: ${error.message}`);
+      }
+      return;
+    }
+    setAiIndicator(
+      aiConversationStarted ? "green" : "yellow",
+      `${aiConversationStarted ? "Conversation started" : "Connected"}: ${boundAiLabel.dataset.tabTitle || "AI tab"}`,
+    );
+    return;
+  }
+
+  if (aiModeSelect.value === "api" && !apiKeyInput.value.trim()) {
+    setAiIndicator("red", `${getApiProviderSettings().name} API key required`);
+    return;
+  }
+  if (aiModeSelect.value === "api") {
+    setAiIndicator(
+      aiConversationStarted ? "green" : "yellow",
+      aiConversationStarted
+        ? `Conversation started: ${getApiProviderSettings().name}`
+        : `API key configured: ${getApiProviderSettings().name}`,
+    );
+    return;
+  }
+
+  const sourceIdentity = getAiSourceIdentity();
+  setAiIndicator("yellow", "Checking local Ollama...");
+  const controller = new AbortController();
+  const timeout = setTimeout(/** implements:REQ-CE-Ais-005 */ () => controller.abort(), 2000);
+  try {
+    const response = await fetch("http://localhost:11434/api/tags", {
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (sourceIdentity !== getAiSourceIdentity()) return;
+    setAiIndicator(
+      aiConversationStarted ? "green" : "yellow",
+      aiConversationStarted
+        ? "Conversation started: Local Ollama"
+        : "Connected: Local Ollama",
+    );
+  } catch (error) {
+    if (sourceIdentity === getAiSourceIdentity()) {
+      setAiIndicator("red", `Local Ollama unavailable: ${error.message}`);
+    }
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+/** implements:REQ-SB-Cht-003 */
+function getSpeechRecognitionConstructor() {
+  return window.SpeechRecognition || window.webkitSpeechRecognition;
+}
+
+/** implements:REQ-SB-Cht-003 */
+function setVoiceInputRecording(recording) {
+  voiceInputButton.setAttribute("aria-pressed", String(recording));
+  voiceInputButton.setAttribute(
+    "aria-label",
+    recording ? "Stop voice input" : "Start voice input",
+  );
+  voiceInputLabel.textContent = recording ? "Stop" : "Speak";
+}
+
+/** implements:REQ-SB-Cht-003 */
+function appendVoiceTranscript(transcript) {
+  const existingText = questionInput.value;
+  const separator = existingText && !/\s$/.test(existingText) ? " " : "";
+  questionInput.value = `${existingText}${separator}${transcript}`;
+}
+
+/** implements:REQ-SB-Cht-003 */
+function speechRecognitionErrorMessage(errorCode) {
+  const messages = {
+    "not-allowed": "Microphone access was denied. Allow microphone access and try again.",
+    "service-not-allowed": "The browser speech service is unavailable.",
+    "audio-capture": "No microphone was found.",
+    "no-speech": "No speech was detected. Try again.",
+    network: "Speech recognition needs a network connection.",
+  };
+  return messages[errorCode] || `Speech recognition error: ${errorCode}.`;
+}
+
+/** implements:REQ-SB-Cht-003 */
+function startVoiceInput() {
+  const SpeechRecognition = getSpeechRecognitionConstructor();
+  if (!SpeechRecognition) {
+    voiceInputButton.disabled = true;
+    speechStatus.textContent =
+      "Voice input is not supported by this browser.";
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  let finalTranscript = "";
+  let recognitionError = "";
+  recognition.lang = navigator.language || "en-US";
+  recognition.continuous = false;
+  recognition.interimResults = true;
+  activeSpeechRecognition = recognition;
+  voiceInputButton.disabled = false;
+  setVoiceInputRecording(true);
+  speechStatus.textContent = "Starting voice input...";
+
+  recognition.onstart = /** implements:REQ-SB-Cht-003 */ () => {
+    speechStatus.textContent = "Listening...";
+  };
+  recognition.onresult = /** implements:REQ-SB-Cht-003 */ (event) => {
+    let interimTranscript = "";
+    for (let index = event.resultIndex; index < event.results.length; index++) {
+      const result = event.results[index];
+      const transcript = result[0]?.transcript || "";
+      if (result.isFinal) {
+        finalTranscript += `${transcript} `;
+      } else {
+        interimTranscript += transcript;
+      }
+    }
+    speechStatus.textContent = interimTranscript
+      ? `Listening: ${interimTranscript}`
+      : "Listening...";
+  };
+  recognition.onerror = /** implements:REQ-SB-Cht-003 */ (event) => {
+    recognitionError = speechRecognitionErrorMessage(event.error);
+  };
+  recognition.onend = /** implements:REQ-SB-Cht-003 */ () => {
+    if (activeSpeechRecognition !== recognition) return;
+    activeSpeechRecognition = null;
+    voiceInputButton.disabled = false;
+    setVoiceInputRecording(false);
+
+    const transcript = finalTranscript.trim();
+    if (transcript) {
+      appendVoiceTranscript(transcript);
+      speechStatus.textContent =
+        "Dictation added. Review it, then click Pause Video & Ask AI.";
+    } else {
+      speechStatus.textContent =
+        recognitionError || "No speech was detected. Click Speak to try again.";
+    }
+  };
+
+  try {
+    recognition.start();
+  } catch (error) {
+    activeSpeechRecognition = null;
+    voiceInputButton.disabled = false;
+    setVoiceInputRecording(false);
+    speechStatus.textContent = `Could not start voice input: ${error.message}`;
+  }
+}
+
+/** implements:REQ-SB-Cht-003 */
+function stopVoiceInput() {
+  if (!activeSpeechRecognition) return false;
+  voiceInputButton.disabled = true;
+  speechStatus.textContent = "Finishing voice input...";
+  try {
+    activeSpeechRecognition.stop();
+    return true;
+  } catch (error) {
+    voiceInputButton.disabled = false;
+    speechStatus.textContent = `Could not stop voice input: ${error.message}`;
+    return false;
+  }
+}
+
+/** implements:REQ-CE-Lib-002 */
+function normalizeRecommendationCatalog(catalog) {
+  if (
+    catalog &&
+    Array.isArray(catalog.videos) &&
+    Array.isArray(catalog.playlists)
+  ) {
+    return catalog;
+  }
+  if (!catalog || !Array.isArray(catalog.recommendations)) {
+    throw new Error("Recommendation catalog has an invalid structure.");
+  }
+
+  const playlists = [];
+  const videosById = new Map();
+  const visit = /** implements:REQ-CE-Lib-002 */ (node, parentId = null) => {
+    if (!node || typeof node !== "object" || Array.isArray(node)) {
+      throw new Error("Recommendation nodes must be objects.");
+    }
+
+    if ("url" in node) {
+      if (
+        typeof node.id !== "string" ||
+        typeof node.title !== "string" ||
+        typeof node.url !== "string" ||
+        !node.url
+      ) {
+        throw new Error("Recommendation videos require an id, title, and URL.");
+      }
+      const video = {
+        ...node,
+        playlist_ids: [
+          ...new Set([
+            ...(Array.isArray(node.playlist_ids) ? node.playlist_ids : []),
+            ...(parentId ? [parentId] : []),
+          ]),
+        ],
+      };
+      const existing = videosById.get(video.id);
+      if (existing) {
+        existing.playlist_ids = [
+          ...new Set([...existing.playlist_ids, ...video.playlist_ids]),
+        ];
+      } else {
+        videosById.set(video.id, video);
+      }
+      return;
+    }
+
+    if (typeof node.id !== "string" || typeof node.title !== "string") {
+      throw new Error("Recommendation folders require an id and title.");
+    }
+    playlists.push({
+      id: node.id,
+      title: node.title,
+      parent_id: parentId,
+      youtube_url: node.youtube_url || null,
+    });
+    const children = node.children ?? [];
+    if (!Array.isArray(children)) {
+      throw new Error(`Children for folder "${node.title}" must be an array.`);
+    }
+    children.forEach(/** implements:REQ-CE-Lib-002 */ (child) => visit(child, node.id));
+  };
+  catalog.recommendations.forEach(/** implements:REQ-CE-Lib-002 */ (node) => visit(node));
+  return { playlists, videos: [...videosById.values()] };
+}
+
+/** implements:REQ-CE-Lib-002 */
+function mergeRecommendationCatalogs(...catalogs) {
+  const playlistsById = new Map();
+  const videosById = new Map();
+
+  catalogs.forEach(/** implements:REQ-CE-Lib-002 */ (catalog) => {
+    catalog.playlists.forEach(/** implements:REQ-CE-Lib-002 */ (playlist) => {
+      const existing = playlistsById.get(playlist.id);
+      if (existing) {
+        existing.youtube_url ||= playlist.youtube_url;
+      } else {
+        playlistsById.set(playlist.id, { ...playlist });
+      }
+    });
+    catalog.videos.forEach(/** implements:REQ-CE-Lib-002 */ (video) => {
+      const existing = videosById.get(video.id);
+      if (existing) {
+        existing.playlist_ids = [
+          ...new Set([
+            ...(existing.playlist_ids || []),
+            ...(video.playlist_ids || []),
+          ]),
+        ];
+        existing.tags = [
+          ...new Set([...(existing.tags || []), ...(video.tags || [])]),
+        ];
+      } else {
+        videosById.set(video.id, {
+          ...video,
+          playlist_ids: [...(video.playlist_ids || [])],
+          tags: [...(video.tags || [])],
+        });
+      }
+    });
+  });
+
+  return {
+    playlists: [...playlistsById.values()],
+    videos: [...videosById.values()],
+  };
+}
+
+/** implements:REQ-CE-Lib-004 */
+function applyRecommendationUpdates(catalog, updates) {
+  const playlists = new Map(catalog.playlists.map(/** implements:REQ-CE-Lib-004 */ (item) => [item.id, item]));
+  const videos = new Map(catalog.videos.map(/** implements:REQ-CE-Lib-004 */ (item) => [item.id, item]));
+
+  (updates.delete_playlists || []).forEach(/** implements:REQ-CE-Lib-004 */ (id) => playlists.delete(id));
+  (updates.delete_videos || []).forEach(/** implements:REQ-CE-Lib-004 */ (id) => videos.delete(id));
+  (updates.upsert_playlists || []).forEach(/** implements:REQ-CE-Lib-004 */ (item) => 
+    playlists.set(item.id, item),
+  );
+  (updates.upsert_videos || []).forEach(/** implements:REQ-CE-Lib-004 */ (item) => videos.set(item.id, item));
+
+  return {
+    playlists: [...playlists.values()],
+    videos: [...videos.values()],
+  };
+}
+
+/** implements:REQ-CE-Cht-004 */
 async function getCachedContextIdentity() {
   return chrome.storage.local.get([
     "aiContextVideoId",
     "aiContextTitle",
     "aiContextChapter",
     "aiContextText",
+    "aiContextMode",
+    "aiContextProvider",
   ]);
 }
 
+/** implements:REQ-CE-Cht-004 */
 async function cacheContextIdentity(identity) {
   await chrome.storage.local.set({
     aiContextVideoId: identity.videoId || "",
     aiContextTitle: identity.title || "",
     aiContextChapter: identity.chapter || "",
     aiContextText: identity.context || "",
+    aiContextMode: identity.mode || "",
+    aiContextProvider: identity.provider || "",
   });
 }
 
+/** implements:REQ-CE-Lib-005 */
+function getPlaylistPath(playlistId) {
+  const byId = new Map(recommendationPlaylists.map(/** implements:REQ-CE-Lib-005 */ (playlist) => [playlist.id, playlist]));
+  const path = [];
+  let current = byId.get(playlistId);
+
+  while (current && path.length <= recommendationPlaylists.length) {
+    path.unshift(current);
+    current = current.parent_id ? byId.get(current.parent_id) : null;
+  }
+  return path;
+}
+
+/** implements:REQ-CE-Lib-005 */
+function getDescendantPlaylistIds(playlistId) {
+  const descendants = new Set([playlistId]);
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const playlist of recommendationPlaylists) {
+      if (playlist.parent_id && descendants.has(playlist.parent_id) && !descendants.has(playlist.id)) {
+        descendants.add(playlist.id);
+        changed = true;
+      }
+    }
+  }
+  return descendants;
+}
+
+/** implements:REQ-CE-Lib-005 */
+function renderPlaylistBreadcrumb() {
+  playlistBreadcrumb.replaceChildren();
+  const addCrumb = /** implements:REQ-CE-Lib-005 */ (label, playlistId) => {
+    const crumb = document.createElement("button");
+    crumb.type = "button";
+    crumb.className = "playlist-crumb";
+    crumb.textContent = label;
+    crumb.addEventListener("click", /** implements:REQ-CE-Lib-005 */ () => {
+      selectedPlaylistId = playlistId;
+      recommendationVideosExpanded = false;
+      renderRecommendations();
+    });
+    playlistBreadcrumb.appendChild(crumb);
+  };
+
+  addCrumb("All videos", null);
+  const path = selectedPlaylistId ? getPlaylistPath(selectedPlaylistId) : [];
+  path.forEach(/** implements:REQ-CE-Lib-005 */ (playlist) => {
+    const separator = document.createElement("span");
+    separator.textContent = "›";
+    separator.setAttribute("aria-hidden", "true");
+    playlistBreadcrumb.appendChild(separator);
+    addCrumb(playlist.title, playlist.id);
+  });
+
+  playlistBackButton.style.display = selectedPlaylistId ? "block" : "none";
+}
+
+/** implements:REQ-CE-Lib-005 */
+function renderPlaylistFolder(playlist) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "recommendation-card playlist-folder";
+
+  const title = document.createElement("span");
+  title.className = "recommendation-title";
+  title.textContent = playlist.title;
+
+  const descendants = getDescendantPlaylistIds(playlist.id);
+  const childCount = recommendationPlaylists.filter(
+    /** implements:REQ-CE-Lib-005 */ (item) => item.parent_id === playlist.id,
+  ).length;
+  const videoCount = recommendations.filter(/** implements:REQ-CE-Lib-005 */ (video) => 
+    (video.playlist_ids || []).some(/** implements:REQ-CE-Lib-005 */ (id) => descendants.has(id)),
+  ).length;
+  const meta = document.createElement("span");
+  meta.className = "recommendation-meta";
+  meta.textContent = `${playlist.youtube_url ? "YouTube playlist" : "Folder"} · ${childCount} subfolders · ${videoCount} videos`;
+
+  button.append(title, meta);
+  button.addEventListener("click", /** implements:REQ-CE-Lib-005 */ () => {
+    selectedPlaylistId = playlist.id;
+    recommendationVideosExpanded = false;
+    renderRecommendations();
+  });
+  return button;
+}
+
+/** implements:REQ-CE-Lib-001 */
+function renderRecommendationVideo(video, searching) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "recommendation-card";
+
+  const title = document.createElement("span");
+  title.className = "recommendation-title";
+  title.textContent = video.title;
+
+  const playlistNames = (video.playlist_ids || [])
+    .map(/** implements:REQ-CE-Lib-001 */ (id) => getPlaylistPath(id).map(/** implements:REQ-CE-Lib-001 */ (playlist) => playlist.title).join(" › "))
+    .filter(Boolean);
+  const meta = document.createElement("span");
+  meta.className = "recommendation-meta";
+  meta.textContent = [
+    video.category,
+    ...(searching ? playlistNames : []),
+    ...(video.tags || []).slice(0, 5),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  button.append(title, meta);
+  button.addEventListener("click", /** implements:REQ-CE-Lib-001 */ () => openRecommendedVideo(video));
+  return button;
+}
+
+/**
+ * implements:REQ-CE-Lib-001
+ * implements:REQ-SB-Sug-001
+ */
+function renderRecommendations() {
+  const search = recommendationSearchInput.value.trim().toLowerCase();
+  const category = recommendationCategorySelect.value;
+  const visiblePlaylistIds = selectedPlaylistId
+    ? getDescendantPlaylistIds(selectedPlaylistId)
+    : null;
+
+  renderPlaylistBreadcrumb();
+  recommendationsList.replaceChildren();
+
+  const folders = search
+    ? []
+    : recommendationPlaylists.filter(
+        /** implements:REQ-CE-Lib-001 */ (playlist) => 
+          (playlist.parent_id || null) === selectedPlaylistId,
+      );
+  folders.forEach(/** implements:REQ-CE-Lib-001 */ (playlist) => 
+    recommendationsList.appendChild(renderPlaylistFolder(playlist)),
+  );
+
+  const filteredVideos = recommendations.filter(/** implements:REQ-CE-Lib-001 */ (video) => {
+    const playlistNames = (video.playlist_ids || []).flatMap(/** implements:REQ-CE-Lib-001 */ (id) => 
+      getPlaylistPath(id).map(/** implements:REQ-CE-Lib-001 */ (playlist) => playlist.title),
+    );
+    const searchable = [
+      video.title,
+      video.category,
+      video.description,
+      ...(video.tags || []),
+      ...playlistNames,
+    ]
+      .join(" ")
+      .toLowerCase();
+    const inFolder =
+      !visiblePlaylistIds ||
+      (video.playlist_ids || []).some(/** implements:REQ-CE-Lib-001 */ (id) => visiblePlaylistIds.has(id));
+    const ungroupedAtRoot =
+      selectedPlaylistId || search || (video.playlist_ids || []).length === 0;
+    return (
+      inFolder &&
+      ungroupedAtRoot &&
+      (!category || video.category === category) &&
+      searchable.includes(search)
+    );
+  });
+
+  if (filteredVideos.length) {
+    const videoToggle = document.createElement("button");
+    videoToggle.type = "button";
+    videoToggle.className = "recommendation-video-toggle";
+    videoToggle.textContent = `${recommendationVideosExpanded ? "Hide" : "Show"} videos (${filteredVideos.length})`;
+    videoToggle.setAttribute(
+      "aria-expanded",
+      String(recommendationVideosExpanded),
+    );
+    videoToggle.setAttribute("aria-controls", "recommendation-video-list");
+
+    const videoList = document.createElement("div");
+    videoList.id = "recommendation-video-list";
+    videoList.className = "recommendation-video-list";
+    videoList.hidden = !recommendationVideosExpanded;
+    filteredVideos.forEach(/** implements:REQ-CE-Lib-001 */ (video) => 
+      videoList.appendChild(renderRecommendationVideo(video, Boolean(search))),
+    );
+    videoToggle.addEventListener("click", /** implements:REQ-CE-Lib-001 */ () => {
+      recommendationVideosExpanded = !recommendationVideosExpanded;
+      videoList.hidden = !recommendationVideosExpanded;
+      videoToggle.textContent = `${recommendationVideosExpanded ? "Hide" : "Show"} videos (${filteredVideos.length})`;
+      videoToggle.setAttribute(
+        "aria-expanded",
+        String(recommendationVideosExpanded),
+      );
+    });
+
+    recommendationsList.append(videoToggle, videoList);
+  }
+
+  if (filteredVideos.length || folders.length) {
+    recommendationStatus.textContent = `${folders.length} folder${folders.length === 1 ? "" : "s"} · ${filteredVideos.length} video${filteredVideos.length === 1 ? "" : "s"}`;
+  } else if (selectedPlaylistId && !search && !category) {
+    recommendationStatus.textContent = "This folder is empty.";
+  } else if (recommendations.length) {
+    recommendationStatus.textContent = "No videos or folders match these filters.";
+  } else {
+    recommendationStatus.textContent =
+      "No recommendations yet. Add entries to the extension or server catalog.";
+  }
+  if (recommendationLoadNote) {
+    recommendationStatus.textContent += ` · ${recommendationLoadNote}`;
+  }
+}
+
+/**
+ * implements:REQ-CE-Lib-002
+ * implements:REQ-CE-Lib-003
+ * implements:REQ-SB-Sug-002
+ */
+async function loadRecommendations() {
+  try {
+    const bundledResponse = await fetch(
+      chrome.runtime.getURL("sidepanel/recommendations.json"),
+    );
+    if (!bundledResponse.ok) {
+      throw new Error(
+        `Bundled recommendations returned HTTP ${bundledResponse.status}`,
+      );
+    }
+    const bundledCatalog = normalizeRecommendationCatalog(
+      await bundledResponse.json(),
+    );
+
+    const stored = await chrome.storage.local.get([
+      "serverRecommendationCatalog",
+      "recommendationVersion",
+    ]);
+    let serverCatalog = null;
+    if (stored.serverRecommendationCatalog) {
+      try {
+        serverCatalog = normalizeRecommendationCatalog(
+          stored.serverRecommendationCatalog,
+        );
+      } catch {
+        serverCatalog = null;
+      }
+    }
+    recommendationLoadNote = "Bundled catalog loaded";
+    try {
+      const currentVersion = serverCatalog
+        ? stored.recommendationVersion || ""
+        : "";
+      const serverResponse = await fetch(
+        `http://127.0.0.1:8000/api/recommendations?version=${encodeURIComponent(currentVersion)}`,
+      );
+      if (!serverResponse.ok) {
+        throw new Error(
+          `Recommendations server returned HTTP ${serverResponse.status}`,
+        );
+      }
+      const syncResponse = await serverResponse.json();
+      if (syncResponse.full) {
+        serverCatalog = normalizeRecommendationCatalog(syncResponse.catalog);
+      } else if (serverCatalog) {
+        serverCatalog = applyRecommendationUpdates(
+          serverCatalog,
+          syncResponse.updates || {},
+        );
+      } else {
+        throw new Error("Server returned a delta without a cached catalog.");
+      }
+      await chrome.storage.local.set({
+        serverRecommendationCatalog: serverCatalog,
+        recommendationVersion: syncResponse.version,
+      });
+      recommendationLoadNote = "Bundled + server catalogs";
+    } catch (error) {
+      recommendationLoadNote = serverCatalog
+        ? `Server unavailable; using cached server catalog (${error.message})`
+        : `Server unavailable; using bundled catalog (${error.message})`;
+    }
+
+    const catalog = mergeRecommendationCatalogs(
+      bundledCatalog,
+      ...(serverCatalog ? [serverCatalog] : []),
+    );
+    recommendations = catalog.videos;
+    recommendationPlaylists = catalog.playlists;
+    const categories = [...new Set(recommendations.map(/** implements:REQ-CE-Lib-003 */ (video) => video.category))]
+      .filter(Boolean)
+      .sort(/** implements:REQ-CE-Lib-003 */ (a, b) => a.localeCompare(b));
+    recommendationCategorySelect.replaceChildren(
+      new Option("All categories", ""),
+      ...categories.map(/** implements:REQ-CE-Lib-003 */ (category) => new Option(category, category)),
+    );
+    renderRecommendations();
+  } catch (error) {
+    recommendationStatus.textContent = `Could not load videos: ${error.message}`;
+  }
+}
+
+/** implements:REQ-CE-Lib-001 */
+async function waitForTabLoad(tabId) {
+  await new Promise(/** implements:REQ-CE-Lib-001 */ (resolve, reject) => {
+    let timeout;
+    const cleanup = /** implements:REQ-CE-Lib-001 */ () => {
+      chrome.tabs.onUpdated.removeListener(onUpdated);
+      clearTimeout(timeout);
+    };
+    const finish = /** implements:REQ-CE-Lib-001 */ (error) => {
+      cleanup();
+      if (error) reject(error);
+      else resolve();
+    };
+    const onUpdated = /** implements:REQ-CE-Lib-001 */ (updatedTabId, changeInfo) => {
+      if (updatedTabId === tabId && changeInfo.status === "complete") {
+        finish();
+      }
+    };
+
+    chrome.tabs.onUpdated.addListener(onUpdated);
+    timeout = setTimeout(
+      /** implements:REQ-CE-Lib-001 */ () => finish(new Error("Timed out waiting for the YouTube page to load.")),
+      30000,
+    );
+    chrome.tabs
+      .get(tabId)
+      .then(/** implements:REQ-CE-Lib-001 */ (tab) => {
+        if (tab.status === "complete") finish();
+      })
+      .catch(finish);
+  });
+}
+
+/** implements:REQ-CE-Lib-001 */
+async function openRecommendedVideo(video) {
+  try {
+    const tab = await chrome.tabs.create({ url: video.url, active: true });
+    if (!tab.id) throw new Error("Chrome did not return a tab ID.");
+
+    boundYtTabId = tab.id;
+    cachedVideoTitle = video.title;
+    userEditedContext = false;
+    await chrome.storage.local.set({
+      ytTabId: tab.id,
+      ytTabTitle: video.title,
+    });
+    setYtIndicator("yellow", `Connecting: ${video.title}...`);
+    recommendationStatus.textContent = `Opening "${video.title}"...`;
+
+    await waitForTabLoad(tab.id);
+    const ping = await sendMessageWithAutoInject(tab.id, { type: "PING" });
+    if (!ping) throw new Error("Could not attach the YouTube caption reader.");
+
+    recommendationStatus.textContent = `YouTube source: ${video.title}`;
+    statusEl.textContent = "Recommended video opened and connected as the source.";
+    refreshContextBox(true);
+  } catch (error) {
+    recommendationStatus.textContent = `Could not open video: ${error.message}`;
+    statusEl.textContent = `YouTube source error: ${error.message}`;
+  }
+}
+
+/**
+ * implements:REQ-CE-Ais-001
+ * implements:REQ-CE-Ais-003
+ * implements:REQ-SB-Gen-002
+ */
 function updateModeUI(mode) {
   tabTargetSection.style.display = mode === "tab" ? "block" : "none";
   ollamaSection.style.display = mode === "ollama" ? "block" : "none";
@@ -53,9 +821,10 @@ function updateModeUI(mode) {
   document.getElementById("followup-section").style.display = tabMode
     ? "none"
     : "";
-  backToYoutubeBtn.style.display = tabMode ? "block" : "none";
+  backToYoutubeBtn.textContent = tabMode ? "Back to YouTube" : "Resume YouTube";
   startQuizBtn.style.display = "block";
   if (tabMode) quizSection.style.display = "none";
+  refreshAiIndicator();
 }
 
 chrome.storage.local.get(
@@ -68,10 +837,14 @@ chrome.storage.local.get(
     "ollamaModel",
     "enableThinking",
     "lookbackSeconds",
+    "apiProvider",
+    "apiKeys",
+    "apiModels",
     "openaiApiKey",
     "openaiModel",
+    "aiConversationSource",
   ],
-  (data) => {
+  /** implements:REQ-SB-Gen-001 */ (data) => {
     if (data.ytTabId) {
       boundYtTabId = data.ytTabId;
       cachedVideoTitle = data.ytTabTitle || "YouTube Video";
@@ -84,42 +857,109 @@ chrome.storage.local.get(
 
       refreshContextBox(true);
     }
-    if (data.aiTabId)
-      boundAiLabel.textContent = `Target AI Tab: ${data.aiTabTitle || "Tab #" + data.aiTabId}`;
+    if (data.aiTabId) {
+      boundAiLabel.dataset.tabId = String(data.aiTabId);
+      boundAiLabel.dataset.tabTitle = data.aiTabTitle || `Tab #${data.aiTabId}`;
+      aiStatusText.textContent = `Connected: ${boundAiLabel.dataset.tabTitle}`;
+    }
 
     const mode = data.aiMode || "ollama";
     aiModeSelect.value = mode;
-    updateModeUI(mode);
-
     if (data.ollamaModel) ollamaModelInput.value = data.ollamaModel;
-    if (data.openaiApiKey) openAiApiKeyInput.value = data.openaiApiKey;
-    if (data.openaiModel) openAiModelInput.value = data.openaiModel;
+    const apiKeys = { ...(data.apiKeys || {}) };
+    const apiModels = { ...(data.apiModels || {}) };
+    if (data.openaiApiKey && !apiKeys.openai) apiKeys.openai = data.openaiApiKey;
+    if (data.openaiModel && !apiModels.openai) apiModels.openai = data.openaiModel;
+    apiProviderSelect.value = API_PROVIDERS[data.apiProvider]
+      ? data.apiProvider
+      : "openai";
+    updateApiProviderUI(apiKeys, apiModels);
+    if (data.openaiApiKey || data.openaiModel) {
+      chrome.storage.local.set({ apiKeys, apiModels });
+    }
     thinkingCheckbox.checked = Boolean(data.enableThinking);
     if (data.lookbackSeconds) {
       slider.value = data.lookbackSeconds;
       sliderVal.textContent = data.lookbackSeconds;
     }
+    aiConversationStarted =
+      data.aiConversationSource === getAiSourceIdentity();
+    updateModeUI(mode);
   },
 );
 
-aiModeSelect.addEventListener("change", () => {
+recommendationSearchInput.addEventListener("input", renderRecommendations);
+recommendationCategorySelect.addEventListener("change", renderRecommendations);
+playlistBackButton.addEventListener("click", /** implements:REQ-CE-Lib-001 */ () => {
+  const current = recommendationPlaylists.find(
+    /** implements:REQ-CE-Lib-001 */ (playlist) => playlist.id === selectedPlaylistId,
+  );
+  selectedPlaylistId = current?.parent_id || null;
+  recommendationVideosExpanded = false;
+  renderRecommendations();
+});
+voiceInputButton.addEventListener("click", /** implements:REQ-SB-Cht-003 */ () => {
+  if (activeSpeechRecognition) {
+    stopVoiceInput();
+  } else {
+    startVoiceInput();
+  }
+});
+if (!getSpeechRecognitionConstructor()) {
+  voiceInputButton.disabled = true;
+  speechStatus.textContent = "Voice input is not supported by this browser.";
+}
+loadRecommendations();
+
+aiModeSelect.addEventListener("change", /** implements:REQ-CE-Ais-001 */ () => {
+  aiConversationStarted = false;
+  chrome.storage.local.set({ aiConversationSource: "" });
   chrome.storage.local.set({ aiMode: aiModeSelect.value });
   updateModeUI(aiModeSelect.value);
 });
-ollamaModelInput.addEventListener("input", () =>
+ollamaModelInput.addEventListener("input", /** implements:REQ-CE-Ais-003 */ () => 
   chrome.storage.local.set({ ollamaModel: ollamaModelInput.value.trim() }),
 );
-thinkingCheckbox.addEventListener("change", () =>
+thinkingCheckbox.addEventListener("change", /** implements:REQ-CE-Ais-003 */ () => 
   chrome.storage.local.set({ enableThinking: thinkingCheckbox.checked }),
 );
-openAiApiKeyInput.addEventListener("input", () =>
-  chrome.storage.local.set({ openaiApiKey: openAiApiKeyInput.value.trim() }),
-);
-openAiModelInput.addEventListener("input", () =>
-  chrome.storage.local.set({ openaiModel: openAiModelInput.value.trim() }),
-);
+apiProviderSelect.addEventListener("change", /** implements:REQ-CE-Ais-004 */ async () => {
+  const { apiKeys = {}, apiModels = {} } = await chrome.storage.local.get([
+    "apiKeys",
+    "apiModels",
+  ]);
+  aiConversationStarted = false;
+  await chrome.storage.local.set({
+    apiProvider: apiProviderSelect.value,
+    aiConversationSource: "",
+  });
+  updateApiProviderUI(apiKeys, apiModels);
+  refreshAiIndicator();
+});
+apiKeyInput.addEventListener("input", /** implements:REQ-CE-Ais-004 */ async () => {
+  const { apiKeys = {} } = await chrome.storage.local.get("apiKeys");
+  apiKeys[apiProviderSelect.value] = apiKeyInput.value.trim();
+  await chrome.storage.local.set({ apiKeys });
+  refreshAiIndicator();
+});
+apiModelInput.addEventListener("input", /** implements:REQ-CE-Ais-004 */ async () => {
+  const { apiModels = {} } = await chrome.storage.local.get("apiModels");
+  apiModels[apiProviderSelect.value] = apiModelInput.value.trim();
+  aiConversationStarted = false;
+  await chrome.storage.local.set({ apiModels, aiConversationSource: "" });
+  refreshAiIndicator();
+});
+showApiKeyCheckbox.addEventListener("change", /** implements:REQ-CE-Ais-004 */ () => {
+  apiKeyInput.type = showApiKeyCheckbox.checked ? "text" : "password";
+});
+ollamaModelInput.addEventListener("change", /** implements:REQ-CE-Ais-003 */ () => {
+  aiConversationStarted = false;
+  chrome.storage.local.set({ aiConversationSource: "" });
+  refreshAiIndicator();
+});
 
-document.getElementById("bind-yt-btn").addEventListener("click", async () => {
+/** implements:REQ-CE-Vis-001 */
+async function bindYouTubeTab() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab?.id || !tab.url?.includes("youtube.com")) {
     statusEl.textContent = "Switch to a YouTube tab first.";
@@ -141,38 +981,67 @@ document.getElementById("bind-yt-btn").addEventListener("click", async () => {
     return;
   }
   refreshContextBox(true);
-});
+}
 
-document.getElementById("bind-ai-btn").addEventListener("click", async () => {
+document.getElementById("bind-yt-btn").addEventListener("click", bindYouTubeTab);
+
+/** implements:REQ-CE-Ais-002 */
+async function bindAiTab() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab?.id) return;
   await chrome.storage.local.set({
     aiTabId: tab.id,
     aiTabTitle: tab.title || "Selected Tab",
   });
-  boundAiLabel.textContent = `Target AI Tab: ${tab.title}`;
+  boundAiLabel.dataset.tabId = String(tab.id);
+  boundAiLabel.dataset.tabTitle = tab.title || `Tab #${tab.id}`;
+  aiConversationStarted = false;
+  setAiIndicator("yellow", `Connected: ${boundAiLabel.dataset.tabTitle}`);
   statusEl.textContent = "AI target tab saved!";
-});
+}
 
-document.getElementById("ask-btn").addEventListener("click", async () => {
+document.getElementById("bind-ai-btn").addEventListener("click", bindAiTab);
+
+/**
+ * implements:REQ-CE-Cht-001
+ * implements:REQ-CE-Cht-002
+ * implements:REQ-CE-Cht-003
+ * implements:REQ-CE-Cht-004
+ * implements:REQ-SB-Cht-002
+ * implements:REQ-SB-Gen-001
+ */
+async function askQuestion() {
+  if (activeSpeechRecognition) {
+    stopVoiceInput();
+    statusEl.textContent =
+      "Finishing voice input. Click Pause Video & Ask AI again after transcription.";
+    return;
+  }
   const question = questionInput.value.trim();
-  if (!question) return (statusEl.textContent = "Type a question first.");
+  if (!question) {
+    statusEl.textContent = "Type a question first.";
+    questionInput.focus();
+    return;
+  }
   if (!boundYtTabId)
     return (statusEl.textContent = "Connect a YouTube tab first.");
 
   const mode = aiModeSelect.value;
+  const provider = apiProviderSelect.value;
+  const providerSettings = getApiProviderSettings(provider);
   const model =
     mode === "api"
-      ? openAiModelInput.value.trim() || "gpt-4o-mini"
+      ? apiModelInput.value.trim() || providerSettings.model
       : ollamaModelInput.value.trim() || "qwen3.5:4b";
-  const { aiTabId, aiTabTitle } = await chrome.storage.local.get([
+  const { aiTabId, aiTabTitle, apiKeys = {} } = await chrome.storage.local.get([
     "aiTabId",
     "aiTabTitle",
+    "apiKeys",
   ]);
   if (mode === "tab" && !aiTabId)
     return (statusEl.textContent = "Select an AI target tab first.");
-  if (mode === "api" && !openAiApiKeyInput.value.trim())
-    return (statusEl.textContent = "Enter an OpenAI API key first.");
+  if (mode === "api" && !(apiKeys[provider] || apiKeyInput.value.trim()))
+    return (statusEl.textContent = `Enter a ${providerSettings.name} API key first.`);
 
   const res = await sendMessageWithAutoInject(boundYtTabId, {
     type: "PAUSE_AND_GET_CONTEXT",
@@ -197,36 +1066,60 @@ document.getElementById("ask-btn").addEventListener("click", async () => {
     .replace(/[\r\n]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-  const finalPrompt = `Video: "${title}" Chapter: "${chapter}" Context: ${cleanContext} Question: ${cleanQuestion}`;
+  const cachedIdentity = await getCachedContextIdentity();
+  const contextProvider =
+    mode === "tab"
+      ? String(aiTabId)
+      : mode === "api"
+        ? `${provider}:${model}`
+        : model;
+  const identityChanged =
+    !cachedIdentity.aiContextVideoId ||
+    (videoId
+      ? cachedIdentity.aiContextVideoId !== videoId
+      : cachedIdentity.aiContextTitle !== title) ||
+    cachedIdentity.aiContextChapter !== chapter ||
+    cachedIdentity.aiContextMode !== mode ||
+    cachedIdentity.aiContextProvider !== contextProvider;
+  const finalPrompt = identityChanged
+    ? `I am watching YT Video: ${title} at Chapter:${chapter} with context:${cleanContext} My Question: ${cleanQuestion}`
+    : `Context: ${cleanContext} Question: ${cleanQuestion}`;
   await cacheContextIdentity({
     videoId,
     title,
     chapter,
     context: cleanContext,
+    mode,
+    provider: contextProvider,
   });
 
   userEditedContext = false;
   if (mode !== "tab") {
-    clearChatThread();
+    if (identityChanged) clearChatThread();
     appendUserBubble(question);
   }
-  navigator.clipboard.writeText(finalPrompt).catch(() => {});
+  navigator.clipboard.writeText(finalPrompt).catch(/** implements:REQ-CE-Cht-002 */ () => {});
+  setAiIndicator("yellow", `Sending to ${mode === "api" ? providerSettings.name : mode === "ollama" ? "Ollama" : aiTabTitle || "AI tab"}...`);
   statusEl.textContent =
     mode === "tab"
       ? "Video paused. Pasting prompt into the AI tab..."
       : "Video paused. Sending directly to AI...";
 
   chrome.runtime.sendMessage({
-    type: "OPEN_AI_WITH_PROMPT",
+    type: identityChanged ? "OPEN_AI_WITH_PROMPT" : "FOLLOW_UP_PROMPT",
     provider: aiTabTitle || "AI Tab",
     mode,
+    apiProvider: provider,
     model,
     enableThinking: thinkingCheckbox.checked,
-    apiKey: openAiApiKeyInput.value.trim(),
+    apiKey: apiKeys[provider] || apiKeyInput.value.trim(),
     prompt: finalPrompt,
   });
-});
+}
 
+document.getElementById("ask-btn").addEventListener("click", askQuestion);
+
+/** implements:REQ-SB-Gen-001 */
 function parseQuizText(text) {
   const cleaned = text
     .replace(/```(?:text|tsv|csv)?/gi, "")
@@ -235,18 +1128,18 @@ function parseQuizText(text) {
 
   return cleaned
     .split(/\r?\n/)
-    .map((line) => line.trim())
+    .map(/** implements:REQ-SB-Gen-001 */ (line) => line.trim())
     .filter(Boolean)
-    .map((line) => line.split("\t"))
-    .filter((fields) => fields.length >= 6)
-    .map((fields) => ({
+    .map(/** implements:REQ-SB-Gen-001 */ (line) => line.split("\t"))
+    .filter(/** implements:REQ-SB-Gen-001 */ (fields) => fields.length >= 6)
+    .map(/** implements:REQ-SB-Gen-001 */ (fields) => ({
       question: fields[0].replace(/^Q\d*[:.)\s-]*/i, "").trim(),
-      options: fields.slice(1, 5).map((option) => option.trim()),
+      options: fields.slice(1, 5).map(/** implements:REQ-SB-Gen-001 */ (option) => option.trim()),
       answer: fields[5].trim().toUpperCase().replace(/[^A-D]/g, "").slice(0, 1),
       explanation: fields[6]?.trim() || "",
     }))
     .filter(
-      (item) =>
+      /** implements:REQ-SB-Gen-001 */ (item) => 
         item.question &&
         item.options.length === 4 &&
         item.options.every(Boolean) &&
@@ -254,6 +1147,7 @@ function parseQuizText(text) {
     );
 }
 
+/** implements:REQ-SB-Gen-001 */
 function renderQuizQuestion() {
   quizAnswered = false;
   quizFeedback.textContent = "";
@@ -279,18 +1173,18 @@ function renderQuizQuestion() {
   quizQuestion.textContent = item.question;
   quizOptions.innerHTML = "";
 
-  item.options.forEach((option, optionIndex) => {
+  item.options.forEach(/** implements:REQ-SB-Gen-001 */ (option, optionIndex) => {
     const letter = String.fromCharCode(65 + optionIndex);
     const label = document.createElement("label");
     label.className = "quiz-option";
     label.innerHTML = `<input type="radio" name="quiz-answer" value="${letter}" /><span><strong>${letter})</strong> ${option}</span>`;
-    label.querySelector("input").addEventListener("change", () => {
+    label.querySelector("input").addEventListener("change", /** implements:REQ-SB-Gen-001 */ () => {
       if (quizAnswered) return;
       quizAnswered = true;
       const correct = letter === item.answer;
       if (correct) quizScore++;
 
-      quizOptions.querySelectorAll(".quiz-option").forEach((optionLabel) => {
+      quizOptions.querySelectorAll(".quiz-option").forEach(/** implements:REQ-SB-Gen-001 */ (optionLabel) => {
         const radio = optionLabel.querySelector("input");
         if (radio.value === item.answer) optionLabel.classList.add("correct");
         if (radio.checked && !correct) optionLabel.classList.add("incorrect");
@@ -304,6 +1198,7 @@ function renderQuizQuestion() {
   });
 }
 
+/** implements:REQ-SB-Gen-001 */
 async function startQuiz() {
   if (!boundYtTabId) {
     statusEl.textContent = "Connect a YouTube tab first.";
@@ -391,106 +1286,141 @@ async function startQuiz() {
 
 startQuizBtn.addEventListener("click", startQuiz);
 
-quizNextBtn.addEventListener("click", () => {
+quizNextBtn.addEventListener("click", /** implements:REQ-SB-Gen-001 */ () => {
   quizIndex++;
   renderQuizQuestion();
 });
 
+/** implements:REQ-CE-Cht-008 */
 async function sendFollowUp(suggestedPrompt = "") {
   if (aiModeSelect.value === "tab") return;
   const text = suggestedPrompt || followupInput.value.trim();
   if (!text) return;
   if (!suggestedPrompt) followupInput.value = "";
-  appendUserBubble(text);
-
-  let prompt = `Question: ${text}`;
+  const mode = aiModeSelect.value;
+  const provider = apiProviderSelect.value;
+  const providerSettings = getApiProviderSettings(provider);
+  const model =
+    mode === "api"
+      ? apiModelInput.value.trim() || providerSettings.model
+      : ollamaModelInput.value.trim() || "qwen3.5:4b";
+  const sourceProvider = mode === "api" ? `${provider}:${model}` : model;
+  const cached = await getCachedContextIdentity();
+  let title = cached.aiContextTitle || cachedVideoTitle;
+  let chapter = cached.aiContextChapter || "No chapter detected";
+  let videoId = cached.aiContextVideoId || "";
+  let context = cached.aiContextText || "(No captions captured)";
 
   if (boundYtTabId) {
     const res = await sendMessageWithAutoInject(boundYtTabId, {
       type: "GET_CONTEXT",
       lookbackSeconds: Number(slider.value),
     });
-
     if (res) {
-      const cached = await getCachedContextIdentity();
-      const title = res.title || cachedVideoTitle;
-      const chapter = res.chapter || "No chapter detected";
-      const videoId = res.videoId || "";
-      const liveContext =
+      title = res.title || title;
+      chapter = res.chapter || "No chapter detected";
+      videoId = res.videoId || "";
+      context =
         (res.cleanText || "")
           .replace(/[\r\n]+/g, " ")
           .replace(/\s+/g, " ")
           .trim() || "(No captions captured)";
-
-      const identityChanged =
-        !cached.aiContextVideoId ||
-        Boolean(videoId && cached.aiContextVideoId !== videoId) ||
-        cached.aiContextChapter !== chapter ||
-        (!videoId && cached.aiContextTitle !== title);
-
-      if (identityChanged) {
-        prompt = `Video: "${title}" Chapter: "${chapter}" Context: ${liveContext} Question: ${text}`;
-        await cacheContextIdentity({
-          videoId,
-          title,
-          chapter,
-          context: liveContext,
-        });
-      } else {
-        prompt = `Context: ${cached.aiContextText || liveContext} Question: ${text}`;
-      }
-    } else if ((await getCachedContextIdentity()).aiContextText) {
-      const cached = await getCachedContextIdentity();
-      prompt = `Context: ${cached.aiContextText} Question: ${text}`;
     }
-  } else {
-    const cached = await getCachedContextIdentity();
-    if (cached.aiContextText)
-      prompt = `Context: ${cached.aiContextText} Question: ${text}`;
   }
 
+  const identityChanged =
+    !cached.aiContextVideoId ||
+    (videoId
+      ? cached.aiContextVideoId !== videoId
+      : cached.aiContextTitle !== title) ||
+    cached.aiContextChapter !== chapter ||
+    cached.aiContextMode !== mode ||
+    cached.aiContextProvider !== sourceProvider;
+  if (identityChanged) {
+    await cacheContextIdentity({
+      videoId,
+      title,
+      chapter,
+      context,
+      mode,
+      provider: sourceProvider,
+    });
+  } else {
+    context = cached.aiContextText || context;
+  }
+  const prompt = identityChanged
+    ? `I am watching YT Video: ${title} at Chapter:${chapter} with context:${context} My Question: ${text}`
+    : `Context: ${context} Question: ${text}`;
+  if (identityChanged) clearChatThread();
+  appendUserBubble(text);
+  const { apiKeys = {} } = await chrome.storage.local.get("apiKeys");
+  setAiIndicator("yellow", `Sending to ${mode === "api" ? providerSettings.name : "Ollama"}...`);
   chrome.runtime.sendMessage({
-    type: "FOLLOW_UP_PROMPT",
-    mode: aiModeSelect.value,
-    model:
-      aiModeSelect.value === "api"
-        ? openAiModelInput.value.trim() || "gpt-4o-mini"
-        : ollamaModelInput.value.trim() || "qwen3.5:4b",
+    type: identityChanged ? "OPEN_AI_WITH_PROMPT" : "FOLLOW_UP_PROMPT",
+    mode,
+    apiProvider: provider,
+    model,
     enableThinking: thinkingCheckbox.checked,
-    apiKey: openAiApiKeyInput.value.trim(),
+    apiKey: apiKeys[provider] || apiKeyInput.value.trim(),
     prompt,
   });
 }
 
 document.getElementById("followup-btn").addEventListener("click", sendFollowUp);
-document.querySelectorAll(".quick-prompt-btn").forEach((button) => {
-  button.addEventListener("click", () => {
+document.querySelectorAll(".quick-prompt-btn").forEach(/** implements:REQ-CE-Cht-008 */ (button) => {
+  button.addEventListener("click", /** implements:REQ-CE-Cht-008 */ () => {
     questionInput.value = button.dataset.prompt || "";
     document.getElementById("ask-btn").click();
   });
 });
-followupInput.addEventListener("keydown", (e) => {
+followupInput.addEventListener("keydown", /** implements:REQ-CE-Cht-008 */ (e) => {
   if (e.key === "Enter") {
     e.preventDefault();
     sendFollowUp();
   }
 });
 
-backToYoutubeBtn.addEventListener("click", async () => {
+/** implements:REQ-CE-Cht-007 */
+async function returnToYouTube() {
   const { ytTabId } = await chrome.storage.local.get(["ytTabId"]);
   if (!ytTabId) {
     statusEl.textContent = "No YouTube tab is connected.";
     return;
   }
 
+  questionInput.value = "";
   await chrome.tabs.update(ytTabId, { active: true });
-  statusEl.textContent = "Returned to YouTube.";
-});
+  const resumed = await sendMessageWithAutoInject(ytTabId, {
+    type: "RESUME_VIDEO",
+  });
+  if (!resumed?.ok) {
+    statusEl.textContent = "Returned to YouTube, but could not resume playback.";
+    return;
+  }
+  statusEl.textContent = "Returned to YouTube and resumed playback.";
+}
 
-chrome.runtime.onMessage.addListener((msg) => {
-  if (msg.type === "AI_STATUS") statusEl.textContent = msg.text;
+backToYoutubeBtn.addEventListener("click", returnToYouTube);
+
+chrome.runtime.onMessage.addListener(/** implements:REQ-CE-Cht-007 */ (msg) => {
+  if (msg.type === "AI_STATUS") {
+    statusEl.textContent = msg.text;
+    const normalized = (msg.text || "").toLowerCase();
+    if (normalized.includes("error") || normalized.includes("failed") || normalized.includes("could not")) {
+      setAiIndicator("red", msg.text);
+    } else if (normalized.includes("prompt pasted into")) {
+      aiConversationStarted = true;
+      chrome.storage.local.set({ aiConversationSource: getAiSourceIdentity() });
+      setAiIndicator("green", msg.text);
+    } else if (!aiConversationStarted) {
+      setAiIndicator("yellow", msg.text);
+    }
+  }
   else if (msg.type === "AI_RESULT") {
     statusEl.textContent = msg.header || "Answer:";
+    aiConversationStarted = true;
+    chrome.storage.local.set({ aiConversationSource: getAiSourceIdentity() });
+    refreshAiIndicator();
     if (msg.quiz) {
       if (!msg.isFinal) return;
       quizRequestPending = false;

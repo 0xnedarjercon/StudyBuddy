@@ -8,6 +8,59 @@ input[type="range"] { padding: 0; cursor: pointer; }
 button { padding: 8px; border: none; font-weight: 600; cursor: pointer; }
 .bind-btn { background: #f1f3f4; color: #202124; border: 1px solid #dadce0; font-size: 12px; padding: 6px; }
 .bind-btn:hover { background: #e8eaed; }
+.question-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.voice-input-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: auto;
+  padding: 5px 8px;
+  border: 1px solid #dadce0;
+  background: #f1f3f4;
+  color: #202124;
+  font-size: 11px;
+}
+
+.voice-input-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.voice-input-btn[aria-pressed="true"] {
+  border-color: #f28b82;
+  background: #fce8e6;
+  color: #c5221f;
+}
+
+.voice-input-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+#speech-status,
+.voice-input-note {
+  font-size: 10px;
+  color: #5f6368;
+}
+
+#speech-status {
+  min-height: 12px;
+}
+
+.voice-input-note {
+  margin-top: 2px;
+}
 #ask-btn { background: #1a73e8; color: white; }
 #ask-btn:hover { background: #1557b0; }
 /* Replace your existing .tab-badge rule with these status rules */
@@ -46,6 +99,100 @@ button { padding: 8px; border: none; font-weight: 600; cursor: pointer; }
 
 #status { font-size: 12px; color: #555; }
 
+#recommendations-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#recommendation-status {
+  color: #5f6368;
+  font-size: 11px;
+}
+
+#playlist-navigation {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+#playlist-back {
+  width: auto;
+  flex: 0 0 auto;
+}
+
+#playlist-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+  color: #5f6368;
+  font-size: 12px;
+}
+
+.playlist-crumb {
+  width: auto;
+  padding: 2px 3px;
+  background: transparent;
+  color: #174ea6;
+  font-size: 12px;
+}
+
+#playlist-breadcrumb button:last-of-type {
+  color: #202124;
+  font-weight: 700;
+}
+
+#recommendations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.recommendation-video-toggle {
+  border: 1px solid #dadce0;
+  background: #f1f3f4;
+  color: #202124;
+  font-size: 12px;
+  text-align: left;
+}
+
+.recommendation-video-toggle:hover {
+  background: #e8eaed;
+}
+
+.recommendation-video-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.recommendation-video-list[hidden] {
+  display: none;
+}
+
+.recommendation-card {
+  padding: 8px;
+  border: 1px solid #dadce0;
+  background: #fff;
+  text-align: left;
+}
+
+.recommendation-card:hover {
+  border-color: #1a73e8;
+  background: #f8faff;
+}
+
+.recommendation-title {
+  display: block;
+  color: #174ea6;
+  font-size: 12px;
+}
+
+.recommendation-meta,
 #chat-thread { display: none; flex: 1; overflow-y: auto; border: 1px solid #dadce0; border-radius: 6px; padding: 8px; background: #fff; flex-direction: column; gap: 8px; }
 .chat-msg { padding: 8px 10px; border-radius: 8px; font-size: 13px; line-height: 1.5; }
 .chat-user { background: #e8f0fe; color: #174ea6; align-self: flex-end; max-width: 90%; white-space: pre-wrap; }

@@ -9,27 +9,37 @@ let boundYtTabId = null;
 let cachedVideoTitle = "YouTube Video";
 let userEditedContext = false;
 
+/** implements:REQ-CE-Vis-002 */
 function setYtIndicator(state, message) {
   boundYtLabel.classList.remove("badge-red", "badge-yellow", "badge-green");
   boundYtLabel.classList.add(`badge-${state}`);
   ytStatusText.textContent = message;
 }
 
-contextBox.addEventListener("input", () => {
-  userEditedContext = true;
-});
-
-slider.addEventListener("input", () => {
+/** implements:REQ-CE-Set-001 */
+function updateLookbackSetting() {
   const secs = Number(slider.value);
   sliderVal.textContent = secs;
   userEditedContext = false;
   chrome.storage.local.set({ lookbackSeconds: secs });
   refreshContextBox(true);
+}
+
+/** implements:REQ-CE-Set-001 */
+function initializeLookbackSetting() {
+  slider.addEventListener("input", updateLookbackSetting);
+}
+
+contextBox.addEventListener("input", /** implements:REQ-CE-Vis-003 */ () => {
+  userEditedContext = true;
 });
 
+initializeLookbackSetting();
+
+/** implements:REQ-CE-Vis-003 */
 async function sendMessageWithAutoInject(tabId, payload) {
-  return new Promise((resolve) => {
-    chrome.tabs.sendMessage(tabId, payload, async (res) => {
+  return new Promise(/** implements:REQ-CE-Vis-003 */ (resolve) => {
+    chrome.tabs.sendMessage(tabId, payload, /** implements:REQ-CE-Vis-003 */ async (res) => {
       if (!chrome.runtime.lastError && res) {
         resolve(res);
         return;
@@ -39,8 +49,8 @@ async function sendMessageWithAutoInject(tabId, payload) {
           target: { tabId },
           files: ["content/content.js"],
         });
-        setTimeout(() => {
-          chrome.tabs.sendMessage(tabId, payload, (retryRes) =>
+        setTimeout(/** implements:REQ-CE-Vis-003 */ () => {
+          chrome.tabs.sendMessage(tabId, payload, /** implements:REQ-CE-Vis-003 */ (retryRes) => 
             resolve(retryRes || null),
           );
         }, 200);
@@ -51,6 +61,7 @@ async function sendMessageWithAutoInject(tabId, payload) {
   });
 }
 
+/** implements:REQ-CE-Vis-003 */
 async function refreshContextBox(force = false) {
   if (!boundYtTabId) {
     setYtIndicator("red", "Disconnected — No YouTube tab selected");
@@ -60,7 +71,7 @@ async function refreshContextBox(force = false) {
   chrome.tabs.sendMessage(
     boundYtTabId,
     { type: "GET_CONTEXT", lookbackSeconds: Number(slider.value) },
-    (res) => {
+    /** implements:REQ-CE-Vis-003 */ (res) => {
       if (chrome.runtime.lastError || !res) {
         setYtIndicator("red", "Disconnected — Refresh or rebind YouTube tab");
         return;
@@ -92,4 +103,4 @@ async function refreshContextBox(force = false) {
   );
 }
 
-setInterval(() => refreshContextBox(false), 2000);
+setInterval(/** implements:REQ-CE-Vis-003 */ () => refreshContextBox(false), 2000);

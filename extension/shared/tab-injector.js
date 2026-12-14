@@ -1,5 +1,9 @@
+/**
+ * implements:REQ-CE-Cht-006
+ * implements:REQ-SB-Cht-001
+ */
 function injectPromptOnly(promptText, tabTitle) {
-  const log = (message, data = null) => {
+  const log = /** implements:REQ-CE-Cht-006 */ (message, data = null) => {
     chrome.runtime.sendMessage({
       type: "RELAY_LOG",
       source: "ai-tab-injector",
@@ -10,9 +14,12 @@ function injectPromptOnly(promptText, tabTitle) {
 
   const editorSelectors = [
     'div.ql-editor[contenteditable="true"]',
+    'div.ProseMirror[contenteditable="true"]',
+    'div[contenteditable="true"][data-placeholder]',
     'rich-textarea div[contenteditable="true"]',
     "#prompt-textarea",
     'div[contenteditable="true"][role="textbox"]',
+    'textarea[placeholder*="Ask"]',
     "textarea",
   ];
 
@@ -57,7 +64,7 @@ function injectPromptOnly(promptText, tabTitle) {
     }),
   );
 
-  setTimeout(() => {
+  setTimeout(/** implements:REQ-CE-Cht-006 */ () => {
     if (!editor.textContent.includes(promptText)) {
       editor.focus();
       if (!editor.textContent.trim()) {

@@ -1,3 +1,4 @@
 # Sphinx HTML builder and Markdown support for the documentation site.
 sphinx>=7.4,<9
 myst-parser>=2,<5
+sphinx-needs>=8.2,<9

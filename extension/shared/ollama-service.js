@@ -1,3 +1,4 @@
+/** implements:REQ-CE-Cht-008 */
 async function runOllamaChat(
   modelName,
   userPrompt,
@@ -56,7 +57,7 @@ async function runOllamaChat(
     });
 
     if (!res.ok) {
-      const errData = await res.json().catch(() => ({}));
+      const errData = await res.json().catch(/** implements:REQ-CE-Cht-008 */ () => ({}));
       throw new Error(errData.error || `HTTP ${res.status}`);
     }
 

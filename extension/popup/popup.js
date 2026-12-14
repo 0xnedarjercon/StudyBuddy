@@ -3,7 +3,7 @@ const sliderVal = document.getElementById("lookback-value");
 const previewBox = document.getElementById("context-preview");
 
 // Load saved lookback duration when popup opens
-chrome.storage.local.get(["lookbackSeconds"], (data) => {
+chrome.storage.local.get(["lookbackSeconds"], /** implements:REQ-CE-Set-001 */ (data) => {
   if (data.lookbackSeconds) {
     slider.value = data.lookbackSeconds;
     sliderVal.textContent = data.lookbackSeconds;
@@ -12,13 +12,14 @@ chrome.storage.local.get(["lookbackSeconds"], (data) => {
 });
 
 // Save slider changes and immediately update preview
-slider.addEventListener("input", () => {
+slider.addEventListener("input", /** implements:REQ-CE-Cht-001 */ () => {
   const val = Number(slider.value);
   sliderVal.textContent = val;
   chrome.storage.local.set({ lookbackSeconds: val });
   refreshContextPreview();
 });
 
+/** implements:REQ-CE-Cht-001 */
 async function refreshContextPreview() {
   const [ytTab] = await chrome.tabs.query({
     active: true,
@@ -33,7 +34,7 @@ async function refreshContextPreview() {
   chrome.tabs.sendMessage(
     ytTab.id,
     { type: "GET_PREVIEW", lookbackSeconds: Number(slider.value) },
-    (res) => {
+    /** implements:REQ-CE-Cht-001 */ (res) => {
       if (chrome.runtime.lastError || !res) {
         previewBox.textContent =
           "Refresh the YouTube tab once so caption capture attaches.";
@@ -48,7 +49,7 @@ async function refreshContextPreview() {
 // Convenience button to open the docked Side Panel right from the popup
 document
   .getElementById("open-sidepanel-btn")
-  .addEventListener("click", async () => {
+  .addEventListener("click", /** implements:REQ-CE-Cht-001 */ async () => {
     const [tab] = await chrome.tabs.query({
       active: true,
       currentWindow: true,
