@@ -1,3 +1,10 @@
+window._ytStudyCompanionState ??= {
+  captionRetentionMs: 5 * 60 * 1000,
+  captionHistory: [],
+  lastLoggedLine: "",
+  currentVideoId: null,
+};
+
 /**
  *
  * implements:REQ-CE-VIS-003
@@ -6,6 +13,7 @@ function getCleanContext(lookbackSeconds) {
   const video = document.querySelector("video");
   const now = Math.floor(video?.currentTime || 0);
   const windowSecs = Number(lookbackSeconds) || 60;
+  const { captionHistory } = window._ytStudyCompanionState;
 
   const matched = captionHistory.filter(
     (item) => item.time >= now - windowSecs && item.time <= now,
@@ -49,8 +57,9 @@ function getCleanContext(lookbackSeconds) {
  * implements:REQ-CE-VIS-004
  */
 function pruneCaptionHistory() {
-  const oldestAllowed = Date.now() - CAPTION_RETENTION_MS;
-  captionHistory = captionHistory.filter(
+  const state = window._ytStudyCompanionState;
+  const oldestAllowed = Date.now() - state.captionRetentionMs;
+  state.captionHistory = state.captionHistory.filter(
     (item) => item.capturedAt >= oldestAllowed,
   );
 }
@@ -68,11 +77,12 @@ function getVideoId() {
  * implements:REQ-CE-VIS-005
  */
 function resetIfVideoChanged() {
+  const state = window._ytStudyCompanionState;
   const vid = getVideoId();
-  if (vid && vid !== currentVideoId) {
-    currentVideoId = vid;
-    captionHistory = [];
-    lastLoggedLine = "";
+  if (vid && vid !== state.currentVideoId) {
+    state.currentVideoId = vid;
+    state.captionHistory = [];
+    state.lastLoggedLine = "";
 
     const ccBtn = document.querySelector("button.ytp-subtitles-button");
     if (ccBtn && ccBtn.getAttribute("aria-pressed") === "false") {
@@ -116,12 +126,9 @@ function handleResumeVideo(sendResponse) {
 if (!window._ytStudyCompanionLoaded) {
   window._ytStudyCompanionLoaded = true;
 
-  let captionHistory = [];
-  let lastLoggedLine = "";
-  let currentVideoId = null;
-  const CAPTION_RETENTION_MS = 5 * 60 * 1000;
   const observer = new MutationObserver(() => {
     resetIfVideoChanged();
+    const state = window._ytStudyCompanionState;
     const segments = document.querySelectorAll(".ytp-caption-segment");
     if (!segments.length) return;
 
@@ -131,17 +138,21 @@ if (!window._ytStudyCompanionLoaded) {
       .replace(/\s+/g, " ")
       .trim();
 
-    if (text && text !== lastLoggedLine && !lastLoggedLine.endsWith(text)) {
-      const newPart = text.startsWith(lastLoggedLine)
-        ? text.slice(lastLoggedLine.length).trim()
+    if (
+      text &&
+      text !== state.lastLoggedLine &&
+      !state.lastLoggedLine.endsWith(text)
+    ) {
+      const newPart = text.startsWith(state.lastLoggedLine)
+        ? text.slice(state.lastLoggedLine.length).trim()
         : text;
 
       if (newPart) {
-        lastLoggedLine = text;
+        state.lastLoggedLine = text;
         const currentTime = Math.floor(
           document.querySelector("video")?.currentTime || 0,
         );
-        captionHistory.push({
+        state.captionHistory.push({
           time: currentTime,
           capturedAt: Date.now(),
           text: newPart,
@@ -154,7 +165,10 @@ if (!window._ytStudyCompanionLoaded) {
     subtree: true,
     characterData: true,
   });
-  setInterval(pruneCaptionHistory, CAPTION_RETENTION_MS);
+  setInterval(
+    pruneCaptionHistory,
+    window._ytStudyCompanionState.captionRetentionMs,
+  );
   window.addEventListener("yt-navigate-finish", resetIfVideoChanged);
 
   // Pure message router
