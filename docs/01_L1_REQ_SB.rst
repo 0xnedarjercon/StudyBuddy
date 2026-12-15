@@ -86,7 +86,7 @@ Suggestion Requirements
    :id: REQ-SB-SUG-001
    :priority: Must
    :status: in_progress
-   :satisfied_by: REQ-CE-LIB-001, REQ-CE-LIB-005, REQ-CE-LIB-008, REQ-CE-LIB-009
+   :satisfied_by: REQ-CE-LIB-001, REQ-CE-LIB-005, REQ-CE-LIB-008, REQ-CE-LIB-009, REQ-CE-LIB-010
 
    The SB shall provide the user a searchable, heirarchical list of catagorised recommended educational videos
 
@@ -95,6 +95,8 @@ Suggestion Requirements
    :priority: Must
    :status: implemented
    :satisfied_by: REQ-BS-LIB-002, REQ-BS-LIB-003, REQ-CE-LIB-002, REQ-CE-LIB-003, REQ-CE-LIB-004
+
+   The SB shall be updateable without requiring an update to the extension
 
 .. req:: REQ-SB-DOC-001: Build documentation
    :id: REQ-SB-DOC-001
@@ -112,6 +114,9 @@ Suggestion Requirements
 
    The SB shall support privacy-preserving storage of submitted questions and AI responses.
 
+
+Diagnostic Requirements
+~~~~~~~~~~~~~~~~~~~~~~~
 .. req:: REQ-SB-GEN-005: Diagnostics
    :id: REQ-SB-GEN-005
    :priority: M

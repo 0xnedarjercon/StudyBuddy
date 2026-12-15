@@ -36,8 +36,12 @@ const recommendationCategorySelect = document.getElementById(
 );
 const recommendationStatus = document.getElementById("recommendation-status");
 const recommendationsList = document.getElementById("recommendations-list");
+const recommendationsSection = document.getElementById("recommendations-section");
+const aiSourcePanel = document.getElementById("ai-source-panel");
 const settingsButton = document.getElementById("settings-btn");
-const settingsMenu = document.getElementById("settings-menu");
+const settingsCloseButton = document.getElementById("settings-close-btn");
+const mainView = document.getElementById("main-view");
+const settingsView = document.getElementById("settings-view");
 const showContextCheckbox = document.getElementById("show-context");
 const contextSection = document.getElementById("context-section");
 
@@ -55,7 +59,7 @@ let activeSpeechRecognition = null;
 let aiConversationStarted = false;
 
 /**
- * Toggles the settings panel visibility.
+ * Opens the dedicated settings view in place of the main sidepanel.
  *
  * IMPL-sidepanel-handleSettingsButtonClick
  * implements:REQ-CE-SET-001
@@ -68,10 +72,32 @@ let aiConversationStarted = false;
  *   None.
  */
 function handleSettingsButtonClick() {
-  const isExpanded = settingsButton.getAttribute("aria-expanded") === "true";
-  settingsButton.setAttribute("aria-expanded", String(!isExpanded));
-  settingsMenu.hidden = isExpanded;
+  mainView.hidden = true;
+  settingsView.hidden = false;
+  settingsButton.setAttribute("aria-expanded", "true");
+  settingsCloseButton.focus();
 }
+
+/**
+ * Closes Settings and restores the existing main sidepanel view.
+ *
+ * IMPL-sidepanel-handleSettingsCloseButtonClick
+ * implements:REQ-CE-SET-001
+ *
+ * Args:
+ *   None.
+ * Returns:
+ *   None.
+ * Raises:
+ *   None.
+ */
+function handleSettingsCloseButtonClick() {
+  settingsView.hidden = true;
+  mainView.hidden = false;
+  settingsButton.setAttribute("aria-expanded", "false");
+  settingsButton.focus();
+}
+settingsCloseButton.addEventListener("click", handleSettingsCloseButtonClick);
 
 /**
  * Applies the context visibility setting to its UI section.
@@ -112,6 +138,26 @@ function handleShowContextChange() {
 
 settingsButton.addEventListener("click", handleSettingsButtonClick);
 showContextCheckbox.addEventListener("change", handleShowContextChange);
+
+/**
+ * Opens the collapsible feature panels on sidepanel startup.
+ *
+ * IMPL-sidepanel-initializeCollapsiblePanels
+ * implements:REQ-CE-LAY-002
+ * implements:REQ-CE-LAY-003
+ *
+ * Args:
+ *   None.
+ * Returns:
+ *   None.
+ * Raises:
+ *   None.
+ */
+function initializeCollapsiblePanels() {
+  recommendationsSection.open = true;
+  aiSourcePanel.open = true;
+}
+initializeCollapsiblePanels();
 
 const API_PROVIDERS = {
   openai: {
@@ -902,7 +948,18 @@ async function waitForTabLoad(tabId) {
 
 /**
  *
+ * Opens a recommended video and connects it as the YouTube context source.
+ *
+ * IMPL-sidepanel-openRecommendedVideo
  * implements:REQ-CE-LIB-008
+ * implements:REQ-CE-LIB-010
+ *
+ * Args:
+ *   video (object): Recommended video to open.
+ * Returns:
+ *   Promise<void>.
+ * Raises:
+ *   None; failures are reported in the sidepanel status messages.
  */
 async function openRecommendedVideo(video) {
   try {
@@ -923,6 +980,7 @@ async function openRecommendedVideo(video) {
     const ping = await sendMessageWithAutoInject(tab.id, { type: "PING" });
     if (!ping) throw new Error("Could not attach the YouTube caption reader.");
 
+    recommendationsSection.open = false;
     recommendationStatus.textContent = `YouTube source: ${video.title}`;
     statusEl.textContent =
       "Recommended video opened and connected as the source.";
@@ -1152,7 +1210,18 @@ ollamaModelInput.addEventListener("change", handleOllamaModelChange);
 
 /**
  *
+ * Connects the active YouTube tab as the context source.
+ *
+ * IMPL-sidepanel-bindYouTubeTab
  * implements:REQ-CE-VIS-001
+ * implements:REQ-CE-LIB-010
+ *
+ * Args:
+ *   None.
+ * Returns:
+ *   Promise<void>.
+ * Raises:
+ *   Error: If a Chrome tab or storage operation fails.
  */
 async function bindYouTubeTab() {
   remoteLog("sidepanel.js", "Binding YT");
@@ -1176,6 +1245,7 @@ async function bindYouTubeTab() {
     setYtIndicator("red", "Failed to attach to YouTube tab — refresh page");
     return;
   }
+  recommendationsSection.open = false;
   refreshContextBox(true);
 }
 

@@ -13,28 +13,28 @@ Layout Requirements
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. req:: REQ-CE-LAY-001: Settings
-   :id: REQ-CE-VIS-001
+   :id: REQ-CE-LAY-001
    :priority: Must
-   :status: draft
-   :satisfied_by: 
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-handleSettingsButtonClick
 
-   The `Settings button `shall be a small cogwheel in the corner of the panel
+   The Settings button shall be a small cogwheel in the corner of the panel.
 
-.. req:: REQ-CE-LAY-002: 
-   :id: REQ-CE-VIS-002
+.. req:: REQ-CE-LAY-002: Video Library Panel
+   :id: REQ-CE-LAY-002
    :priority: Must
-   :status: draft
-   :satisfied_by: 
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-initializeCollapsiblePanels
 
-   The video library shall be within a collapsable window
+   The video library shall be within a collapsible window.
 
-.. req:: REQ-CE-LAY-003: 
-   :id: REQ-CE-VIS-003
+.. req:: REQ-CE-LAY-003: AI Source Panel
+   :id: REQ-CE-LAY-003
    :priority: Must
-   :status: draft
-   :satisfied_by: 
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-initializeCollapsiblePanels
 
-   The ai source shall be within a collapsable window
+   The AI source shall be within a collapsible window.
 
 Video Source Requirements
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -56,7 +56,7 @@ Video Source Requirements
    :status: implemented
    :satisfied_by: IMPL-sidepanel-setYtIndicator
 
-   The CE shall contain an `indicator` of the current `context source` combined into the `Connect Video To Current Tab` 
+   The CE shall combine the `context source` indicator with the `Connect Video To Current Tab` button.
    The `indicator` shall be red when not connected
    The `indicator` shall be yellow when connected but no `context text` has been yet received
    The `indicator` shall be green when `context source` and `context text` are set
@@ -162,12 +162,13 @@ Video Library Requirements
 
    The `suggested videos` shall contain a button to unset `watch later` and add the video to that catagory
 
-.. req:: REQ-CE-LIB-008: Collapse on connect
-   :id: REQ-CE-LIB-008
+.. req:: REQ-CE-LIB-010: Collapse on connect
+   :id: REQ-CE-LIB-010
    :priority: M
-   :status: open
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-openRecommendedVideo, IMPL-sidepanel-bindYouTubeTab
 
-   The `suggested videos` menu shall collapse when a video is connected
+   The `suggested videos` menu shall collapse when a suggested video is connected as the `context source`.
 
 AI Source Requirements
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -373,9 +374,9 @@ Settings Requirements
    :id: REQ-CE-SET-001
    :priority: M
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-handleSettingsButtonClick
+   :satisfied_by: IMPL-sidepanel-handleSettingsButtonClick, IMPL-sidepanel-handleSettingsCloseButtonClick
 
-   When the Settings button is pressed, the CE shall show or hide the settings menu.
+   When the Settings button is pressed, the CE shall replace the main sidepanel content with a dedicated settings view. Closing the settings view shall restore the main content and its previous UI state.
 
 .. req:: REQ-CE-SET-002: Lookback
    :id: REQ-CE-SET-002

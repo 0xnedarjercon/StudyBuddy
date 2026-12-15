@@ -6,86 +6,81 @@
   <link rel="stylesheet" href="sidepanel.css" />
 </head>
 <body>
-    <div>
-    <button id="bind-yt-btn" class="bind-btn">Use Current Tab as YouTube Source</button>
-    <div id="bound-yt-label" class="tab-badge badge-red">
+  <div id="main-view">
+  <div class="panel-toolbar">
+    <button id="bind-yt-btn" type="button" class="tab-badge badge-red connect-source-btn">
       <span id="yt-status-dot" class="status-dot"></span>
-      <span id="yt-status-text">Disconnected — No YouTube tab selected</span>
-    </div>
+      <span id="yt-status-text" role="status" aria-live="polite">Not connected — Connect Video To Current Tab</span>
+    </button>
+    <button id="settings-btn" type="button" class="settings-icon-btn" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="settings-view">
+      <span aria-hidden="true">⚙</span>
+    </button>
   </div>
 
-  <button id="settings-btn" type="button" class="bind-btn" aria-expanded="false" aria-controls="settings-menu">Settings</button>
-  <section id="settings-menu" aria-label="Settings" hidden>
-    <div>
-      <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #444;">
-        <label for="lookback-slider">Lookback: <span id="slider-val">60</span>s</label>
-        <span id="chunk-count" style="color: #666; font-weight: normal;"></span>
+  <details id="recommendations-section" class="collapsible-panel">
+    <summary>Recommended videos</summary>
+    <div class="collapsible-panel-content">
+      <div id="playlist-navigation">
+        <button id="playlist-back" type="button" class="bind-btn" style="display: none;">Back</button>
+        <div id="playlist-breadcrumb"></div>
       </div>
-      <input type="range" id="lookback-slider" min="15" max="300" step="15" value="60" />
+      <input id="recommendation-search" type="search" placeholder="Search videos, topics, or tags..." />
+      <select id="recommendation-category" aria-label="Filter recommendations by category">
+        <option value="">All categories</option>
+      </select>
+      <div id="recommendation-status" role="status">Loading recommendations...</div>
+      <div id="recommendations-list"></div>
     </div>
-    <label class="settings-checkbox" for="show-context">
-      <input type="checkbox" id="show-context" checked />
-      <span>Show transcript context</span>
-    </label>
-  </section>
+  </details>
 
-  <section id="recommendations-section">
-    <label for="recommendation-search">Recommended videos</label>
-    <div id="playlist-navigation">
-      <button id="playlist-back" type="button" class="bind-btn" style="display: none;">Back</button>
-      <div id="playlist-breadcrumb"></div>
+  <details id="ai-source-panel" class="collapsible-panel">
+    <summary>AI Source</summary>
+    <div class="collapsible-panel-content">
+      <div>
+        <label for="ai-mode">AI Destination:</label>
+        <select id="ai-mode">
+          <option value="ollama">Local Ollama (localhost:11434)</option>
+          <option value="tab">Browser AI Tab (Google / Anthropic / Grok / OpenAI)</option>
+          <option value="api">Provider API Key</option>
+        </select>
+      </div>
+
+      <div id="tab-target-section" style="display: none;">
+        <button id="bind-ai-btn" class="bind-btn">Use Current Tab as AI Target</button>
+      </div>
+      <div id="bound-ai-label" class="tab-badge badge-red">
+        <span class="status-dot"></span>
+        <span id="ai-status-text">No AI source selected</span>
+      </div>
+
+      <div id="ollama-section">
+        <label for="ollama-model">Ollama Model Name:</label>
+        <input type="text" id="ollama-model" value="qwen3.5:4b" placeholder="e.g., qwen3.5:4b" />
+        <label style="display: flex; align-items: center; gap: 6px; margin-top: 5px; font-weight: normal; cursor: pointer;">
+          <input type="checkbox" id="enable-thinking" style="width: auto; margin: 0;" />
+          <span>Enable Deep Thinking</span>
+        </label>
+      </div>
+
+      <div id="api-section" style="display: none;">
+        <label for="api-provider">API Provider:</label>
+        <select id="api-provider">
+          <option value="openai">OpenAI</option>
+          <option value="google">Google Gemini</option>
+          <option value="anthropic">Anthropic Claude</option>
+          <option value="grok">xAI Grok</option>
+        </select>
+        <label id="api-key-label" for="api-key">OpenAI API Key:</label>
+        <input type="password" id="api-key" autocomplete="off" placeholder="Enter API key" />
+        <label style="display: flex; align-items: center; gap: 6px; margin-top: 5px; font-weight: normal; cursor: pointer;">
+          <input type="checkbox" id="show-api-key" style="width: auto; margin: 0;" />
+          <span>Show key</span>
+        </label>
+        <label id="api-model-label" for="api-model" style="margin-top: 5px;">OpenAI Model:</label>
+        <input type="text" id="api-model" value="gpt-4o-mini" placeholder="e.g., gpt-4o-mini" />
+      </div>
     </div>
-    <input id="recommendation-search" type="search" placeholder="Search videos, topics, or tags..." />
-    <select id="recommendation-category" aria-label="Filter recommendations by category">
-      <option value="">All categories</option>
-    </select>
-    <div id="recommendation-status" role="status">Loading recommendations...</div>
-    <div id="recommendations-list"></div>
-  </section>
-
-  <div>
-    <label for="ai-mode">AI Destination:</label>
-    <select id="ai-mode">
-      <option value="ollama">Local Ollama (localhost:11434)</option>
-      <option value="tab">Browser AI Tab (Google / Anthropic / Grok / OpenAI)</option>
-      <option value="api">Provider API Key</option>
-    </select>
-  </div>
-
-  <div id="tab-target-section" style="display: none;">
-    <button id="bind-ai-btn" class="bind-btn">Use Current Tab as AI Target</button>
-  </div>
-  <div id="bound-ai-label" class="tab-badge badge-red">
-    <span class="status-dot"></span>
-    <span id="ai-status-text">No AI source selected</span>
-  </div>
-
-  <div id="ollama-section">
-    <label for="ollama-model">Ollama Model Name:</label>
-    <input type="text" id="ollama-model" value="qwen3.5:4b" placeholder="e.g., qwen3.5:4b" />
-    <label style="display: flex; align-items: center; gap: 6px; margin-top: 5px; font-weight: normal; cursor: pointer;">
-      <input type="checkbox" id="enable-thinking" style="width: auto; margin: 0;" />
-      <span>Enable Deep Thinking</span>
-    </label>
-  </div>
-
-  <div id="api-section" style="display: none;">
-    <label for="api-provider">API Provider:</label>
-    <select id="api-provider">
-      <option value="openai">OpenAI</option>
-      <option value="google">Google Gemini</option>
-      <option value="anthropic">Anthropic Claude</option>
-      <option value="grok">xAI Grok</option>
-    </select>
-    <label id="api-key-label" for="api-key">OpenAI API Key:</label>
-    <input type="password" id="api-key" autocomplete="off" placeholder="Enter API key" />
-    <label style="display: flex; align-items: center; gap: 6px; margin-top: 5px; font-weight: normal; cursor: pointer;">
-      <input type="checkbox" id="show-api-key" style="width: auto; margin: 0;" />
-      <span>Show key</span>
-    </label>
-    <label id="api-model-label" for="api-model" style="margin-top: 5px;">OpenAI Model:</label>
-    <input type="text" id="api-model" value="gpt-4o-mini" placeholder="e.g., gpt-4o-mini" />
-  </div>
+  </details>
 
   <div id="context-section">
     <label for="context-box">Transcript Context:</label>
@@ -134,6 +129,25 @@
   </div>
 
   <button id="back-to-youtube-btn">Resume YouTube</button>
+  </div>
+
+  <section id="settings-view" aria-label="Settings" hidden>
+    <header class="settings-header">
+      <button id="settings-close-btn" type="button" class="bind-btn">Back</button>
+      <h1>Settings</h1>
+    </header>
+    <div>
+      <div class="settings-lookback-label">
+        <label for="lookback-slider">Lookback: <span id="slider-val">60</span>s</label>
+        <span id="chunk-count"></span>
+      </div>
+      <input type="range" id="lookback-slider" min="15" max="300" step="15" value="60" />
+    </div>
+    <label class="settings-checkbox" for="show-context">
+      <input type="checkbox" id="show-context" checked />
+      <span>Show transcript context</span>
+    </label>
+  </section>
 
   <script src="../vendor/katex/katex.min.js"></script>
   <script src="../vendor/katex/contrib/auto-render.min.js"></script>

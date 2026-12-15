@@ -106,11 +106,17 @@ Implementations
 .. impl:: IMPL-sidepanel-setYtIndicator
    :id: IMPL-sidepanel-setYtIndicator
 
+.. impl:: IMPL-sidepanel-initializeCollapsiblePanels
+   :id: IMPL-sidepanel-initializeCollapsiblePanels
+
 .. impl:: IMPL-sidepanel-updateLookbackSetting
    :id: IMPL-sidepanel-updateLookbackSetting
 
 .. impl:: IMPL-sidepanel-handleSettingsButtonClick
    :id: IMPL-sidepanel-handleSettingsButtonClick
+
+.. impl:: IMPL-sidepanel-handleSettingsCloseButtonClick
+   :id: IMPL-sidepanel-handleSettingsCloseButtonClick
 
 .. impl:: IMPL-sidepanel-setShowContext
    :id: IMPL-sidepanel-setShowContext

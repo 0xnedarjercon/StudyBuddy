@@ -1,4 +1,4 @@
-const boundYtLabel = document.getElementById("bound-yt-label");
+const boundYtLabel = document.getElementById("bind-yt-btn");
 const ytStatusText = document.getElementById("yt-status-text");
 const slider = document.getElementById("lookback-slider");
 const sliderVal = document.getElementById("slider-val");
@@ -13,10 +13,20 @@ let contextRefreshFailureLogged = false;
 /**
  *
  * Updates the YouTube connection badge color and status label in the UI.
- * Implements: REQ-CE-VIS-002: Connect Status
  *
- * @param {"red"|"yellow"|"green"} state - Badge color state.
- * @param {string} message - Status message displayed next to the badge.
+ * IMPL-sidepanel-setYtIndicator
+ * implements:REQ-CE-VIS-002
+ *
+ * Args:
+ *   state (string): Indicator state, either red, yellow, or green.
+ *   message (string): Accessible connection status shown in the button.
+ * Returns:
+ *   None.
+ * Raises:
+ *   None.
+ *
+ * @param {"red"|"yellow"|"green"} state - Indicator color state.
+ * @param {string} message - Connection status shown in the button.
  */
 function setYtIndicator(state, message) {
   boundYtLabel.classList.remove("badge-red", "badge-yellow", "badge-green");
