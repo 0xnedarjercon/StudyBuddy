@@ -244,6 +244,12 @@ Implementations
 .. impl:: IMPL-sidepanel-isAiWebTab
    :id: IMPL-sidepanel-isAiWebTab
 
+.. impl:: IMPL-sidepanel-connectAiTab
+   :id: IMPL-sidepanel-connectAiTab
+
+.. impl:: IMPL-sidepanel-createAndBindAiTab
+   :id: IMPL-sidepanel-createAndBindAiTab
+
 .. impl:: IMPL-sidepanel-askQuestion
    :id: IMPL-sidepanel-askQuestion
 

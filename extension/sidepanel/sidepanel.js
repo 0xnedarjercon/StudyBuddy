@@ -1080,7 +1080,18 @@ async function loadRecommendations() {
 }
 
 /**
+ * Waits for a browser tab to finish loading.
+ *
+ * IMPL-sidepanel-waitForTabLoad
  * implements:REQ-CE-LIB-008
+ * implements:REQ-CE-AIS-007
+ *
+ * Args:
+ *   tabId (number): ID of the tab to wait for.
+ * Returns:
+ *   Promise<void>.
+ * Raises:
+ *   Error: If the tab cannot be read or does not load within 30 seconds.
  */
 async function waitForTabLoad(tabId) {
   await new Promise((resolve, reject) => {
@@ -1103,7 +1114,7 @@ async function waitForTabLoad(tabId) {
     chrome.tabs.onUpdated.addListener(onUpdated);
     timeout = setTimeout(
       () =>
-        finish(new Error("Timed out waiting for the YouTube page to load.")),
+        finish(new Error("Timed out waiting for the tab to load.")),
       30000,
     );
     chrome.tabs
@@ -1471,6 +1482,61 @@ function isAiWebTab(tabUrl) {
 }
 
 /**
+ * Saves an AI tab as the configured source and updates its connection indicator.
+ *
+ * IMPL-sidepanel-connectAiTab
+ * implements:REQ-CE-AIS-002
+ * implements:REQ-CE-AIS-007
+ *
+ * Args:
+ *   tab (object): Connected browser tab.
+ * Returns:
+ *   Promise<object>: Connected tab ID and title.
+ * Raises:
+ *   Error: If the tab has no ID or storage cannot save the connection.
+ */
+async function connectAiTab(tab) {
+  if (!tab?.id) throw new Error("Chrome did not return an AI tab ID.");
+
+  const tabTitle = tab.title || "AI Tab";
+  await chrome.storage.local.set({
+    aiTabId: tab.id,
+    aiTabTitle: tabTitle,
+    aiConversationSource: "",
+  });
+  boundAiLabel.dataset.tabId = String(tab.id);
+  boundAiLabel.dataset.tabTitle = tabTitle;
+  aiConversationStarted = false;
+  setAiIndicator("yellow", `Connected: ${tabTitle}`);
+  return { id: tab.id, title: tabTitle };
+}
+
+/**
+ * Opens and connects a fresh Google AI Mode tab after it finishes loading.
+ *
+ * IMPL-sidepanel-createAndBindAiTab
+ * implements:REQ-CE-AIS-007
+ *
+ * Args:
+ *   None.
+ * Returns:
+ *   Promise<object>: Connected tab ID and title.
+ * Raises:
+ *   Error: If tab creation, loading, or connection fails.
+ */
+async function createAndBindAiTab() {
+  const createdTab = await chrome.tabs.create({
+    url: "https://www.google.com/search?udm=50",
+    active: true,
+  });
+  if (!createdTab?.id) throw new Error("Chrome did not return an AI tab ID.");
+
+  await waitForTabLoad(createdTab.id);
+  const loadedTab = await chrome.tabs.get(createdTab.id);
+  return connectAiTab(loadedTab);
+}
+
+/**
  * Connects to the active AI tab or opens a Google AI search tab as a fallback.
  *
  * IMPL-sidepanel-bindAiTab
@@ -1489,26 +1555,12 @@ async function bindAiTab() {
       active: true,
       currentWindow: true,
     });
-    const tab =
+    const connectedTab =
       activeTab?.id && isAiWebTab(activeTab.url || "")
-        ? activeTab
-        : await chrome.tabs.create({
-            url: "https://www.google.com/search?udm=50",
-            active: true,
-          });
-    if (!tab.id) throw new Error("Chrome did not return an AI tab ID.");
-
-    const tabTitle = tab.title || "AI Tab";
-    await chrome.storage.local.set({
-      aiTabId: tab.id,
-      aiTabTitle: tabTitle,
-      aiConversationSource: "",
-    });
-    boundAiLabel.dataset.tabId = String(tab.id);
-    boundAiLabel.dataset.tabTitle = tabTitle;
-    aiConversationStarted = false;
-    setAiIndicator("yellow", `Connected: ${tabTitle}`);
+        ? await connectAiTab(activeTab)
+        : await createAndBindAiTab();
     statusEl.textContent = "AI tab connected.";
+    return connectedTab;
   } catch (error) {
     statusEl.textContent = `Could not connect an AI tab: ${error.message}`;
   }
@@ -1526,6 +1578,7 @@ document.getElementById("bind-ai-btn").addEventListener("click", bindAiTab);
  * implements:REQ-CE-CHT-004
  * implements:REQ-CE-CHT-008
  * implements:REQ-CE-SET-004
+ * implements:REQ-CE-AIS-007
  *
  * Args:
  *   None.
@@ -1557,13 +1610,22 @@ async function askQuestion() {
     mode === "api"
       ? apiModelInput.value.trim() || providerSettings.model
       : ollamaModelInput.value.trim() || "qwen3.5:4b";
-  const {
+  let {
     aiTabId,
     aiTabTitle,
     apiKeys = {},
   } = await chrome.storage.local.get(["aiTabId", "aiTabTitle", "apiKeys"]);
-  if (mode === "tab" && !aiTabId)
-    return (statusEl.textContent = "Select an AI target tab first.");
+  if (mode === "tab" && !aiTabId) {
+    statusEl.textContent = "Opening an AI tab...";
+    try {
+      const connectedTab = await createAndBindAiTab();
+      aiTabId = connectedTab.id;
+      aiTabTitle = connectedTab.title;
+    } catch (error) {
+      statusEl.textContent = `Could not open an AI tab: ${error.message}`;
+      return;
+    }
+  }
   if (mode === "api" && !(apiKeys[provider] || apiKeyInput.value.trim()))
     return (statusEl.textContent = `Enter a ${providerSettings.name} API key first.`);
 

@@ -186,7 +186,7 @@ AI Source Requirements
    :id: REQ-CE-AIS-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-bindAiTab, IMPL-sidepanel-isAiWebTab
+   :satisfied_by: IMPL-sidepanel-bindAiTab, IMPL-sidepanel-isAiWebTab, IMPL-sidepanel-connectAiTab, IMPL-sidepanel-createAndBindAiTab
 
    When `ai type` == `browser`, the CE shall contain a "Connect AI To Current Tab" button. When pressed, the CS shall connect the active tab if it is a supported AI web tab; otherwise, it shall open `https://www.google.com/search?udm=50` and connect that tab as the `ai source`.
 
@@ -226,15 +226,14 @@ AI Source Requirements
    :satisfied_by: IMPL-sidepanel-updateModeUI, IMPL-sidepanel-handleOllamaModelChange
 
    When the `ai model` changes, the CE shall reset the `context`
-   
+
 .. req:: REQ-CE-AIS-007: Create new tab on question
    :id: REQ-CE-AIS-007
    :priority: Must
-   :status: draft
-   :satisfied_by: 
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-askQuestion, IMPL-sidepanel-createAndBindAiTab, IMPL-sidepanel-connectAiTab, IMPL-sidepanel-waitForTabLoad
 
-   When `ai type` == `browser`,and the suer presses the `ask ai button` and the `question prompt` is not empty  and the `ai source` is not set then
-   The CS shall open `https://www.google.com/search?udm=50` and connect that tab as the `ai source`.
+   When `ai type` is `browser`, the user presses the `ask ai button` with a non-empty `question prompt`, and no `ai source` is set, the CS shall open `https://www.google.com/search?udm=50`, connect that tab as the `ai source`, wait for it to load, and paste the `ai prompt`.
 
 Chat Requirements
 ~~~~~~~~~~~~~~~~~
