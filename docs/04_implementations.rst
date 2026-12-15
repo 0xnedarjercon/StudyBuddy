@@ -229,6 +229,9 @@ Implementations
 .. impl:: IMPL-sidepanel-handleFollowupKeydown
    :id: IMPL-sidepanel-handleFollowupKeydown
 
+.. impl:: IMPL-sidepanel-handleQuestionKeydown
+   :id: IMPL-sidepanel-handleQuestionKeydown
+
 .. impl:: IMPL-sidepanel-returnToYouTube
    :id: IMPL-sidepanel-returnToYouTube
 

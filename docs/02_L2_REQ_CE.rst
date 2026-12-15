@@ -107,7 +107,7 @@ Video Library Requirements
 .. req:: REQ-CE-LIB-008: Open Video
    :id: REQ-CE-LIB-008
    :priority: Must
-   :status: draft
+   :status: implemented
    :satisfied_by: IMPL-sidepanel-openRecommendedVideo, IMPL-sidepanel-sendMessageWithAutoInject, IMPL-sidepanel-waitForTabLoad
 
    When a video in `suggested videos` is selected then
@@ -326,11 +326,10 @@ Chat Requirements
 .. req:: REQ-CE-CHT-014: Enter Handling
    :id: REQ-CE-CHT-014
    :priority: Must
-   :status: draft
-   :satisfied_by: IMPL-sidepanel-handleFollowupKeydown
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-handleFollowupKeydown, IMPL-sidepanel-handleQuestionKeydown
 
-   When the `Ener key` is pressed and the `chat window` or `question prompt` are selcted then
-   the CS shall send the `ai request` to the configured provider
+   When Enter is pressed while the chat follow-up input or question prompt is focused, the CE shall submit the question to the configured AI mode. Shift+Enter in the multiline question prompt shall insert a newline.
 
 
 Settings Requirements

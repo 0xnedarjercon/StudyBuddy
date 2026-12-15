@@ -1582,15 +1582,50 @@ function handleQuickPromptClick(event) {
  *
  * Submits the follow-up message when the user presses Enter inside the follow-up input.
  *
- * REQ-CE-CHT-014
+ * IMPL-sidepanel-handleFollowupKeydown
+ * implements:REQ-CE-CHT-014
+ *
+ * Args:
+ *   event (KeyboardEvent): Keydown event from `followupInput`.
+ * Returns:
+ *   None.
+ * Raises:
+ *   None.
  *
  * @param {KeyboardEvent} event - Keydown event from `followupInput`.
  */
 function handleFollowupKeydown(event) {
-  if (event.key === "Enter") {
-    event.preventDefault();
-    sendFollowUp();
-  }
+  if (
+    event.key !== "Enter" ||
+    event.repeat ||
+    event.isComposing
+  ) return;
+  event.preventDefault();
+  sendFollowUp();
+}
+
+/**
+ * Submits the main question when Enter is pressed; Shift+Enter inserts a newline.
+ *
+ * IMPL-sidepanel-handleQuestionKeydown
+ * implements:REQ-CE-CHT-014
+ *
+ * Args:
+ *   event (KeyboardEvent): Keydown event from `questionInput`.
+ * Returns:
+ *   None.
+ * Raises:
+ *   None.
+ */
+function handleQuestionKeydown(event) {
+  if (
+    event.key !== "Enter" ||
+    event.shiftKey ||
+    event.repeat ||
+    event.isComposing
+  ) return;
+  event.preventDefault();
+  askQuestion();
 }
 
 document.querySelectorAll(".quick-prompt-btn").forEach((button) => {
@@ -1598,6 +1633,7 @@ document.querySelectorAll(".quick-prompt-btn").forEach((button) => {
 });
 
 followupInput.addEventListener("keydown", handleFollowupKeydown);
+questionInput.addEventListener("keydown", handleQuestionKeydown);
 
 /**
  *
