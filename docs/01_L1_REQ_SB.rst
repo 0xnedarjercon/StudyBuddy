@@ -115,10 +115,20 @@ Suggestion Requirements
    The SB shall support privacy-preserving storage of submitted questions and AI responses.
 
 
+Preferences Requirements
+~~~~~~~~~~~~~~~~~~~~~~~
+.. req:: REQ-SB-PRF-001: Preferences
+   :id: REQ-SB-DEB-001
+   :priority: M
+   :status: draft
+   :satisfied_by: REQ-CE-SET-005, REQ-CE-SET-004
+
+   The SB shall be able to configure the user's preferences with the ai chat
+   
 Diagnostic Requirements
 ~~~~~~~~~~~~~~~~~~~~~~~
-.. req:: REQ-SB-GEN-005: Diagnostics
-   :id: REQ-SB-GEN-005
+.. req:: REQ-SB-DEB-001: Diagnostics
+   :id: REQ-SB-DEB-001
    :priority: M
    :status: implemented
    :satisfied_by: REQ-CE-DEB-001, REQ-BS-DEB-001

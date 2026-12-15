@@ -124,6 +124,12 @@ Implementations
 .. impl:: IMPL-sidepanel-handleShowContextChange
    :id: IMPL-sidepanel-handleShowContextChange
 
+.. impl:: IMPL-sidepanel-initializeAiPreferences
+   :id: IMPL-sidepanel-initializeAiPreferences
+
+.. impl:: IMPL-sidepanel-handleAiPreferencesChange
+   :id: IMPL-sidepanel-handleAiPreferencesChange
+
 .. impl:: IMPL-sidepanel-initializeLookbackSetting
    :id: IMPL-sidepanel-initializeLookbackSetting
 
@@ -234,6 +240,9 @@ Implementations
 
 .. impl:: IMPL-sidepanel-bindAiTab
    :id: IMPL-sidepanel-bindAiTab
+
+.. impl:: IMPL-sidepanel-isAiWebTab
+   :id: IMPL-sidepanel-isAiWebTab
 
 .. impl:: IMPL-sidepanel-askQuestion
    :id: IMPL-sidepanel-askQuestion

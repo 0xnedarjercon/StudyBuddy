@@ -186,10 +186,9 @@ AI Source Requirements
    :id: REQ-CE-AIS-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-bindAiTab
+   :satisfied_by: IMPL-sidepanel-bindAiTab, IMPL-sidepanel-isAiWebTab
 
-   When `ai type` == `browser`, the CE shall contain a "Connect Ai To Current Tab" Button
-   When pressed the CS shall set the current tab as `ai source`
+   When `ai type` == `browser`, the CE shall contain a "Connect AI To Current Tab" button. When pressed, the CS shall connect the active tab if it is a supported AI web tab; otherwise, it shall open `https://www.google.com/search?udm=50` and connect that tab as the `ai source`.
 
 .. req:: REQ-CE-AIS-003: Local Model Name
    :id: REQ-CE-AIS-003
@@ -227,6 +226,15 @@ AI Source Requirements
    :satisfied_by: IMPL-sidepanel-updateModeUI, IMPL-sidepanel-handleOllamaModelChange
 
    When the `ai model` changes, the CE shall reset the `context`
+   
+.. req:: REQ-CE-AIS-007: Create new tab on question
+   :id: REQ-CE-AIS-007
+   :priority: Must
+   :status: draft
+   :satisfied_by: 
+
+   When `ai type` == `browser`,and the suer presses the `ask ai button` and the `question prompt` is not empty  and the `ai source` is not set then
+   The CS shall open `https://www.google.com/search?udm=50` and connect that tab as the `ai source`.
 
 Chat Requirements
 ~~~~~~~~~~~~~~~~~
@@ -259,11 +267,11 @@ Chat Requirements
 .. req:: REQ-CE-CHT-004: Contextual Prompt Format
    :id: REQ-CE-CHT-004
    :priority: Must
-   :status: implemented
-   :satisfied_by: IMPL-sidepanel-askQuestion, IMPL-sidepanel-sendMessageWithAutoInject, IMPL-sidepanel-getCachedContextIdentity, IMPL-sidepanel-cacheContextIdentity
+   :status: in_progress
+   :satisfied_by: IMPL-sidepanel-askQuestion, IMPL-sidepanel-sendFollowUp, IMPL-sidepanel-sendMessageWithAutoInject, IMPL-sidepanel-getCachedContextIdentity, IMPL-sidepanel-cacheContextIdentity
 
    CS shall generate the `ai request` as follows:
-   - "I am watching YT Video: {Video Title} at Chapter:{Chapter} with context:{the last `settings.lookbackTime` of context} My Question: {`question prompt`}"
+   - ""My preferences are `ai preferences` my details are `my details` I am watching YT Video {Video Title} at Chapter {Chapter} with context:{the last `settings.lookbackTime` of context} My Question: {`question prompt`}"
    - for subsequent `ai request`, only the changing information shall be filled i.e dont send Video Title unless a new video is opened
 
 .. req:: REQ-CE-CHT-005: Gemini Video URL Prompt
@@ -272,7 +280,7 @@ Chat Requirements
    :status: open
 
    CS shall generate the `ai request` as follows only for Google Gemini:
-   - "I am watching YT Video: {Video URL} at {Video Timestamp} My Question: {`question prompt`}"
+   - "My preferences are `ai preferences` my details are `my details` I am watching YT Video {Video URL} at {Video Timestamp} My Question: {`question prompt`}"
    - for subsequent `ai request`, only the changing information shall be filled i.e dont send Video Title unless a new video is opened
 
    :Note: This is because Gemini can uniquely access video transcripts, includes `API Key` and `web browser` modes
@@ -392,6 +400,28 @@ Settings Requirements
    :satisfied_by: IMPL-sidepanel-setShowContext, IMPL-sidepanel-handleShowContextChange
 
    The settings menu shall allow the user to show or hide the transcript context section. The preference shall persist between side panel sessions and default to visible.
+
+.. req:: REQ-CE-SET-004: ai preferences
+   :id: REQ-CE-SET-004
+   :priority: M
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-initializeAiPreferences, IMPL-sidepanel-handleAiPreferencesChange, IMPL-sidepanel-askQuestion, IMPL-sidepanel-sendFollowUp
+
+   The settings menu shall contain a text field for `ai preferences`. The CS shall persist these preferences and include them at the start of each new AI conversation.
+
+   Information: Preferences may include instructions such as "prefer Amazon for shopping" or "when I ask for in-depth details or how to implement something, mention possible existing projects which achieve a similar function".
+
+.. req:: REQ-CE-SET-005: user detials
+   :id: REQ-CE-SET-005
+   :priority: M
+   :status: draft
+
+   The settings menu shall contain an input text field for `my details` where the user can fill out thier own details for ai model to consider for every subsequent conversation/instructon
+   `my details` is referenced at the start of every new conversation
+
+   Information: this is for things like "I live in USA" when using VPN or "I have an Nvidia 3090 and Ryzen" when alot of tech questions are asked
+
+
 
 Debug Requirements
 ~~~~~~~~~~~~~~~~~~~~~

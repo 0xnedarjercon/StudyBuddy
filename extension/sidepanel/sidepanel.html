@@ -46,7 +46,7 @@
       </div>
 
       <div id="tab-target-section" style="display: none;">
-        <button id="bind-ai-btn" class="bind-btn">Use Current Tab as AI Target</button>
+        <button id="bind-ai-btn" class="bind-btn">Connect AI To Current Tab</button>
       </div>
       <div id="bound-ai-label" class="tab-badge badge-red">
         <span class="status-dot"></span>
@@ -157,6 +157,11 @@
       <input type="checkbox" id="show-context" checked />
       <span>Show transcript context</span>
     </label>
+    <div>
+      <label for="ai-preferences">AI preferences</label>
+      <textarea id="ai-preferences" rows="5" placeholder="Preferences to follow in each new conversation..."></textarea>
+      <div id="ai-preferences-status" role="status" aria-live="polite"></div>
+    </div>
   </section>
 
   <script src="../vendor/katex/katex.min.js"></script>

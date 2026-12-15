@@ -65,6 +65,8 @@ const mainView = document.getElementById("main-view");
 const settingsView = document.getElementById("settings-view");
 const showContextCheckbox = document.getElementById("show-context");
 const contextSection = document.getElementById("context-section");
+const aiPreferencesInput = document.getElementById("ai-preferences");
+const aiPreferencesStatus = document.getElementById("ai-preferences-status");
 
 let quizQuestions = [];
 let quizIndex = 0;
@@ -79,6 +81,7 @@ let recommendationVideosExpanded = false;
 let activeSpeechRecognition = null;
 let activeVoiceInputControls = null;
 let aiConversationStarted = false;
+let aiPreferences = "";
 
 /**
  * Opens the dedicated settings view in place of the main sidepanel.
@@ -160,6 +163,50 @@ function handleShowContextChange() {
 
 settingsButton.addEventListener("click", handleSettingsButtonClick);
 showContextCheckbox.addEventListener("change", handleShowContextChange);
+
+/**
+ * Loads the saved AI preferences into the settings field and runtime state.
+ *
+ * IMPL-sidepanel-initializeAiPreferences
+ * implements:REQ-CE-SET-004
+ *
+ * Args:
+ *   preferences (string): Previously saved AI preferences.
+ * Returns:
+ *   None.
+ * Raises:
+ *   None.
+ */
+function initializeAiPreferences(preferences) {
+  aiPreferences = preferences;
+  aiPreferencesInput.value = preferences;
+}
+
+/**
+ * Saves AI preferences for use when a new conversation starts.
+ *
+ * IMPL-sidepanel-handleAiPreferencesChange
+ * implements:REQ-CE-SET-004
+ *
+ * Args:
+ *   None.
+ * Returns:
+ *   Promise<void>.
+ * Raises:
+ *   None; storage failures are reported in the settings status.
+ */
+async function handleAiPreferencesChange() {
+  const preferences = aiPreferencesInput.value.trim();
+  try {
+    await chrome.storage.local.set({ aiPreferences: preferences });
+    aiPreferences = preferences;
+    aiPreferencesStatus.textContent = "AI preferences saved.";
+  } catch (error) {
+    aiPreferencesStatus.textContent = `Could not save AI preferences: ${error.message}`;
+  }
+}
+
+aiPreferencesInput.addEventListener("change", handleAiPreferencesChange);
 
 /**
  * Opens the collapsible feature panels on sidepanel startup.
@@ -685,6 +732,7 @@ async function getCachedContextIdentity() {
     "aiContextText",
     "aiContextMode",
     "aiContextProvider",
+    "aiContextPreferences",
   ]);
 }
 
@@ -698,6 +746,7 @@ async function cacheContextIdentity(identity) {
     aiContextText: identity.context || "",
     aiContextMode: identity.mode || "",
     aiContextProvider: identity.provider || "",
+    aiContextPreferences: identity.preferences || "",
   });
 }
 
@@ -1150,6 +1199,7 @@ chrome.storage.local.get(
     "openaiApiKey",
     "openaiModel",
     "aiConversationSource",
+    "aiPreferences",
   ],
   /**
    * implements:REQ-SB-GEN-001
@@ -1194,6 +1244,7 @@ chrome.storage.local.get(
       sliderVal.textContent = data.lookbackSeconds;
     }
     setShowContext(data.showContext !== false);
+    initializeAiPreferences(data.aiPreferences || "");
     aiConversationStarted = data.aiConversationSource === getAiSourceIdentity();
     updateModeUI(mode);
   },
@@ -1369,32 +1420,119 @@ document
   .getElementById("bind-yt-btn")
   .addEventListener("click", bindYouTubeTab);
 
-/** implements:REQ-CE-AIS-002 */
-/**  */
+/**
+ * Checks whether a URL belongs to a supported browser-based AI destination.
+ *
+ * IMPL-sidepanel-isAiWebTab
+ * implements:REQ-CE-AIS-002
+ *
+ * Args:
+ *   tabUrl (string): URL of the active browser tab.
+ * Returns:
+ *   boolean: Whether the URL is a supported AI destination.
+ * Raises:
+ *   None.
+ */
+function isAiWebTab(tabUrl) {
+  let url;
+  try {
+    url = new URL(tabUrl);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== "https:") return false;
+
+  const host = url.hostname.toLowerCase();
+  const supportedHosts = [
+    "chatgpt.com",
+    "gemini.google.com",
+    "claude.ai",
+    "grok.com",
+  ];
+  if (
+    supportedHosts.some(
+      (supportedHost) =>
+        host === supportedHost || host.endsWith(`.${supportedHost}`),
+    )
+  ) {
+    return true;
+  }
+  if (
+    (host === "x.com" || host.endsWith(".x.com")) &&
+    /^\/(i\/)?grok(?:\/|$)/.test(url.pathname)
+  ) {
+    return true;
+  }
+  return (
+    (host === "google.com" || host === "www.google.com") &&
+    url.pathname === "/search" &&
+    url.searchParams.get("udm") === "50"
+  );
+}
+
+/**
+ * Connects to the active AI tab or opens a Google AI search tab as a fallback.
+ *
+ * IMPL-sidepanel-bindAiTab
+ * implements:REQ-CE-AIS-002
+ *
+ * Args:
+ *   None.
+ * Returns:
+ *   Promise<void>.
+ * Raises:
+ *   None; tab and storage failures are reported in the sidepanel status.
+ */
 async function bindAiTab() {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab?.id) return;
-  await chrome.storage.local.set({
-    aiTabId: tab.id,
-    aiTabTitle: tab.title || "Selected Tab",
-  });
-  boundAiLabel.dataset.tabId = String(tab.id);
-  boundAiLabel.dataset.tabTitle = tab.title || `Tab #${tab.id}`;
-  aiConversationStarted = false;
-  setAiIndicator("yellow", `Connected: ${boundAiLabel.dataset.tabTitle}`);
-  statusEl.textContent = "AI target tab saved!";
+  try {
+    const [activeTab] = await chrome.tabs.query({
+      active: true,
+      currentWindow: true,
+    });
+    const tab =
+      activeTab?.id && isAiWebTab(activeTab.url || "")
+        ? activeTab
+        : await chrome.tabs.create({
+            url: "https://www.google.com/search?udm=50",
+            active: true,
+          });
+    if (!tab.id) throw new Error("Chrome did not return an AI tab ID.");
+
+    const tabTitle = tab.title || "AI Tab";
+    await chrome.storage.local.set({
+      aiTabId: tab.id,
+      aiTabTitle: tabTitle,
+      aiConversationSource: "",
+    });
+    boundAiLabel.dataset.tabId = String(tab.id);
+    boundAiLabel.dataset.tabTitle = tabTitle;
+    aiConversationStarted = false;
+    setAiIndicator("yellow", `Connected: ${tabTitle}`);
+    statusEl.textContent = "AI tab connected.";
+  } catch (error) {
+    statusEl.textContent = `Could not connect an AI tab: ${error.message}`;
+  }
 }
 
 document.getElementById("bind-ai-btn").addEventListener("click", bindAiTab);
 
 /**
+ * Builds the initial request for a question and routes it to the selected AI provider.
  *
+ * IMPL-sidepanel-askQuestion
  * implements:REQ-CE-CHT-001
  * implements:REQ-CE-CHT-002
  * implements:REQ-CE-CHT-003
  * implements:REQ-CE-CHT-004
  * implements:REQ-CE-CHT-008
-
+ * implements:REQ-CE-SET-004
+ *
+ * Args:
+ *   None.
+ * Returns:
+ *   Promise<void>.
+ * Raises:
+ *   None; operation errors are reported in the sidepanel status.
  */
 async function askQuestion() {
   if (activeSpeechRecognition) {
@@ -1466,9 +1604,11 @@ async function askQuestion() {
       : cachedIdentity.aiContextTitle !== title) ||
     cachedIdentity.aiContextChapter !== chapter ||
     cachedIdentity.aiContextMode !== mode ||
-    cachedIdentity.aiContextProvider !== contextProvider;
+    cachedIdentity.aiContextProvider !== contextProvider ||
+    cachedIdentity.aiContextPreferences !== aiPreferences;
+  const preferencesPrompt = `My preferences are ${aiPreferences || "none specified"}. `;
   const finalPrompt = identityChanged
-    ? `I am watching YT Video: ${title} at Chapter:${chapter} with context:${cleanContext} My Question: ${cleanQuestion}`
+    ? `${preferencesPrompt}I am watching YT Video: ${title} at Chapter:${chapter} with context:${cleanContext} My Question: ${cleanQuestion}`
     : `Context: ${cleanContext} Question: ${cleanQuestion}`;
   await cacheContextIdentity({
     videoId,
@@ -1477,6 +1617,7 @@ async function askQuestion() {
     context: cleanContext,
     mode,
     provider: contextProvider,
+    preferences: aiPreferences,
   });
 
   userEditedContext = false;
@@ -1734,8 +1875,18 @@ document.getElementById("ask-btn").addEventListener("click", askQuestion);
 // );
 
 /**
+ * Builds and routes a follow-up request, starting a new conversation if its context changed.
  *
+ * IMPL-sidepanel-sendFollowUp
  * implements:REQ-CE-CHT-010
+ * implements:REQ-CE-SET-004
+ *
+ * Args:
+ *   suggestedPrompt (string): Optional prompt supplied by a suggested action.
+ * Returns:
+ *   Promise<void>.
+ * Raises:
+ *   None; operation errors are reported in the sidepanel status.
  */
 async function sendFollowUp(suggestedPrompt = "") {
   if (aiModeSelect.value === "tab") return;
@@ -1780,7 +1931,8 @@ async function sendFollowUp(suggestedPrompt = "") {
       : cached.aiContextTitle !== title) ||
     cached.aiContextChapter !== chapter ||
     cached.aiContextMode !== mode ||
-    cached.aiContextProvider !== sourceProvider;
+    cached.aiContextProvider !== sourceProvider ||
+    cached.aiContextPreferences !== aiPreferences;
   if (identityChanged) {
     await cacheContextIdentity({
       videoId,
@@ -1789,12 +1941,13 @@ async function sendFollowUp(suggestedPrompt = "") {
       context,
       mode,
       provider: sourceProvider,
+      preferences: aiPreferences,
     });
   } else {
     context = cached.aiContextText || context;
   }
   const prompt = identityChanged
-    ? `I am watching YT Video: ${title} at Chapter:${chapter} with context:${context} My Question: ${text}`
+    ? `My preferences are ${aiPreferences || "none specified"}. I am watching YT Video: ${title} at Chapter:${chapter} with context:${context} My Question: ${text}`
     : `Context: ${context} Question: ${text}`;
   if (identityChanged) clearChatThread();
   appendUserBubble(text);
