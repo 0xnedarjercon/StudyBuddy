@@ -9,6 +9,33 @@ Describe the problem this document covers and what is out of scope.
 Requirements
 ------------
 
+Layout Requirements
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. req:: REQ-CE-LAY-001: Settings
+   :id: REQ-CE-VIS-001
+   :priority: Must
+   :status: draft
+   :satisfied_by: 
+
+   The `Settings button `shall be a small cogwheel in the corner of the panel
+
+.. req:: REQ-CE-LAY-002: 
+   :id: REQ-CE-VIS-002
+   :priority: Must
+   :status: draft
+   :satisfied_by: 
+
+   The video library shall be within a collapsable window
+
+.. req:: REQ-CE-LAY-003: 
+   :id: REQ-CE-VIS-003
+   :priority: Must
+   :status: draft
+   :satisfied_by: 
+
+   The ai source shall be within a collapsable window
+
 Video Source Requirements
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -29,7 +56,7 @@ Video Source Requirements
    :status: implemented
    :satisfied_by: IMPL-sidepanel-setYtIndicator
 
-   The CE shall contain an `indicator` of the current `context source`
+   The CE shall contain an `indicator` of the current `context source` combined into the `Connect Video To Current Tab` 
    The `indicator` shall be red when not connected
    The `indicator` shall be yellow when connected but no `context text` has been yet received
    The `indicator` shall be green when `context source` and `context text` are set
@@ -134,6 +161,13 @@ Video Library Requirements
    :status: open
 
    The `suggested videos` shall contain a button to unset `watch later` and add the video to that catagory
+
+.. req:: REQ-CE-LIB-008: Collapse on connect
+   :id: REQ-CE-LIB-008
+   :priority: M
+   :status: open
+
+   The `suggested videos` menu shall collapse when a video is connected
 
 AI Source Requirements
 ~~~~~~~~~~~~~~~~~~~~~~
