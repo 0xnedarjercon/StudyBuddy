@@ -61,7 +61,7 @@ needs_links = {
 needs_id_regex = r"^(REQ-[A-Z][A-Z0-9]*-[A-Za-z][A-Za-z0-9]*-[0-9]{3}|(IMPL|TEST)-[A-Za-z0-9_-]+-[A-Za-z_$][A-Za-z0-9_$]*)$"
 
 
-root_doc = "requirements"
+root_doc = "00_requirements"
 source_suffix = {
     ".md": "markdown",
     ".rst": "restructuredtext",

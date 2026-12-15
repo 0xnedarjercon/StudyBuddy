@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 
 def main():
 
@@ -27,7 +27,7 @@ def main():
         "-o",
         "--output",
         type=Path,
-        default=ROOT / "docs" / "_build" / "html",
+        default=ROOT.parent / "docs" / "_build" / "html",
         help="Output directory",
     )
     parser.add_argument(

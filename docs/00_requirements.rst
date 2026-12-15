@@ -9,13 +9,13 @@ Welcome to the documentation. Use the table of contents below to navigate throug
    :maxdepth: 2
    :caption: Contents:
 
-   docs/README
-   docs/01_L1_REQ_SB
-   docs/02_L2_REQ_CE
-   docs/03_L2_REQ_BS
-   docs/04_implementations
-   docs/05_tests
-   docs/06_tracability
+   README
+   01_L1_REQ_SB
+   02_L2_REQ_CE
+   03_L2_REQ_BS
+   04_implementations
+   05_tests
+   06_tracability
 
 
 Indices and tables
