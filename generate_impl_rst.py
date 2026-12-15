@@ -172,7 +172,7 @@ def format_impl_blocks(impl_ids: list[str]) -> list[str]:
 
 
 def main() -> None:
-    root = PROJECT_ROOT.resolve()
+    root = PROJECT_ROOT.resolve().parent
     docs_dir = DOCS_DIR.resolve()
     out_file = OUTPUT_FILE.resolve()
     out_file.parent.mkdir(parents=True, exist_ok=True)
@@ -206,7 +206,12 @@ def main() -> None:
         for func_name in folder_funcs:
             current_ids.append(f"IMPL-{folder_slug}-{func_name}")
 
-    all_blocks = ["Implementations", "==============="] + format_impl_blocks(current_ids)
+    # Include the repository-level documentation builder as a project implementation.
+    build_docs = root / "build_docs.py"
+    if build_docs.is_file():
+        current_ids.append("IMPL-build_docs-main")
+
+    all_blocks = ["Implementations\n==============="] + format_impl_blocks(current_ids)
     out_file.write_text("\n\n".join(all_blocks) + "\n", encoding="utf-8")
 
     current_set = set(current_ids)

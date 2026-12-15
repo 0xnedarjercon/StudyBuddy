@@ -2,8 +2,10 @@ project = "StudyBuddy"
 author = "StudyBuddy contributors"
 release = "1.0"
 
-extensions = ["myst_parser", "sphinx_needs"]
-
+extensions = ["myst_parser", "sphinx_needs",  "sphinx_copybutton",
+    "sphinx_design",]
+needs_default_layout = "clean"
+needs_default_style = "neutral"
 needs_types = [
     {
         "directive": "req",
@@ -56,7 +58,7 @@ needs_links = {
         "copy": False,
     },
 }
-needs_id_regex = r"^((REQ|IMPL|TEST)-[A-Z][A-Z0-9]*-[A-Za-z][A-Za-z0-9]*-[0-9]{3}|IMPL-[A-Za-z0-9_-]+-[A-Za-z_$][A-Za-z0-9_$]*)$"
+needs_id_regex = r"^(REQ-[A-Z][A-Z0-9]*-[A-Za-z][A-Za-z0-9]*-[0-9]{3}|(IMPL|TEST)-[A-Za-z0-9_-]+-[A-Za-z_$][A-Za-z0-9_$]*)$"
 
 
 root_doc = "requirements"
@@ -77,4 +79,4 @@ exclude_patterns = [
     "quiz.txt",
 ]
 
-html_theme = "alabaster"
+html_theme = "furo"

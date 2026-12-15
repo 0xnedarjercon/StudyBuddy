@@ -19,11 +19,10 @@ from backend.server import (
     validate_recommendation_catalog,
 )
 
-
 class RecommendationSyncTests(unittest.TestCase):
     def test_loads_and_validates_the_versioned_catalog(self):
         """TEST-BS-LIB-001
-        verifies:REQ-BS-Lib-001
+        verifies:REQ-BS-LIB-001
 
         Args:
             self: The test case instance.
@@ -42,7 +41,7 @@ class RecommendationSyncTests(unittest.TestCase):
 
     def test_matching_version_returns_empty_delta(self):
         """TEST-BS-LIB-002
-        verifies:REQ-BS-Lib-002
+        verifies:REQ-BS-LIB-002
 
         Args:
             self: The test case instance.
@@ -64,7 +63,7 @@ class RecommendationSyncTests(unittest.TestCase):
 
     def test_major_version_mismatch_returns_full_catalog(self):
         """TEST-BS-LIB-002
-        verifies:REQ-BS-Lib-002
+        verifies:REQ-BS-LIB-002
 
         Args:
             self: The test case instance.
@@ -83,7 +82,7 @@ class RecommendationSyncTests(unittest.TestCase):
 
     def test_minor_version_request_returns_a_delta(self):
         """TEST-BS-LIB-002
-        verifies:REQ-BS-Lib-002
+        verifies:REQ-BS-LIB-002
 
         Args:
             self: The test case instance.
@@ -158,7 +157,7 @@ class RecommendationSyncTests(unittest.TestCase):
 
     def test_minor_delta_includes_added_changed_and_removed_items(self):
         """TEST-BS-LIB-002
-        verifies:REQ-BS-Lib-002
+        verifies:REQ-BS-LIB-002
 
         Args:
             self: The test case instance.
@@ -231,7 +230,7 @@ class RecommendationSyncTests(unittest.TestCase):
 
     def test_update_requires_token_and_writes_catalog_files(self):
         """TEST-BS-LIB-003
-        verifies:REQ-BS-Lib-003
+        verifies:REQ-BS-LIB-003
 
         Args:
             self: The test case instance.
@@ -309,10 +308,10 @@ class RecommendationSyncTests(unittest.TestCase):
                     update_recommendations(changed_payload, "secret")
                 self.assertEqual(error.exception.status_code, 409)
 
-
 class RequestResponseLoggingTests(unittest.TestCase):
     def test_http_access_log_records_metadata_without_query_or_body(self):
-        """
+        """TEST-BS-DEB-009
+
         verifies:REQ-BS-DEB-001
 
         Args:
@@ -397,7 +396,6 @@ class RequestResponseLoggingTests(unittest.TestCase):
         self.assertIn("/test", log_arguments)
         self.assertIn("201", log_arguments)
         self.assertNotIn("private", log_arguments)
-
 
 if __name__ == "__main__":
     unittest.main()

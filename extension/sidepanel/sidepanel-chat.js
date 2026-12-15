@@ -3,6 +3,7 @@ const followupSection = document.getElementById("followup-section");
 let currentAiBubble = null;
 
 /**
+ *
  * implements:REQ-CE-CHT-008
  */
 function clearChatThread() {
@@ -11,6 +12,7 @@ function clearChatThread() {
 }
 
 /**
+ *
  * implements:REQ-CE-CHT-010
  */
 function appendUserBubble(text) {
@@ -25,6 +27,7 @@ function appendUserBubble(text) {
 }
 
 /**
+ *
  * implements:REQ-CE-CHT-010
  * implements:REQ-CE-CHT-011
  */

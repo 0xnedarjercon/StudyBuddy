@@ -5,6 +5,7 @@ importScripts(
 );
 
 /**
+ *
  * implements:REQ-BS-DEB-001
  */
 function remoteLog(source, message, data = null) {
@@ -22,7 +23,8 @@ chrome.sidePanel
   .catch((err) => remoteLog("background.js", "Side panel error", err.message));
 
 /**
- * implements:REQ-CE-Cht-006
+ *
+ * implements:REQ-CE-CHT-006
  */
 function sendToBoundBrowserTab(promptText) {
   chrome.storage.local.get(["aiTabId"], ({ aiTabId }) => {
@@ -49,6 +51,7 @@ function sendToBoundBrowserTab(promptText) {
   });
 }
 /**
+ *
  * Switches focus back to the stored YouTube tab if available.
  *
  * Implements: REQ-CE-CHT-007
@@ -63,6 +66,7 @@ async function switchBackToYouTubeTab() {
 }
 
 /**
+ *
  * Routes an incoming prompt to the configured AI backend (Ollama, external API, or bound browser tab).
  *
  * Implements: REQ-CE-CHT-008
@@ -94,6 +98,7 @@ function dispatchAiPrompt(msg) {
 }
 
 /**
+ *
  * Handles incoming runtime messages for logging, AI prompt routing, and tab switching.
  * implements: REQ-BS-DEB-001
  * implements: REQ-CE-CHT-008

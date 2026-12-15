@@ -35,9 +35,9 @@ RECOMMENDATIONS_DIR = BACKEND_DIR / "recommendations"
 ALL_RECOMMENDATIONS_PATH = BACKEND_DIR / "all_recommendations.json"
 VERSION_PATTERN = re.compile(r"^(\d+)\.(\d+)(?:\.(\d+))?$")
 
-
 def configure_http_logger():
     """
+
     implements:REQ-BS-DEB-001
 
     """
@@ -57,18 +57,27 @@ def configure_http_logger():
         logger.addHandler(handler)
     return logger
 
-
 HTTP_LOGGER = configure_http_logger()
-
 
 class RequestResponseLoggingMiddleware:
     def __init__(self, app):
         """
+
     implements:REQ-BS-DEB-001
     """
         self.app = app
 
     async def __call__(self, scope, receive, send):
+
+        """
+        implements:REQ-BS-LIB-001
+        Args:
+            None.
+        Returns:
+            The function result.
+        Raises:
+            Exception: If the operation fails.
+        """
 
         if scope["type"] != "http":
             await self.app(scope, receive, send)
@@ -81,6 +90,7 @@ class RequestResponseLoggingMiddleware:
 
         async def receive_and_count():
             """
+
     implements:REQ-BS-DEB-001
     """
             nonlocal request_size
@@ -90,7 +100,8 @@ class RequestResponseLoggingMiddleware:
             return message
 
         async def send_and_count(message):
-            """IMPL-BS-DEB-001
+            """
+
     implements:REQ-BS-DEB-001
     """
             nonlocal response_size, status_code
@@ -114,13 +125,11 @@ class RequestResponseLoggingMiddleware:
                 duration_ms,
             )
 
-
 app.add_middleware(RequestResponseLoggingMiddleware)
-
 
 # def get_openai_client():
 #     """
-#     implements:REQ-SB-Gen-001
+#     implements:REQ-SB-GEN-001
 #     """
 #     global client
 #     if client is None:
@@ -133,10 +142,10 @@ app.add_middleware(RequestResponseLoggingMiddleware)
 #             ) from exc
 #     return client
 
-
 @app.post("/log")
 async def receive_log(request: Request):
-    """IMPL-BS-DEB-001
+    """
+
     implements:REQ-BS-DEB-001
     """
     raw_body = (await request.body()).decode("utf-8", errors="replace")
@@ -167,13 +176,12 @@ async def receive_log(request: Request):
     print(log_line, end="")
     return {"ok": True}
 
-
 # In-memory store (replace with PostgreSQL / SQLite / vector DB in production)
 VIDEO_DB = {}  # { video_id: { "transcript": [], "slides": "", "faqs": [], "quiz": "" } }
 
 # def get_video_record(video_id: str):
 #     """
-#     implements:REQ-SB-Gen-001
+#     implements:REQ-SB-GEN-001
 
 #     """
 #     if video_id not in VIDEO_DB:
@@ -214,13 +222,11 @@ class Recommendation(BaseModel):
     tags: list[str] = Field(default_factory=list)
     playlist_ids: list[str] = Field(default_factory=list)
 
-
 class RecommendationPlaylist(BaseModel):
     id: str
     title: str
     parent_id: str | None = None
     youtube_url: HttpUrl | None = None
-
 
 class RecommendationCatalog(BaseModel):
     playlists: list[RecommendationPlaylist]
@@ -232,21 +238,19 @@ class RecommendationUpdates(BaseModel):
     upsert_videos: list[Recommendation] = Field(default_factory=list)
     delete_videos: list[str] = Field(default_factory=list)
 
-
 class RecommendationSyncResponse(BaseModel):
     version: str
     full: bool
     catalog: RecommendationCatalog | None = None
     updates: RecommendationUpdates = Field(default_factory=RecommendationUpdates)
 
-
 class RecommendationUpdatePayload(BaseModel):
     version: str
     catalog: dict
 
-
 def flatten_recommendation_tree(catalog):
     """
+
     implements:REQ-BS-LIB-001
     """
     if "recommendations" not in catalog:
@@ -260,6 +264,16 @@ def flatten_recommendation_tree(catalog):
     videos_by_id = {}
 
     def visit(node, parent_id=None):
+
+        """
+        implements:REQ-BS-LIB-001
+        Args:
+            None.
+        Returns:
+            The function result.
+        Raises:
+            Exception: If the operation fails.
+        """
 
         if not isinstance(node, dict):
             raise ValueError("Every recommendation node must be an object.")
@@ -302,9 +316,9 @@ def flatten_recommendation_tree(catalog):
         visit(root)
     return {"playlists": playlists, "videos": list(videos_by_id.values())}
 
-
 def parse_recommendation_version(version):
     """
+
     implements:REQ-BS-LIB-001
 
     """
@@ -313,9 +327,9 @@ def parse_recommendation_version(version):
         raise ValueError("Recommendation version must use MAJOR.MINOR or MAJOR.MINOR.PATCH.")
     return tuple(int(part or 0) for part in match.groups())
 
-
 def version_from_recommendation_path(path):
-    """ 
+    """
+
     implements:REQ-BS-LIB-001
     """
     match = re.match(r"^(\d+)_(\d+)(?:_(\d+))?_recommendations$", path.stem)
@@ -323,9 +337,9 @@ def version_from_recommendation_path(path):
         return None
     return ".".join(str(int(part or 0)) for part in match.groups())
 
-
 def find_recommendation_version_file(version):
-    """ 
+    """
+
     implements:REQ-BS-LIB-001
 
     """
@@ -343,9 +357,9 @@ def find_recommendation_version_file(version):
             return path
     return None
 
-
 def read_recommendation_file(path, fallback_version=None):
     """
+
     implements:REQ-BS-LIB-001
 
     """
@@ -364,9 +378,9 @@ def read_recommendation_file(path, fallback_version=None):
         ) from exc
     return version, catalog
 
-
 def validate_recommendation_catalog(catalog):
     """
+
     implements:REQ-BS-LIB-001
     """
     if not isinstance(catalog, dict):
@@ -417,9 +431,9 @@ def validate_recommendation_catalog(catalog):
             raise ValueError(f"{label} must use a YouTube URL.")
     return recommendations
 
-
 def load_current_recommendation_catalog():
-    """ 
+    """
+
     implements:REQ-BS-LIB-001
     """
     if ALL_RECOMMENDATIONS_PATH.exists():
@@ -451,9 +465,9 @@ def load_current_recommendation_catalog():
         fallback_version=version_from_recommendation_path(latest_path) or "0.0.0",
     )
 
-
 def recommendation_catalog_delta(previous, current):
     """
+
     implements:REQ-BS-LIB-002
     implements:REQ-BS-STR-001
 
@@ -482,9 +496,9 @@ def recommendation_catalog_delta(previous, current):
         ],
     )
 
-
 def as_sync_response(version, full, catalog=None, updates=None):
     """
+
     implements:REQ-BS-LIB-002
 
     """
@@ -495,13 +509,13 @@ def as_sync_response(version, full, catalog=None, updates=None):
         updates=updates or RecommendationUpdates(),
     )
 
-
 @app.get(
     "/api/recommendations",
     response_model=RecommendationSyncResponse,
 )
 def get_recommendations(version: str | None = None):
-    """IMPL-BS-LIB-002
+    """
+
     implements:REQ-BS-LIB-002
 
     """
@@ -550,9 +564,9 @@ def get_recommendations(version: str | None = None):
         updates=recommendation_catalog_delta(previous, current),
     )
 
-
 def atomic_write_json(path, payload):
     """
+
     implements:REQ-BS-LIB-003
     """
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -573,7 +587,6 @@ def atomic_write_json(path, payload):
     finally:
         if temporary_path and temporary_path.exists():
             temporary_path.unlink()
-
 
 @app.post("/api/recommendations/update")
 def update_recommendations(
@@ -633,11 +646,10 @@ def update_recommendations(
     atomic_write_json(version_path, stored_catalog)
     return {"status": "updated", "version": version}
 
-
 # @app.post("/api/transcript/sync")
 # def sync_transcript(payload: SyncPayload):
-#     """IMPL-SB-GEN-001
-#     implements:REQ-SB-Gen-001
+#     """
+#     implements:REQ-SB-GEN-001
 #     """
 #     record = get_video_record(payload.video_id)
 #     record["transcript"].extend(payload.chunks)
@@ -645,8 +657,8 @@ def update_recommendations(
 
 # @app.post("/api/materials/upload")
 # async def upload_materials(video_id: str = Form(...), file: UploadFile = File(...)):
-#     """IMPL-SB-GEN-001
-#     implements:REQ-SB-Gen-001
+#     """
+#     implements:REQ-SB-GEN-001
 
 #     """
 #     record = get_video_record(video_id)
@@ -663,14 +675,14 @@ def update_recommendations(
 
 # @app.get("/api/videos/{video_id}/faqs")
 # def get_faqs(video_id: str):
-#     """IMPL-SB-GEN-001
-#     implements:REQ-SB-Gen-001
+#     """
+#     implements:REQ-SB-GEN-001
 
 #     """
 #     return get_video_record(video_id)["faqs"]
 
 # def get_video_id(youtube_url: str) -> str:
-#     """IMPL-SB-GEN-001
+#     """
 
 #     """
 #     parsed = urlparse(youtube_url)
@@ -680,8 +692,8 @@ def update_recommendations(
 
 # @app.post("/api/quiz")
 # def generate_quiz(payload: QuizPayload):
-#     """IMPL-SB-GEN-001
-#     implements:REQ-SB-Gen-001
+#     """
+#     implements:REQ-SB-GEN-001
 #     """
 #     video_id = get_video_id(payload.youtube_url) or uuid.uuid4().hex[:12]
 #     record = get_video_record(video_id)
@@ -722,8 +734,8 @@ def update_recommendations(
 
 # @app.post("/api/chat")
 # def chat_with_context(payload: ChatPayload):
-#     """IMPL-SB-GEN-001
-#     implements:REQ-SB-Gen-001
+#     """
+#     implements:REQ-SB-GEN-001
 #     """
 #     record = get_video_record(payload.video_id)
 
@@ -765,8 +777,6 @@ def update_recommendations(
 
 #     return {"answer": answer, "faqs": record["faqs"]}
 
-
 if __name__ == "__main__":
     uvicorn.run(app, host="127.0.0.1", port=8000)
-
 

@@ -10,6 +10,7 @@ let cachedVideoTitle = "YouTube Video";
 let userEditedContext = false;
 
 /**
+ *
  * Updates the YouTube connection badge color and status label in the UI.
  * Implements: REQ-CE-VIS-002: Connect Status
  *
@@ -23,6 +24,7 @@ function setYtIndicator(state, message) {
 }
 
 /**
+ *
  * Saves the updated lookback slider value and triggers a forced context refresh.
  *
  * Implements: REQ-CE-SET-001: Settings Menu
@@ -36,6 +38,7 @@ function updateLookbackSetting() {
 }
 
 /**
+ *
  * Updates the YouTube connection badge color and status label in the UI.
  *
  * Implements: REQ-CE-SET-002: Connect Status
@@ -53,6 +56,7 @@ contextBox.addEventListener("input", () => {
   userEditedContext = true;
 });
 /**
+ *
  * implements:REQ-CE-VIS-003: Collect Context
  * implements:REQ-CE-LIB-008
  * implements:REQ-CE-CHT-001
@@ -89,6 +93,7 @@ async function sendMessageWithAutoInject(tabId, payload) {
 }
 
 /**
+ *
  * implements:REQ-CE-VIS-003: Collect Context
  */
 async function refreshContextBox(force = false) {

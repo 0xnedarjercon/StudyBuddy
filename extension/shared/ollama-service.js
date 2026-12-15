@@ -1,6 +1,7 @@
 /**
- * implements:REQ-CE-Cht-010
- * implements: REQ-CE-Cht-011
+ *
+ * implements:REQ-CE-CHT-010
+ * implements: REQ-CE-CHT-011
  */
 async function runOllamaChat(
   modelName,

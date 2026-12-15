@@ -6,11 +6,13 @@ import subprocess
 import sys
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parent
 
-
 def main():
+
+    """IMPL-build_docs-main
+    implements:REQ-SB-DOC-001
+    """
 
     parser = argparse.ArgumentParser(
         description="Build the StudyBuddy documentation with Sphinx."
@@ -53,7 +55,6 @@ def main():
     if result.returncode:
         raise SystemExit(result.returncode)
     print(f"Built Sphinx documentation in {args.output.resolve()}")
-
 
 if __name__ == "__main__":
     main()

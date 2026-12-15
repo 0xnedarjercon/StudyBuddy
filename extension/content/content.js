@@ -1,4 +1,5 @@
 /**
+ *
  * implements:REQ-CE-VIS-003
  */
 function getCleanContext(lookbackSeconds) {
@@ -44,6 +45,7 @@ function getCleanContext(lookbackSeconds) {
 }
 
 /**
+ *
  * implements:REQ-CE-VIS-004
  */
 function pruneCaptionHistory() {
@@ -54,6 +56,7 @@ function pruneCaptionHistory() {
 }
 
 /**
+ *
  * implements:REQ-CE-VIS-003
  */
 function getVideoId() {
@@ -61,6 +64,7 @@ function getVideoId() {
 }
 
 /**
+ *
  * implements:REQ-CE-VIS-005
  */
 function resetIfVideoChanged() {
@@ -78,6 +82,7 @@ function resetIfVideoChanged() {
 }
 
 /**
+ *
  * Pauses the active YouTube video and returns the recent transcript context.
  *
  * Implements: REQ-CE-VIS-003 (Collect Context)
@@ -92,6 +97,7 @@ function handlePauseAndGetContext(lookbackSeconds, sendResponse) {
 }
 
 /**
+ *
  * Resumes playback on the active YouTube video element.
  *
  * Implements: REQ-CE-CHT-007 (Collect Context)

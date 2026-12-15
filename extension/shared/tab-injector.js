@@ -1,6 +1,7 @@
 /**
- * implements:REQ-CE-Cht-006
- * implements:REQ-SB-Cht-001
+ *
+ * implements:REQ-CE-CHT-006
+ * implements:REQ-SB-CHT-001
  */
 function injectPromptOnly(promptText, tabTitle) {
   const log = (message, data = null) => {

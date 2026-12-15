@@ -78,6 +78,7 @@ const API_PROVIDERS = {
 };
 
 /**
+ *
  * implements:REQ-CE-AIS-004
  */
 function getApiProviderSettings(provider = apiProviderSelect.value) {
@@ -85,6 +86,7 @@ function getApiProviderSettings(provider = apiProviderSelect.value) {
 }
 
 /**
+ *
  * implements:REQ-CE-AIS-004
  */
 function updateApiProviderUI(keys = {}, models = {}) {
@@ -99,6 +101,7 @@ function updateApiProviderUI(keys = {}, models = {}) {
 }
 
 /** implements:REQ-CE-AIS-005 */
+/**  */
 function getAiSourceIdentity() {
   if (aiModeSelect.value === "tab") {
     return `tab:${boundAiLabel.dataset.tabId || ""}`;
@@ -110,6 +113,7 @@ function getAiSourceIdentity() {
 }
 
 /** implements:REQ-CE-AIS-005 */
+/**  */
 function setAiIndicator(state, message) {
   boundAiLabel.classList.remove("badge-red", "badge-yellow", "badge-green");
   boundAiLabel.classList.add(`badge-${state}`);
@@ -117,6 +121,7 @@ function setAiIndicator(state, message) {
 }
 
 /** implements:REQ-CE-AIS-005 */
+/**  */
 async function refreshAiIndicator() {
   if (aiModeSelect.value === "tab") {
     const tabId = boundAiLabel.dataset.tabId;
@@ -183,11 +188,13 @@ async function refreshAiIndicator() {
 }
 
 /** implements:REQ-CE-CHT-013 */
+/**  */
 function getSpeechRecognitionConstructor() {
   return window.SpeechRecognition || window.webkitSpeechRecognition;
 }
 
 /** implements:REQ-CE-CHT-013 */
+/**  */
 function setVoiceInputRecording(recording) {
   voiceInputButton.setAttribute("aria-pressed", String(recording));
   voiceInputButton.setAttribute(
@@ -198,6 +205,7 @@ function setVoiceInputRecording(recording) {
 }
 
 /** implements:REQ-CE-CHT-013 */
+/**  */
 function appendVoiceTranscript(transcript) {
   const existingText = questionInput.value;
   const separator = existingText && !/\s$/.test(existingText) ? " " : "";
@@ -205,6 +213,7 @@ function appendVoiceTranscript(transcript) {
 }
 
 /** implements:REQ-CE-CHT-013 */
+/**  */
 function speechRecognitionErrorMessage(errorCode) {
   const messages = {
     "not-allowed":
@@ -218,6 +227,7 @@ function speechRecognitionErrorMessage(errorCode) {
 }
 
 /** implements:REQ-CE-CHT-013 */
+/**  */
 function startVoiceInput() {
   const SpeechRecognition = getSpeechRecognitionConstructor();
   if (!SpeechRecognition) {
@@ -237,10 +247,10 @@ function startVoiceInput() {
   setVoiceInputRecording(true);
   speechStatus.textContent = "Starting voice input...";
 
-  recognition.onstart = /** implements:REQ-SB-Cht-003 */ () => {
+  recognition.onstart = /** implements:REQ-SB-CHT-003 */ () => {
     speechStatus.textContent = "Listening...";
   };
-  recognition.onresult = /** implements:REQ-SB-Cht-003 */ (event) => {
+  recognition.onresult = /** implements:REQ-SB-CHT-003 */ (event) => {
     let interimTranscript = "";
     for (let index = event.resultIndex; index < event.results.length; index++) {
       const result = event.results[index];
@@ -255,10 +265,10 @@ function startVoiceInput() {
       ? `Listening: ${interimTranscript}`
       : "Listening...";
   };
-  recognition.onerror = /** implements:REQ-SB-Cht-003 */ (event) => {
+  recognition.onerror = /** implements:REQ-SB-CHT-003 */ (event) => {
     recognitionError = speechRecognitionErrorMessage(event.error);
   };
-  recognition.onend = /** implements:REQ-SB-Cht-003 */ () => {
+  recognition.onend = /** implements:REQ-SB-CHT-003 */ () => {
     if (activeSpeechRecognition !== recognition) return;
     activeSpeechRecognition = null;
     voiceInputButton.disabled = false;
@@ -286,6 +296,7 @@ function startVoiceInput() {
 }
 
 /** implements:REQ-CE-CHT-013 */
+/**  */
 function stopVoiceInput() {
   if (!activeSpeechRecognition) return false;
   voiceInputButton.disabled = true;
@@ -300,7 +311,7 @@ function stopVoiceInput() {
   }
 }
 
-/** IMPL-CE-LIB-001
+/**
  * implements:REQ-CE-LIB-002
  */
 function normalizeRecommendationCatalog(catalog) {
@@ -370,7 +381,7 @@ function normalizeRecommendationCatalog(catalog) {
   return { playlists, videos: [...videosById.values()] };
 }
 
-/** IMPL-CE-LIB-001
+/**
  * implements:REQ-CE-LIB-002
  */
 function mergeRecommendationCatalogs(...catalogs) {
@@ -415,6 +426,7 @@ function mergeRecommendationCatalogs(...catalogs) {
 }
 
 /**
+ *
  * implements:REQ-CE-LIB-004
  */
 function applyRecommendationUpdates(catalog, updates) {
@@ -434,7 +446,8 @@ function applyRecommendationUpdates(catalog, updates) {
   };
 }
 
-/** implements:REQ-CE-Cht-004 */
+/** implements:REQ-CE-CHT-004 */
+/**  */
 async function getCachedContextIdentity() {
   return chrome.storage.local.get([
     "aiContextVideoId",
@@ -446,7 +459,8 @@ async function getCachedContextIdentity() {
   ]);
 }
 
-/** implements:REQ-CE-Cht-004 */
+/** implements:REQ-CE-CHT-004 */
+/**  */
 async function cacheContextIdentity(identity) {
   await chrome.storage.local.set({
     aiContextVideoId: identity.videoId || "",
@@ -459,6 +473,7 @@ async function cacheContextIdentity(identity) {
 }
 
 /**
+ *
  * implements:REQ-CE-LIB-005
  */
 function getPlaylistPath(playlistId) {
@@ -476,6 +491,7 @@ function getPlaylistPath(playlistId) {
 }
 
 /**
+ *
  * implements:REQ-CE-LIB-005
  */
 function getDescendantPlaylistIds(playlistId) {
@@ -498,6 +514,7 @@ function getDescendantPlaylistIds(playlistId) {
 }
 
 /**
+ *
  * renders the folder history
  * implements:REQ-CE-LIB-005
  */
@@ -530,6 +547,7 @@ function renderPlaylistBreadcrumb() {
 }
 
 /**
+ *
  * implements:REQ-CE-LIB-005
  */
 function renderPlaylistFolder(playlist) {
@@ -562,6 +580,7 @@ function renderPlaylistFolder(playlist) {
 }
 
 /**
+ *
  * implements:REQ-CE-LIB-001
  */
 function renderRecommendationVideo(video, searching) {
@@ -596,6 +615,7 @@ function renderRecommendationVideo(video, searching) {
 }
 
 /**
+ *
  * implements:REQ-CE-LIB-001
  */
 function renderRecommendations() {
@@ -691,9 +711,9 @@ function renderRecommendations() {
 }
 
 /**
- * IMPL-CE-LIB-001
+ *
  * implements:REQ-CE-LIB-002
- * IMPL-CE-LIB-001
+ *
  * implements:REQ-CE-LIB-003
  * implements:REQ-SB-SUG-002
  */
@@ -781,7 +801,7 @@ async function loadRecommendations() {
   }
 }
 
-/** IMPL-CE-LIB-001
+/**
  * implements:REQ-CE-LIB-008
  */
 async function waitForTabLoad(tabId) {
@@ -818,6 +838,7 @@ async function waitForTabLoad(tabId) {
 }
 
 /**
+ *
  * implements:REQ-CE-LIB-008
  */
 async function openRecommendedVideo(video) {
@@ -850,9 +871,10 @@ async function openRecommendedVideo(video) {
 }
 
 /**
+ *
  * implements:REQ-CE-AIS-001
  * implements:REQ-CE-AIS-003
- * implements:REQ-SB-Gen-002
+ * implements:REQ-SB-GEN-002
  */
 function updateModeUI(mode) {
   tabTargetSection.style.display = mode === "tab" ? "block" : "none";
@@ -887,8 +909,8 @@ chrome.storage.local.get(
     "openaiModel",
     "aiConversationSource",
   ],
-  /** IMPL-SB-GEN-001
-   * implements:REQ-SB-Gen-001
+  /**
+   * implements:REQ-SB-GEN-001
    */ (data) => {
     if (data.ytTabId) {
       boundYtTabId = data.ytTabId;
@@ -938,11 +960,11 @@ recommendationSearchInput.addEventListener("input", renderRecommendations);
 recommendationCategorySelect.addEventListener("change", renderRecommendations);
 playlistBackButton.addEventListener(
   "click",
-  /** IMPL-CE-LIB-001
+  /**
    * implements:REQ-CE-LIB-001
    */ () => {
     const current = recommendationPlaylists.find(
-      /** IMPL-CE-LIB-001
+      /**
        * implements:REQ-CE-LIB-001
        */ (playlist) => playlist.id === selectedPlaylistId,
     );
@@ -953,7 +975,7 @@ playlistBackButton.addEventListener(
 );
 voiceInputButton.addEventListener(
   "click",
-  /** implements:REQ-SB-Cht-003 */ () => {
+  /** implements:REQ-SB-CHT-003 */ () => {
     if (activeSpeechRecognition) {
       stopVoiceInput();
     } else {
@@ -968,6 +990,7 @@ if (!getSpeechRecognitionConstructor()) {
 loadRecommendations();
 
 /**
+ *
  * Resets the active AI conversation state and saves the newly selected AI mode.
  *
  * Implements: REQ-CE-AIS-001
@@ -1005,6 +1028,7 @@ apiProviderSelect.addEventListener("change", async () => {
   refreshAiIndicator();
 });
 /**
+ *
  * Saves the API key for the active provider and refreshes the AI status indicator.
  *
  * Implements: REQ-CE-AIS-004
@@ -1019,6 +1043,7 @@ async function handleApiKeyInput() {
 }
 
 /**
+ *
  * Saves the custom model name for the active provider, resets conversation state, and refreshes the indicator.
  *
  * Implements: REQ-CE-AIS-004
@@ -1034,6 +1059,7 @@ async function handleApiModelInput() {
 }
 
 /**
+ *
  * Toggles the API key input field between plain text and masked password visibility.
  *
  * Implements: REQ-CE-AIS-004
@@ -1043,6 +1069,7 @@ function handleShowApiKeyToggle() {
 }
 
 /**
+ *
  * Resets the active AI conversation state and refreshes the indicator when the Ollama model changes.
  *
  * Implements: REQ-CE-AIS-003
@@ -1059,6 +1086,7 @@ showApiKeyCheckbox.addEventListener("change", handleShowApiKeyToggle);
 ollamaModelInput.addEventListener("change", handleOllamaModelChange);
 
 /**
+ *
  * implements:REQ-CE-VIS-001
  */
 async function bindYouTubeTab() {
@@ -1090,6 +1118,7 @@ document
   .addEventListener("click", bindYouTubeTab);
 
 /** implements:REQ-CE-AIS-002 */
+/**  */
 async function bindAiTab() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab?.id) return;
@@ -1107,11 +1136,12 @@ async function bindAiTab() {
 document.getElementById("bind-ai-btn").addEventListener("click", bindAiTab);
 
 /**
- * implements:REQ-CE-Cht-001
- * implements:REQ-CE-Cht-002
- * implements:REQ-CE-Cht-003
- * implements:REQ-CE-Cht-004
- * implements:REQ-CE-Cht-008
+ *
+ * implements:REQ-CE-CHT-001
+ * implements:REQ-CE-CHT-002
+ * implements:REQ-CE-CHT-003
+ * implements:REQ-CE-CHT-004
+ * implements:REQ-CE-CHT-008
 
  */
 async function askQuestion() {
@@ -1226,8 +1256,8 @@ async function askQuestion() {
 
 document.getElementById("ask-btn").addEventListener("click", askQuestion);
 
-/** IMPL-SB-GEN-001
- * implements:REQ-SB-Gen-001
+/**
+ * implements:REQ-SB-GEN-001
  */
 // function parseQuizText(text) {
 //   const cleaned = text
@@ -1238,29 +1268,29 @@ document.getElementById("ask-btn").addEventListener("click", askQuestion);
 //   return cleaned
 //     .split(/\r?\n/)
 //     .map(
-//       /** IMPL-SB-GEN-001
-//        * implements:REQ-SB-Gen-001
+//       /**
+//        * implements:REQ-SB-GEN-001
 //        */ (line) => line.trim(),
 //     )
 //     .filter(Boolean)
 //     .map(
-//       /** IMPL-SB-GEN-001
-//        * implements:REQ-SB-Gen-001
+//       /**
+//        * implements:REQ-SB-GEN-001
 //        */ (line) => line.split("\t"),
 //     )
 //     .filter(
-//       /** IMPL-SB-GEN-001
-//        * implements:REQ-SB-Gen-001
+//       /**
+//        * implements:REQ-SB-GEN-001
 //        */ (fields) => fields.length >= 6,
 //     )
 //     .map(
-//       /** IMPL-SB-GEN-001
-//        * implements:REQ-SB-Gen-001
+//       /**
+//        * implements:REQ-SB-GEN-001
 //        */ (fields) => ({
 //         question: fields[0].replace(/^Q\d*[:.)\s-]*/i, "").trim(),
 //         options: fields.slice(1, 5).map(
-//           /** IMPL-SB-GEN-001
-//            * implements:REQ-SB-Gen-001
+//           /**
+//            * implements:REQ-SB-GEN-001
 //            */ (option) => option.trim(),
 //         ),
 //         answer: fields[5]
@@ -1272,8 +1302,8 @@ document.getElementById("ask-btn").addEventListener("click", askQuestion);
 //       }),
 //     )
 //     .filter(
-//       /** IMPL-SB-GEN-001
-//        * implements:REQ-SB-Gen-001
+//       /**
+//        * implements:REQ-SB-GEN-001
 //        */ (item) =>
 //         item.question &&
 //         item.options.length === 4 &&
@@ -1282,8 +1312,8 @@ document.getElementById("ask-btn").addEventListener("click", askQuestion);
 //     );
 // }
 
-/** IMPL-SB-GEN-001
- * implements:REQ-SB-Gen-001
+/**
+ * implements:REQ-SB-GEN-001
  */
 // function renderQuizQuestion() {
 //   quizAnswered = false;
@@ -1311,8 +1341,8 @@ document.getElementById("ask-btn").addEventListener("click", askQuestion);
 //   quizOptions.innerHTML = "";
 
 //   item.options.forEach(
-//     /** IMPL-SB-GEN-001
-//      * implements:REQ-SB-Gen-001
+//     /**
+//      * implements:REQ-SB-GEN-001
 //      */ (option, optionIndex) => {
 //       const letter = String.fromCharCode(65 + optionIndex);
 //       const label = document.createElement("label");
@@ -1320,8 +1350,8 @@ document.getElementById("ask-btn").addEventListener("click", askQuestion);
 //       label.innerHTML = `<input type="radio" name="quiz-answer" value="${letter}" /><span><strong>${letter})</strong> ${option}</span>`;
 //       label.querySelector("input").addEventListener(
 //         "change",
-//         /** IMPL-SB-GEN-001
-//          * implements:REQ-SB-Gen-001
+//         /**
+//          * implements:REQ-SB-GEN-001
 //          */ () => {
 //           if (quizAnswered) return;
 //           quizAnswered = true;
@@ -1329,8 +1359,8 @@ document.getElementById("ask-btn").addEventListener("click", askQuestion);
 //           if (correct) quizScore++;
 
 //           quizOptions.querySelectorAll(".quiz-option").forEach(
-//             /** IMPL-SB-GEN-001
-//              * implements:REQ-SB-Gen-001
+//             /**
+//              * implements:REQ-SB-GEN-001
 //              */ (optionLabel) => {
 //               const radio = optionLabel.querySelector("input");
 //               if (radio.value === item.answer)
@@ -1350,8 +1380,8 @@ document.getElementById("ask-btn").addEventListener("click", askQuestion);
 //   );
 // }
 
-/** IMPL-SB-GEN-001
- * implements:REQ-SB-Gen-001
+/**
+ * implements:REQ-SB-GEN-001
  */
 // async function startQuiz() {
 //   if (!boundYtTabId) {
@@ -1452,7 +1482,8 @@ startQuizBtn.addEventListener("click", startQuiz);
 // );
 
 /**
- * implements:REQ-CE-Cht-010
+ *
+ * implements:REQ-CE-CHT-010
  */
 async function sendFollowUp(suggestedPrompt = "") {
   if (aiModeSelect.value === "tab") return;
@@ -1534,6 +1565,7 @@ async function sendFollowUp(suggestedPrompt = "") {
 document.getElementById("followup-btn").addEventListener("click", sendFollowUp);
 
 /**
+ *
  * Populates the main question input with a quick-prompt preset and submits it.
  *
  * Implements: REQ-CE-CHT-012
@@ -1547,6 +1579,7 @@ function handleQuickPromptClick(event) {
 }
 
 /**
+ *
  * Submits the follow-up message when the user presses Enter inside the follow-up input.
  *
  * REQ-CE-CHT-014
@@ -1567,6 +1600,7 @@ document.querySelectorAll(".quick-prompt-btn").forEach((button) => {
 followupInput.addEventListener("keydown", handleFollowupKeydown);
 
 /**
+ *
  * implements:REQ-CE-CHT-007
  */
 async function returnToYouTube() {
@@ -1592,6 +1626,7 @@ async function returnToYouTube() {
 backToYoutubeBtn.addEventListener("click", returnToYouTube);
 
 /**
+ *
  * Updates the UI status label and AI connection badge based on an incoming status message.
  *
  * Implements: REQ-CE-AIS-005
@@ -1645,6 +1680,7 @@ function handleAiStatusMessage(statusText) {
 // }
 
 /**
+ *
  * Processes an incoming AI response message for either quiz mode or chat bubbles.
  *
  * mplements: REQ-XXX
@@ -1671,6 +1707,7 @@ function handleAiResultMessage(msg) {
 }
 
 /**
+ *
  * Routes incoming runtime messages from the AI worker to the sidepanel UI handlers.
  * implements: REQ-CE-CHT-007
  * implements: REQ-CE-CHT-008

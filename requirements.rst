@@ -14,6 +14,8 @@ Welcome to the documentation. Use the table of contents below to navigate throug
    docs/02_L2_REQ_CE
    docs/03_L2_REQ_BS
    docs/04_implementations
+   docs/05_tests
+   docs/06_tracability
 
 
 Indices and tables

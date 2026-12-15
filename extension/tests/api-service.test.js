@@ -9,29 +9,30 @@ const serviceSource = fs.readFileSync(
   "utf8",
 );
 
-/** verifies:REQ-CE-Cht-008 */
+/** verifies:REQ-CE-CHT-008 */
+/**  */
 function createService(responseFactory) {
   const calls = [];
   const messages = [];
   const storage = {};
   const chrome = {
     runtime: {
-      sendMessage: /** verifies:REQ-CE-Cht-008 */ (message) =>
+      sendMessage: /** verifies:REQ-CE-CHT-008 */ (message) =>
         messages.push(message),
     },
     storage: {
       local: {
-        get: /** verifies:REQ-CE-Cht-008 */ async (key) => ({
+        get: /** verifies:REQ-CE-CHT-008 */ async (key) => ({
           [key]: storage[key],
         }),
-        set: /** verifies:REQ-CE-Cht-008 */ async (values) =>
+        set: /** verifies:REQ-CE-CHT-008 */ async (values) =>
           Object.assign(storage, values),
       },
     },
   };
   const sandbox = {
     chrome,
-    fetch: /** verifies:REQ-CE-Cht-008 */ async (...args) => {
+    fetch: /** verifies:REQ-CE-CHT-008 */ async (...args) => {
       calls.push(args);
       return responseFactory(...args);
     },
@@ -42,17 +43,18 @@ function createService(responseFactory) {
   return { runApiChat: sandbox.runApiChat, calls, messages };
 }
 
-/** verifies:REQ-CE-Cht-008 */
+/** verifies:REQ-CE-CHT-008 */
+/**  */
 function successfulJsonResponse(payload) {
   return {
     ok: true,
-    json: /** verifies:REQ-CE-Cht-008 */ async () => payload,
+    json: /** verifies:REQ-CE-CHT-008 */ async () => payload,
   };
 }
 
 test("OpenAI and Grok use compatible chat-completion APIs", /**
  * TEST-CE-CHT-001
- * verifies:REQ-CE-Cht-008
+ * verifies:REQ-CE-CHT-008
  *
  * Args:
  *   None.
@@ -72,11 +74,11 @@ test("OpenAI and Grok use compatible chat-completion APIs", /**
     );
     let read = false;
     const service = createService(
-      /** verifies:REQ-CE-Cht-008 */ () => ({
+      /** verifies:REQ-CE-CHT-008 */ () => ({
         ok: true,
         body: {
-          getReader: /** verifies:REQ-CE-Cht-008 */ () => ({
-            read: /** verifies:REQ-CE-Cht-008 */ async () => {
+          getReader: /** verifies:REQ-CE-CHT-008 */ () => ({
+            read: /** verifies:REQ-CE-CHT-008 */ async () => {
               if (read) return { done: true, value: new Uint8Array() };
               read = true;
               return { done: false, value: stream };
@@ -104,7 +106,7 @@ test("OpenAI and Grok use compatible chat-completion APIs", /**
     assert.equal(
       service.messages
         .filter(
-          /** verifies:REQ-CE-Cht-008 */ (message) =>
+          /** verifies:REQ-CE-CHT-008 */ (message) =>
             message.type === "AI_RESULT",
         )
         .at(-1).answer,
@@ -115,7 +117,7 @@ test("OpenAI and Grok use compatible chat-completion APIs", /**
 
 test("Anthropic sends its Messages API format and displays returned text", /**
  * TEST-CE-CHT-001
- * verifies:REQ-CE-Cht-008
+ * verifies:REQ-CE-CHT-008
  *
  * Args:
  *   None.
@@ -127,7 +129,7 @@ test("Anthropic sends its Messages API format and displays returned text", /**
  *   AssertionError: If the Anthropic request or response handling fails.
  */ async () => {
   const service = createService(
-    /** verifies:REQ-CE-Cht-008 */ () =>
+    /** verifies:REQ-CE-CHT-008 */ () =>
       successfulJsonResponse({
         content: [{ type: "text", text: "Claude answer" }],
       }),
@@ -150,7 +152,7 @@ test("Anthropic sends its Messages API format and displays returned text", /**
   assert.equal(
     service.messages
       .filter(
-        /** verifies:REQ-CE-Cht-008 */ (message) =>
+        /** verifies:REQ-CE-CHT-008 */ (message) =>
           message.type === "AI_RESULT",
       )
       .at(-1).answer,
@@ -160,7 +162,7 @@ test("Anthropic sends its Messages API format and displays returned text", /**
 
 test("Google Gemini sends contents and displays candidate text", /**
  * TEST-CE-CHT-001
- * verifies:REQ-CE-Cht-008
+ * verifies:REQ-CE-CHT-008
  *
  * Args:
  *   None.
@@ -172,7 +174,7 @@ test("Google Gemini sends contents and displays candidate text", /**
  *   AssertionError: If the Gemini request or response handling fails.
  */ async () => {
   const service = createService(
-    /** verifies:REQ-CE-Cht-008 */ () =>
+    /** verifies:REQ-CE-CHT-008 */ () =>
       successfulJsonResponse({
         candidates: [{ content: { parts: [{ text: "Gemini answer" }] } }],
       }),
@@ -197,7 +199,7 @@ test("Google Gemini sends contents and displays candidate text", /**
   assert.equal(
     service.messages
       .filter(
-        /** verifies:REQ-CE-Cht-008 */ (message) =>
+        /** verifies:REQ-CE-CHT-008 */ (message) =>
           message.type === "AI_RESULT",
       )
       .at(-1).answer,

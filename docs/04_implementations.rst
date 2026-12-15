@@ -1,5 +1,4 @@
 Implementations
-
 ===============
 
 .. impl:: IMPL-backend-configure_http_logger
@@ -241,3 +240,6 @@ Implementations
 
 .. impl:: IMPL-sidepanel-handleSidepanelRuntimeMessage
    :id: IMPL-sidepanel-handleSidepanelRuntimeMessage
+
+.. impl:: IMPL-build_docs-main
+   :id: IMPL-build_docs-main

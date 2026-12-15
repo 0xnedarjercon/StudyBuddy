@@ -12,8 +12,6 @@ Requirements
 Video Source Requirements
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. needtable::
-   :columns: id, title, priority, status, satisfies, satisfied_by, verified_by
 
 .. req:: REQ-CE-VIS-001: Connect Button
    :id: REQ-CE-VIS-001
@@ -40,7 +38,7 @@ Video Source Requirements
    :id: REQ-CE-VIS-003
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-refreshContextBox, IMPL-content-getCleanContext,IMPL-sidepanel-sendMessageWithAutoInject, IMPL-content-getVideoId, IMPL-content-handlePauseAndGetContext
+   :satisfied_by: IMPL-sidepanel-refreshContextBox, IMPL-content-getCleanContext, IMPL-sidepanel-sendMessageWithAutoInject, IMPL-content-getVideoId, IMPL-content-handlePauseAndGetContext
 
    While the `context source` is set the CE shall monitor and store the `closed captions`
 
@@ -102,8 +100,7 @@ Video Library Requirements
    :id: REQ-CE-LIB-005
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-getPlaylistPath, IMPL-sidepanel-getDescendantPlaylistIds, IMPL-sidepanel-renderPlaylistBreadcrumb,
-      IMPL-sidepanel-renderPlaylistFolder
+   :satisfied_by: IMPL-sidepanel-getPlaylistPath, IMPL-sidepanel-getDescendantPlaylistIds, IMPL-sidepanel-renderPlaylistBreadcrumb, IMPL-sidepanel-renderPlaylistFolder
 
    The `suggested videos` shall be navigatable heararchically within a catagorised structure
 
@@ -111,10 +108,18 @@ Video Library Requirements
    :id: REQ-CE-LIB-008
    :priority: Must
    :status: draft
-   :satisfied_by: IMPL-sidepanel-openRecommendedVideo,IMPL-sidepanel-sendMessageWithAutoInject, IMPL-sidepanel-waitForTabLoad, IMPL-sidepanel-sendMessageWithAutoInject
+   :satisfied_by: IMPL-sidepanel-openRecommendedVideo, IMPL-sidepanel-sendMessageWithAutoInject, IMPL-sidepanel-waitForTabLoad
 
    When a video in `suggested videos` is selected then
-   CE shall open the video in a new tab and set it as the `context source` 
+   CE shall open the video in a new tab and set it as the `context source`
+
+.. req:: REQ-CE-LIB-009: Search Suggested Videos
+   :id: REQ-CE-LIB-009
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-renderRecommendations
+
+   The CE shall filter the displayed suggested videos using the current search text.
 
 .. req:: REQ-CE-LIB-006: Add Watch Later
    :id: REQ-CE-LIB-006
@@ -163,8 +168,7 @@ AI Source Requirements
    :id: REQ-CE-AIS-004
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-handleApiModelInput, IMPL-sidepanel-handleShowApiKeyToggle, IMPL-sidepanel-getApiProviderSettings,
-      IMPL-sidepanel-updateApiProviderUI, IMPL-sidepanel-handleApiKeyInput
+   :satisfied_by: IMPL-sidepanel-handleApiModelInput, IMPL-sidepanel-handleShowApiKeyToggle, IMPL-sidepanel-getApiProviderSettings, IMPL-sidepanel-updateApiProviderUI, IMPL-sidepanel-handleApiKeyInput
 
    when `ai type` == `API Key`, the CE shall contain a "API Key" `input field`
    the `input field` shall be hideable with a `show key` checkbox
@@ -175,7 +179,6 @@ AI Source Requirements
    :priority: Must
    :status: implemented
    :satisfied_by: IMPL-sidepanel-getAiSourceIdentity, IMPL-sidepanel-setAiIndicator, IMPL-sidepanel-refreshAiIndicator, IMPL-sidepanel-handleAiStatusMessage
-
 
    The CE shall contain an `indicator` of the current `ai source`
    The `indicator` shall be red when not connected
@@ -222,7 +225,7 @@ Chat Requirements
    :id: REQ-CE-CHT-004
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-askQuestion,IMPL-sidepanel-sendMessageWithAutoInject, IMPL-sidepanel-getCachedContextIdentity, IMPL-sidepanel-cacheContextIdentity
+   :satisfied_by: IMPL-sidepanel-askQuestion, IMPL-sidepanel-sendMessageWithAutoInject, IMPL-sidepanel-getCachedContextIdentity, IMPL-sidepanel-cacheContextIdentity
 
    CS shall generate the `ai request` as follows:
    - "I am watching YT Video: {Video Title} at Chapter:{Chapter} with context:{the last `settings.lookbackTime` of context} My Question: {`question prompt`}"
@@ -255,29 +258,25 @@ Chat Requirements
    :id: REQ-CE-CHT-007
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-returnToYouTube, IMPL-background-handleRuntimeMessage, IMPL-background-switchBackToYouTubeTab, IMPL-content-handleResumeVideo, IMPL-sidepanel-handleAiStatusMessage,
-      IMPL-sidepanel-handleSidepanelRuntimeMessage, IMPL-sidepanel-sendMessageWithAutoInject
+   :satisfied_by: IMPL-sidepanel-returnToYouTube, IMPL-background-handleRuntimeMessage, IMPL-background-switchBackToYouTubeTab, IMPL-content-handleResumeVideo, IMPL-sidepanel-handleAiStatusMessage, IMPL-sidepanel-handleSidepanelRuntimeMessage, IMPL-sidepanel-sendMessageWithAutoInject
 
    The CS shall contain a `back to Youtube` button
    when `back to Youtube` is pressed, the CS shall clear `question prompt` and switch back to `context source` tab
 
-.. req:: REQ-CE-CHT-008: Direct AI Request 
+.. req:: REQ-CE-CHT-008: Direct AI Request
    :id: REQ-CE-CHT-008
    :priority: Must
    :status: implemented
    :satisfied_by: IMPL-background-dispatchAiPrompt, IMPL-sidepanel-sendMessageWithAutoInject, IMPL-sidepanel-handleSidepanelRuntimeMessage
-   :verified_by: 
 
    When `ai type` == `API key` or `local` and `ask ai button` is pressed and the `question prompt` is not empty the CS shall:
-   send `ai request` to the selected provider
+   send `ai request` to the selected provider. For API-key mode, supported providers shall include OpenAI, Google Gemini, Anthropic, and xAI Grok.
 
 .. req:: REQ-CE-CHT-010: Create Chat Window
    :id: REQ-CE-CHT-010
    :priority: Must
    :status: open
-   :satisfied_by: IMPL-shared-runApiChat, IMPL-shared-runOllamaChat, IMPL-sidepanel-appendUserBubble, IMPL-sidepanel-updateOrCreateAiBubble,
-      IMPL-sidepanel-askQuestion, IMPL-sidepanel-sendFollowUp, IMPL-shared-requestAnthropic, IMPL-shared-requestGoogle, IMPL-shared-requestOpenAiCompatible,
-      IMPL-sidepanel-clearChatThread, IMPL-sidepanel-sendMessageWithAutoInject
+   :satisfied_by: IMPL-shared-runApiChat, IMPL-shared-runOllamaChat, IMPL-sidepanel-appendUserBubble, IMPL-sidepanel-updateOrCreateAiBubble, IMPL-sidepanel-askQuestion, IMPL-sidepanel-sendFollowUp, IMPL-shared-requestAnthropic, IMPL-shared-requestGoogle, IMPL-shared-requestOpenAiCompatible, IMPL-sidepanel-clearChatThread, IMPL-sidepanel-sendMessageWithAutoInject
 
    When `ai type` == `API key` or `local` and `ai request` is sent then the CS shall:
    - create a `chat window` to continue the conversation with the ai and
@@ -299,8 +298,7 @@ Chat Requirements
    :id: REQ-CE-CHT-011
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-shared-runApiChat, IMPL-shared-runOllamaChat, IMPL-sidepanel-updateOrCreateAiBubble, IMPL-shared-requestAnthropic, IMPL-shared-requestGoogle, IMPL-shared-requestOpenAiCompatible,
-      IMPL-sidepanel-handleAiResultMessage
+   :satisfied_by: IMPL-shared-runApiChat, IMPL-shared-runOllamaChat, IMPL-sidepanel-updateOrCreateAiBubble, IMPL-shared-requestAnthropic, IMPL-shared-requestGoogle, IMPL-shared-requestOpenAiCompatible, IMPL-sidepanel-handleAiResultMessage
 
    When the CS receives an `ai response` then the CS shall:
    - format the response with katex
@@ -320,10 +318,10 @@ Chat Requirements
    :id: REQ-CE-CHT-013
    :priority: Must
    :status: draft
-   :satisfied_by: IMPL-sidepanel-appendVoiceTranscript, IMPL-sidepanel-startVoiceInput, IMPL-sidepanel-speechRecognitionErrorMessage, IMPL-sidepanel-stopVoiceInput, IMPL-sidepanel-stopVoiceInput,IMPL-sidepanel-speechRecognitionErrorMessage, IMPL-sidepanel-getSpeechRecognitionConstructor, IMPL-sidepanel-setVoiceInputRecording
+   :satisfied_by: IMPL-sidepanel-appendVoiceTranscript, IMPL-sidepanel-startVoiceInput, IMPL-sidepanel-speechRecognitionErrorMessage, IMPL-sidepanel-stopVoiceInput, IMPL-sidepanel-getSpeechRecognitionConstructor, IMPL-sidepanel-setVoiceInputRecording
 
    the CS shall contain a `voice button` for both the `chat window` and the `question prompt`
-   when the `voice button` is pressed the CS shall convert the voice to text in the relevent prompt 
+   when the `voice button` is pressed the CS shall convert the voice to text in the relevent prompt
 
 .. req:: REQ-CE-CHT-014: Enter Handling
    :id: REQ-CE-CHT-014
@@ -342,9 +340,7 @@ Settings Requirements
    :id: REQ-CE-SET-001
    :priority: M
    :status: draft
-   :satisfied_by: 
 
-   The CS shall have a `settings button`
    When the `settings button` is pressed the CS shall show the `settings menu`
 
 .. req:: REQ-CE-SET-002: Lookback
@@ -367,9 +363,9 @@ Settings Requirements
 Debug Requirements
 ~~~~~~~~~~~~~~~~~~~~~
 .. req:: REQ-CE-DEB-001: logging
-   :id: REQ-CE-SET-001
+   :id: REQ-CE-DEB-001
    :priority: M
    :status: implemented
    :satisfied_by: IMPL-background-remoteLog
 
-   The CS shall send logging info to the BS
+   The CS shall send logging info to the BS (will be disabled in Production)

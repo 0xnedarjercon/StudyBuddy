@@ -26,6 +26,7 @@ const STUDY_ASSISTANT_INSTRUCTION =
 
 /**
  *
+ *
  * implements:REQ-CE-CHT-010
  * implements:REQ-CE-CHT-011
  */
@@ -103,7 +104,7 @@ async function runApiChat(
   }
 }
 
-/** IMPL-SB-GEN-003
+/**
  * implements:REQ-CE-CHT-010
  * implements:REQ-CE-CHT-011
  */
@@ -170,7 +171,7 @@ async function requestOpenAiCompatible(
   return fullAnswer;
 }
 
-/** IMPL-SB-GEN-003
+/**
  * implements:REQ-CE-CHT-010
  * implements:REQ-CE-CHT-011
  */
@@ -202,7 +203,7 @@ async function requestAnthropic(apiKey, model, messages) {
     .join("");
 }
 
-/** IMPL-SB-GEN-003
+/**
  * implements:REQ-CE-CHT-010
  * implements:REQ-CE-CHT-011
  */
