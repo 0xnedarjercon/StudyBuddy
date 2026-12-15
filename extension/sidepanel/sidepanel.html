@@ -90,7 +90,7 @@
   <div>
     <div class="question-header">
       <label for="question">Your Question:</label>
-      <button id="voice-input-btn" type="button" class="voice-input-btn" aria-label="Start voice input" aria-pressed="false" title="Dictate a question using browser speech recognition">
+      <button id="voice-input-btn" type="button" class="voice-input-btn" aria-label="Start voice input for question" aria-pressed="false" title="Dictate a question using browser speech recognition">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"></path>
           <path d="M19 11a7 7 0 0 1-14 0M12 18v4m-4 0h8"></path>
@@ -100,7 +100,7 @@
     </div>
     <textarea id="question" placeholder="Ask about this part of the video..."></textarea>
     <div id="speech-status" role="status" aria-live="polite"></div>
-    <div class="voice-input-note">Uses browser speech recognition; your browser may send audio to its recognition service.</div>
+    <div class="voice-input-note">Voice input uses browser speech recognition; your browser may send audio to its recognition service.</div>
   </div>
 
   <button id="ask-btn">Pause Video & Ask AI</button>
@@ -124,8 +124,18 @@
   <div id="chat-thread"></div>
 
   <div id="followup-section">
-    <input type="text" id="followup-input" placeholder="Ask a follow-up question..." />
-    <button id="followup-btn">Send</button>
+    <div class="followup-controls">
+      <input type="text" id="followup-input" placeholder="Ask a follow-up question..." />
+      <button id="followup-voice-input-btn" type="button" class="voice-input-btn" aria-label="Start voice input for follow-up" aria-pressed="false" title="Dictate a follow-up question using browser speech recognition">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"></path>
+          <path d="M19 11a7 7 0 0 1-14 0M12 18v4m-4 0h8"></path>
+        </svg>
+        <span id="followup-voice-input-label">Speak</span>
+      </button>
+      <button id="followup-btn">Send</button>
+    </div>
+    <div id="followup-speech-status" role="status" aria-live="polite"></div>
   </div>
 
   <button id="back-to-youtube-btn">Resume YouTube</button>

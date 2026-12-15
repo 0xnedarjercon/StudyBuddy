@@ -352,11 +352,10 @@ Chat Requirements
 .. req:: REQ-CE-CHT-013: Voice Input
    :id: REQ-CE-CHT-013
    :priority: Must
-   :status: draft
-   :satisfied_by: IMPL-sidepanel-appendVoiceTranscript, IMPL-sidepanel-startVoiceInput, IMPL-sidepanel-speechRecognitionErrorMessage, IMPL-sidepanel-stopVoiceInput, IMPL-sidepanel-getSpeechRecognitionConstructor, IMPL-sidepanel-setVoiceInputRecording
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-appendVoiceTranscript, IMPL-sidepanel-startVoiceInput, IMPL-sidepanel-speechRecognitionErrorMessage, IMPL-sidepanel-stopVoiceInput, IMPL-sidepanel-getSpeechRecognitionConstructor, IMPL-sidepanel-setVoiceInputRecording, IMPL-sidepanel-handleVoiceInputClick
 
-   the CS shall contain a `voice button` for both the `chat window` and the `question prompt`
-   when the `voice button` is pressed the CS shall convert the voice to text in the relevent prompt
+   The CS shall provide a voice input button for both the chat follow-up prompt and the question prompt. When pressed, the button shall transcribe speech and append the recognized text to the corresponding prompt.
 
 .. req:: REQ-CE-CHT-014: Enter Handling
    :id: REQ-CE-CHT-014

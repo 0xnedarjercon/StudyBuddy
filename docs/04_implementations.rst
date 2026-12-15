@@ -166,6 +166,9 @@ Implementations
 .. impl:: IMPL-sidepanel-stopVoiceInput
    :id: IMPL-sidepanel-stopVoiceInput
 
+.. impl:: IMPL-sidepanel-handleVoiceInputClick
+   :id: IMPL-sidepanel-handleVoiceInputClick
+
 .. impl:: IMPL-sidepanel-normalizeRecommendationCatalog
    :id: IMPL-sidepanel-normalizeRecommendationCatalog
 

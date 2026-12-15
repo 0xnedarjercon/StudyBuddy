@@ -17,6 +17,27 @@ const voiceInputButton = document.getElementById("voice-input-btn");
 const voiceInputLabel = document.getElementById("voice-input-label");
 const speechStatus = document.getElementById("speech-status");
 const followupInput = document.getElementById("followup-input");
+const followupVoiceInputButton = document.getElementById(
+  "followup-voice-input-btn",
+);
+const followupVoiceInputLabel = document.getElementById(
+  "followup-voice-input-label",
+);
+const followupSpeechStatus = document.getElementById("followup-speech-status");
+const questionVoiceControls = {
+  input: questionInput,
+  button: voiceInputButton,
+  label: voiceInputLabel,
+  status: speechStatus,
+  promptName: "question",
+};
+const followupVoiceControls = {
+  input: followupInput,
+  button: followupVoiceInputButton,
+  label: followupVoiceInputLabel,
+  status: followupSpeechStatus,
+  promptName: "follow-up",
+};
 const statusEl = document.getElementById("status");
 const backToYoutubeBtn = document.getElementById("back-to-youtube-btn");
 // const startQuizBtn = document.getElementById("start-quiz-btn");
@@ -56,6 +77,7 @@ let selectedPlaylistId = null;
 let recommendationLoadNote = "";
 let recommendationVideosExpanded = false;
 let activeSpeechRecognition = null;
+let activeVoiceInputControls = null;
 let aiConversationStarted = false;
 
 /**
@@ -297,32 +319,79 @@ async function refreshAiIndicator() {
 }
 
 /** implements:REQ-CE-CHT-013 */
-/**  */
+/**
+ * Returns the browser's supported speech recognition constructor.
+ *
+ * IMPL-sidepanel-getSpeechRecognitionConstructor
+ * implements:REQ-CE-CHT-013
+ *
+ * Args:
+ *   None.
+ * Returns:
+ *   Function | undefined.
+ * Raises:
+ *   None.
+ */
 function getSpeechRecognitionConstructor() {
   return window.SpeechRecognition || window.webkitSpeechRecognition;
 }
 
-/** implements:REQ-CE-CHT-013 */
-/**  */
-function setVoiceInputRecording(recording) {
-  voiceInputButton.setAttribute("aria-pressed", String(recording));
-  voiceInputButton.setAttribute(
+/**
+ * Updates the selected voice button's recording state and accessible label.
+ *
+ * IMPL-sidepanel-setVoiceInputRecording
+ * implements:REQ-CE-CHT-013
+ *
+ * Args:
+ *   recording (boolean): Whether recognition is active.
+ *   controls (object): Input, button, label, status, and prompt name.
+ * Returns:
+ *   None.
+ * Raises:
+ *   None.
+ */
+function setVoiceInputRecording(recording, controls) {
+  controls.button.setAttribute("aria-pressed", String(recording));
+  controls.button.setAttribute(
     "aria-label",
-    recording ? "Stop voice input" : "Start voice input",
+    `${recording ? "Stop" : "Start"} voice input for ${controls.promptName}`,
   );
-  voiceInputLabel.textContent = recording ? "Stop" : "Speak";
+  controls.label.textContent = recording ? "Stop" : "Speak";
 }
 
-/** implements:REQ-CE-CHT-013 */
-/**  */
-function appendVoiceTranscript(transcript) {
-  const existingText = questionInput.value;
+/**
+ * Appends recognized speech to the selected prompt without replacing its text.
+ *
+ * IMPL-sidepanel-appendVoiceTranscript
+ * implements:REQ-CE-CHT-013
+ *
+ * Args:
+ *   transcript (string): Final recognized speech.
+ *   input (HTMLInputElement | HTMLTextAreaElement): Target prompt field.
+ * Returns:
+ *   None.
+ * Raises:
+ *   None.
+ */
+function appendVoiceTranscript(transcript, input) {
+  const existingText = input.value;
   const separator = existingText && !/\s$/.test(existingText) ? " " : "";
-  questionInput.value = `${existingText}${separator}${transcript}`;
+  input.value = `${existingText}${separator}${transcript}`;
 }
 
-/** implements:REQ-CE-CHT-013 */
-/**  */
+/**
+ * Maps the browser's speech recognition error code to user-facing text.
+ *
+ * IMPL-sidepanel-speechRecognitionErrorMessage
+ * implements:REQ-CE-CHT-013
+ *
+ * Args:
+ *   errorCode (string): Browser speech recognition error code.
+ * Returns:
+ *   string.
+ * Raises:
+ *   None.
+ */
 function speechRecognitionErrorMessage(errorCode) {
   const messages = {
     "not-allowed":
@@ -335,13 +404,25 @@ function speechRecognitionErrorMessage(errorCode) {
   return messages[errorCode] || `Speech recognition error: ${errorCode}.`;
 }
 
-/** implements:REQ-CE-CHT-013 */
-/**  */
-function startVoiceInput() {
+/**
+ * Starts speech recognition and appends its final transcript to the selected prompt.
+ *
+ * IMPL-sidepanel-startVoiceInput
+ * implements:REQ-CE-CHT-013
+ *
+ * Args:
+ *   controls (object): Input, button, label, status, and prompt name.
+ * Returns:
+ *   None.
+ * Raises:
+ *   None; browser start errors are displayed in the prompt status.
+ */
+function startVoiceInput(controls) {
   const SpeechRecognition = getSpeechRecognitionConstructor();
   if (!SpeechRecognition) {
-    voiceInputButton.disabled = true;
-    speechStatus.textContent = "Voice input is not supported by this browser.";
+    controls.button.disabled = true;
+    controls.status.textContent =
+      "Voice input is not supported by this browser.";
     return;
   }
 
@@ -352,12 +433,13 @@ function startVoiceInput() {
   recognition.continuous = false;
   recognition.interimResults = true;
   activeSpeechRecognition = recognition;
-  voiceInputButton.disabled = false;
-  setVoiceInputRecording(true);
-  speechStatus.textContent = "Starting voice input...";
+  activeVoiceInputControls = controls;
+  controls.button.disabled = false;
+  setVoiceInputRecording(true, controls);
+  controls.status.textContent = "Starting voice input...";
 
   recognition.onstart = /** implements:REQ-SB-CHT-003 */ () => {
-    speechStatus.textContent = "Listening...";
+    controls.status.textContent = "Listening...";
   };
   recognition.onresult = /** implements:REQ-SB-CHT-003 */ (event) => {
     let interimTranscript = "";
@@ -370,7 +452,7 @@ function startVoiceInput() {
         interimTranscript += transcript;
       }
     }
-    speechStatus.textContent = interimTranscript
+    controls.status.textContent = interimTranscript
       ? `Listening: ${interimTranscript}`
       : "Listening...";
   };
@@ -380,16 +462,16 @@ function startVoiceInput() {
   recognition.onend = /** implements:REQ-SB-CHT-003 */ () => {
     if (activeSpeechRecognition !== recognition) return;
     activeSpeechRecognition = null;
-    voiceInputButton.disabled = false;
-    setVoiceInputRecording(false);
+    activeVoiceInputControls = null;
+    controls.button.disabled = false;
+    setVoiceInputRecording(false, controls);
 
     const transcript = finalTranscript.trim();
     if (transcript) {
-      appendVoiceTranscript(transcript);
-      speechStatus.textContent =
-        "Dictation added. Review it, then click Pause Video & Ask AI.";
+      appendVoiceTranscript(transcript, controls.input);
+      controls.status.textContent = "Dictation added to the prompt.";
     } else {
-      speechStatus.textContent =
+      controls.status.textContent =
         recognitionError || "No speech was detected. Click Speak to try again.";
     }
   };
@@ -398,26 +480,64 @@ function startVoiceInput() {
     recognition.start();
   } catch (error) {
     activeSpeechRecognition = null;
-    voiceInputButton.disabled = false;
-    setVoiceInputRecording(false);
-    speechStatus.textContent = `Could not start voice input: ${error.message}`;
+    activeVoiceInputControls = null;
+    controls.button.disabled = false;
+    setVoiceInputRecording(false, controls);
+    controls.status.textContent = `Could not start voice input: ${error.message}`;
   }
 }
 
-/** implements:REQ-CE-CHT-013 */
-/**  */
+/**
+ * Stops the active speech recognition session.
+ *
+ * IMPL-sidepanel-stopVoiceInput
+ * implements:REQ-CE-CHT-013
+ *
+ * Args:
+ *   None.
+ * Returns:
+ *   boolean: Whether an active session was stopped or is stopping.
+ * Raises:
+ *   None; browser stop errors are displayed in the prompt status.
+ */
 function stopVoiceInput() {
-  if (!activeSpeechRecognition) return false;
-  voiceInputButton.disabled = true;
-  speechStatus.textContent = "Finishing voice input...";
+  if (!activeSpeechRecognition || !activeVoiceInputControls) return false;
+  const controls = activeVoiceInputControls;
+  controls.button.disabled = true;
+  controls.status.textContent = "Finishing voice input...";
   try {
     activeSpeechRecognition.stop();
     return true;
   } catch (error) {
-    voiceInputButton.disabled = false;
-    speechStatus.textContent = `Could not stop voice input: ${error.message}`;
+    controls.button.disabled = false;
+    controls.status.textContent = `Could not stop voice input: ${error.message}`;
     return false;
   }
+}
+
+/**
+ * Starts or stops speech recognition for the button that was pressed.
+ *
+ * IMPL-sidepanel-handleVoiceInputClick
+ * implements:REQ-CE-CHT-013
+ *
+ * Args:
+ *   event (MouseEvent): Click event from either voice input button.
+ * Returns:
+ *   None.
+ * Raises:
+ *   None.
+ */
+function handleVoiceInputClick(event) {
+  if (activeSpeechRecognition) {
+    stopVoiceInput();
+    return;
+  }
+  const controls =
+    event.currentTarget === followupVoiceInputButton
+      ? followupVoiceControls
+      : questionVoiceControls;
+  startVoiceInput(controls);
 }
 
 /**
@@ -1096,19 +1216,15 @@ playlistBackButton.addEventListener(
     renderRecommendations();
   },
 );
-voiceInputButton.addEventListener(
-  "click",
-  /** implements:REQ-SB-CHT-003 */ () => {
-    if (activeSpeechRecognition) {
-      stopVoiceInput();
-    } else {
-      startVoiceInput();
-    }
-  },
-);
+voiceInputButton.addEventListener("click", handleVoiceInputClick);
+followupVoiceInputButton.addEventListener("click", handleVoiceInputClick);
 if (!getSpeechRecognitionConstructor()) {
   voiceInputButton.disabled = true;
-  speechStatus.textContent = "Voice input is not supported by this browser.";
+  followupVoiceInputButton.disabled = true;
+  questionVoiceControls.status.textContent =
+    "Voice input is not supported by this browser.";
+  followupVoiceControls.status.textContent =
+    "Voice input is not supported by this browser.";
 }
 loadRecommendations();
 
