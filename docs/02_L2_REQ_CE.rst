@@ -338,26 +338,26 @@ Settings Requirements
 .. req:: REQ-CE-SET-001: Settings Menu
    :id: REQ-CE-SET-001
    :priority: M
-   :status: draft
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-handleSettingsButtonClick
 
-   When the `settings button` is pressed the CS shall show the `settings menu`
+   When the Settings button is pressed, the CE shall show or hide the settings menu.
 
 .. req:: REQ-CE-SET-002: Lookback
    :id: REQ-CE-SET-002
    :priority: M
-   :status: in_progress
+   :status: implemented
    :satisfied_by: IMPL-sidepanel-updateLookbackSetting, IMPL-sidepanel-initializeLookbackSetting
 
-   The `settings menu` shall be able to configure:
-   `settings.lookbackTime` 15-300
+   The settings menu shall allow the user to configure the transcript lookback period from 15 to 300 seconds.
 
 .. req:: REQ-CE-SET-003: showContext
    :id: REQ-CE-SET-003
    :priority: M
-   :status: draft
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-setShowContext, IMPL-sidepanel-handleShowContextChange
 
-   The `settings menu` shall be able to configure:
-   `settings.showContext` True or False
+   The settings menu shall allow the user to show or hide the transcript context section. The preference shall persist between side panel sessions and default to visible.
 
 Debug Requirements
 ~~~~~~~~~~~~~~~~~~~~~
@@ -365,6 +365,6 @@ Debug Requirements
    :id: REQ-CE-DEB-001
    :priority: M
    :status: implemented
-   :satisfied_by: IMPL-background-remoteLog
+   :satisfied_by: IMPL-background-remoteLog, IMPL-sidepanel-refreshContextBox
 
    The CS shall send logging info to the BS (will be disabled in Production)

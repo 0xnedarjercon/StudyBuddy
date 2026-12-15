@@ -41,12 +41,22 @@
       "run_at": "document_idle"
     }
   ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "shared/utils.js"
+      ],
+      "matches": [
+        "https://youtube.com/*",
+        "https://www.youtube.com/*"
+      ]
+    }
+  ],
   "side_panel": {
     "default_path": "sidepanel/sidepanel.html"
   },
   "action": {
     "default_title": "Open Study Companion",
-    "default_popup": "popup/popup.html",
     "default_icon": "assets/icon.png"
   }
 }

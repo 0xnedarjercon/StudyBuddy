@@ -14,6 +14,21 @@
     </div>
   </div>
 
+  <button id="settings-btn" type="button" class="bind-btn" aria-expanded="false" aria-controls="settings-menu">Settings</button>
+  <section id="settings-menu" aria-label="Settings" hidden>
+    <div>
+      <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #444;">
+        <label for="lookback-slider">Lookback: <span id="slider-val">60</span>s</label>
+        <span id="chunk-count" style="color: #666; font-weight: normal;"></span>
+      </div>
+      <input type="range" id="lookback-slider" min="15" max="300" step="15" value="60" />
+    </div>
+    <label class="settings-checkbox" for="show-context">
+      <input type="checkbox" id="show-context" checked />
+      <span>Show transcript context</span>
+    </label>
+  </section>
+
   <section id="recommendations-section">
     <label for="recommendation-search">Recommended videos</label>
     <div id="playlist-navigation">
@@ -72,15 +87,7 @@
     <input type="text" id="api-model" value="gpt-4o-mini" placeholder="e.g., gpt-4o-mini" />
   </div>
 
-  <div>
-    <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #444;">
-      <span>Lookback: <span id="slider-val">60</span>s</span>
-      <span id="chunk-count" style="color: #666; font-weight: normal;"></span>
-    </div>
-    <input type="range" id="lookback-slider" min="15" max="300" step="15" value="60" />
-  </div>
-
-  <div>
+  <div id="context-section">
     <label for="context-box">Transcript Context:</label>
     <textarea id="context-box" placeholder="Play YouTube with CC on to see live transcript..."></textarea>
   </div>
@@ -131,6 +138,7 @@
   <script src="../vendor/katex/katex.min.js"></script>
   <script src="../vendor/katex/contrib/auto-render.min.js"></script>
   <script src="../shared/markdown.js"></script>
+  <script src="../shared/utils.js"></script>
   <script src="sidepanel-chat.js"></script>
   <script src="sidepanel-youtube.js"></script>
   <script src="sidepanel.js"></script>

@@ -109,6 +109,15 @@ Implementations
 .. impl:: IMPL-sidepanel-updateLookbackSetting
    :id: IMPL-sidepanel-updateLookbackSetting
 
+.. impl:: IMPL-sidepanel-handleSettingsButtonClick
+   :id: IMPL-sidepanel-handleSettingsButtonClick
+
+.. impl:: IMPL-sidepanel-setShowContext
+   :id: IMPL-sidepanel-setShowContext
+
+.. impl:: IMPL-sidepanel-handleShowContextChange
+   :id: IMPL-sidepanel-handleShowContextChange
+
 .. impl:: IMPL-sidepanel-initializeLookbackSetting
    :id: IMPL-sidepanel-initializeLookbackSetting
 

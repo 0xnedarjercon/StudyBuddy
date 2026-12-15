@@ -8,6 +8,7 @@ const contextBox = document.getElementById("context-box");
 let boundYtTabId = null;
 let cachedVideoTitle = "YouTube Video";
 let userEditedContext = false;
+let contextRefreshFailureLogged = false;
 
 /**
  *
@@ -27,7 +28,15 @@ function setYtIndicator(state, message) {
  *
  * Saves the updated lookback slider value and triggers a forced context refresh.
  *
- * Implements: REQ-CE-SET-001: Settings Menu
+ * IMPL-sidepanel-updateLookbackSetting
+ * implements:REQ-CE-SET-002
+ *
+ * Args:
+ *   None.
+ * Returns:
+ *   None.
+ * Raises:
+ *   None.
  */
 function updateLookbackSetting() {
   const secs = Number(slider.value);
@@ -39,19 +48,23 @@ function updateLookbackSetting() {
 
 /**
  *
- * Updates the YouTube connection badge color and status label in the UI.
+ * Registers the lookback slider change handler.
  *
- * Implements: REQ-CE-SET-002: Connect Status
+ * IMPL-sidepanel-initializeLookbackSetting
+ * implements:REQ-CE-SET-002
  *
+ * Args:
+ *   None.
+ * Returns:
+ *   None.
+ * Raises:
+ *   None.
  */
 function initializeLookbackSetting() {
   slider.addEventListener("input", updateLookbackSetting);
 }
 initializeLookbackSetting();
 
-/**
- * implements:REQ-CE-VIS-003: Collect Context
- */
 contextBox.addEventListener("input", () => {
   userEditedContext = true;
 });
@@ -94,7 +107,18 @@ async function sendMessageWithAutoInject(tabId, payload) {
 
 /**
  *
+ * Refreshes the visible transcript context and connection indicator.
+ *
+ * IMPL-sidepanel-refreshContextBox
  * implements:REQ-CE-VIS-003: Collect Context
+ * implements:REQ-CE-DEB-001
+ *
+ * Args:
+ *   force (boolean): Whether to overwrite user-edited context.
+ * Returns:
+ *   Promise<void>.
+ * Raises:
+ *   None.
  */
 async function refreshContextBox(force = false) {
   if (!boundYtTabId) {
@@ -107,10 +131,15 @@ async function refreshContextBox(force = false) {
     { type: "GET_CONTEXT", lookbackSeconds: Number(slider.value) },
     (res) => {
       if (chrome.runtime.lastError || !res) {
+        if (!contextRefreshFailureLogged) {
+          remoteLog("sidepanel-youtube", "Context refresh failed");
+          contextRefreshFailureLogged = true;
+        }
         setYtIndicator("red", "Disconnected — Refresh or rebind YouTube tab");
         return;
       }
 
+      contextRefreshFailureLogged = false;
       cachedVideoTitle = res.title || cachedVideoTitle;
       chunkCountEl.textContent = `(${res.count} chunks)`;
 

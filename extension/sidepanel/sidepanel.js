@@ -19,7 +19,7 @@ const speechStatus = document.getElementById("speech-status");
 const followupInput = document.getElementById("followup-input");
 const statusEl = document.getElementById("status");
 const backToYoutubeBtn = document.getElementById("back-to-youtube-btn");
-const startQuizBtn = document.getElementById("start-quiz-btn");
+// const startQuizBtn = document.getElementById("start-quiz-btn");
 const quizSection = document.getElementById("quiz-section");
 const quizProgress = document.getElementById("quiz-progress");
 const quizQuestion = document.getElementById("quiz-question");
@@ -36,6 +36,10 @@ const recommendationCategorySelect = document.getElementById(
 );
 const recommendationStatus = document.getElementById("recommendation-status");
 const recommendationsList = document.getElementById("recommendations-list");
+const settingsButton = document.getElementById("settings-btn");
+const settingsMenu = document.getElementById("settings-menu");
+const showContextCheckbox = document.getElementById("show-context");
+const contextSection = document.getElementById("context-section");
 
 let quizQuestions = [];
 let quizIndex = 0;
@@ -49,6 +53,65 @@ let recommendationLoadNote = "";
 let recommendationVideosExpanded = false;
 let activeSpeechRecognition = null;
 let aiConversationStarted = false;
+
+/**
+ * Toggles the settings panel visibility.
+ *
+ * IMPL-sidepanel-handleSettingsButtonClick
+ * implements:REQ-CE-SET-001
+ *
+ * Args:
+ *   None.
+ * Returns:
+ *   None.
+ * Raises:
+ *   None.
+ */
+function handleSettingsButtonClick() {
+  const isExpanded = settingsButton.getAttribute("aria-expanded") === "true";
+  settingsButton.setAttribute("aria-expanded", String(!isExpanded));
+  settingsMenu.hidden = isExpanded;
+}
+
+/**
+ * Applies the context visibility setting to its UI section.
+ *
+ * IMPL-sidepanel-setShowContext
+ * implements:REQ-CE-SET-003
+ *
+ * Args:
+ *   isVisible (boolean): Whether transcript context should be shown.
+ * Returns:
+ *   None.
+ * Raises:
+ *   None.
+ */
+function setShowContext(isVisible) {
+  showContextCheckbox.checked = isVisible;
+  contextSection.hidden = !isVisible;
+}
+
+/**
+ * Persists the user's transcript context visibility preference.
+ *
+ * IMPL-sidepanel-handleShowContextChange
+ * implements:REQ-CE-SET-003
+ *
+ * Args:
+ *   None.
+ * Returns:
+ *   None.
+ * Raises:
+ *   None.
+ */
+function handleShowContextChange() {
+  const isVisible = showContextCheckbox.checked;
+  setShowContext(isVisible);
+  chrome.storage.local.set({ showContext: isVisible });
+}
+
+settingsButton.addEventListener("click", handleSettingsButtonClick);
+showContextCheckbox.addEventListener("change", handleShowContextChange);
 
 const API_PROVIDERS = {
   openai: {
@@ -887,7 +950,7 @@ function updateModeUI(mode) {
     ? "none"
     : "";
   backToYoutubeBtn.textContent = tabMode ? "Back to YouTube" : "Resume YouTube";
-  startQuizBtn.style.display = "block";
+  // startQuizBtn.style.display = "block";
   if (tabMode) quizSection.style.display = "none";
   refreshAiIndicator();
 }
@@ -902,6 +965,7 @@ chrome.storage.local.get(
     "ollamaModel",
     "enableThinking",
     "lookbackSeconds",
+    "showContext",
     "apiProvider",
     "apiKeys",
     "apiModels",
@@ -951,6 +1015,7 @@ chrome.storage.local.get(
       slider.value = data.lookbackSeconds;
       sliderVal.textContent = data.lookbackSeconds;
     }
+    setShowContext(data.showContext !== false);
     aiConversationStarted = data.aiConversationSource === getAiSourceIdentity();
     updateModeUI(mode);
   },
@@ -1090,6 +1155,7 @@ ollamaModelInput.addEventListener("change", handleOllamaModelChange);
  * implements:REQ-CE-VIS-001
  */
 async function bindYouTubeTab() {
+  remoteLog("sidepanel.js", "Binding YT");
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab?.id || !tab.url?.includes("youtube.com")) {
     statusEl.textContent = "Switch to a YouTube tab first.";
@@ -1472,7 +1538,7 @@ document.getElementById("ask-btn").addEventListener("click", askQuestion);
 //   }
 // }
 
-startQuizBtn.addEventListener("click", startQuiz);
+// startQuizBtn.addEventListener("click", startQuiz);
 
 // quizNextBtn.addEventListener(
 //   "click", () => {
@@ -1595,11 +1661,7 @@ function handleQuickPromptClick(event) {
  * @param {KeyboardEvent} event - Keydown event from `followupInput`.
  */
 function handleFollowupKeydown(event) {
-  if (
-    event.key !== "Enter" ||
-    event.repeat ||
-    event.isComposing
-  ) return;
+  if (event.key !== "Enter" || event.repeat || event.isComposing) return;
   event.preventDefault();
   sendFollowUp();
 }
@@ -1623,7 +1685,8 @@ function handleQuestionKeydown(event) {
     event.shiftKey ||
     event.repeat ||
     event.isComposing
-  ) return;
+  )
+    return;
   event.preventDefault();
   askQuestion();
 }
@@ -1719,7 +1782,7 @@ function handleAiStatusMessage(statusText) {
  *
  * Processes an incoming AI response message for either quiz mode or chat bubbles.
  *
- * mplements: REQ-XXX
+ * implements: REQ-XXX
  *
  * @param {Object} msg - The AI_RESULT runtime message payload.
  */

@@ -35,11 +35,12 @@ File Map (extension/)
 • api-service.js: runApiChat(provider, apiKey, model, prompt, isNewTopic). Supports OpenAI, Google Gemini, Anthropic, and Grok.
 • tab-injector.js: injectPromptOnly(prompt, tabTitle). Injected into supported AI tabs. Paste-only mode must not submit.
 • content/content.js: Injected on YouTube. Guards via window._ytStudyCompanionLoaded. Observes .ytp-caption-segment, auto-enables CC, pauses/resumes video, and purges captions older than five minutes.
-• sidepanel.html: UI shell. Must retain <meta charset="UTF-8" /> and load order: katex.min.js -> contrib/auto-render.min.js -> markdown.js -> sidepanel-chat.js -> sidepanel-youtube.js -> sidepanel.js.
+• sidepanel.html: UI shell. Must retain <meta charset="UTF-8" /> and load order: katex.min.js -> contrib/auto-render.min.js -> markdown.js -> utils.js -> sidepanel-chat.js -> sidepanel-youtube.js -> sidepanel.js.
 • sidepanel.css: Layout, .badge-{red|yellow|green} indicators, .chat-{user|ai}, .thinking-box, Markdown tables.
 • sidepanel/sidepanel.js: Main UI events, provider settings, recommendation sync, prompt assembly, and OPEN_AI_WITH_PROMPT / FOLLOW_UP_PROMPT dispatch.
 • sidepanel-youtube.js: Polls GET_CONTEXT every 2s, manages lookback slider (15-300s), editable #context-box, and R/Y/G status dot.
 • sidepanel-chat.js: Renders user/AI bubbles, collapsible <details class="thinking-box">, invokes renderMarkdown() + renderMathInElement().
+• Sidepanel scripts can use remoteLog(source, message, data) from shared/utils.js for diagnostics. Never log prompts, AI responses, API keys, or transcript text.
 • markdown.js: renderMarkdown(md) -> HTML string (tables, fenced code, inline code, bold/italic, lists, headers).
 
 Message Bus (chrome.runtime.sendMessage)

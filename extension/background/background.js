@@ -2,21 +2,10 @@ importScripts(
   "../shared/ollama-service.js",
   "../shared/api-service.js",
   "../shared/tab-injector.js",
+  "../shared/utils.js",
 );
 
-/**
- *
- * implements:REQ-BS-DEB-001
- */
-function remoteLog(source, message, data = null) {
-  fetch("http://127.0.0.1:8000/log", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ source, message, data }),
-  }).catch(() => {});
-}
-
-remoteLog("background.js", "Service worker initialized");
+remoteLog("background.js", "Panel initialized");
 
 chrome.sidePanel
   .setPanelBehavior({ openPanelOnActionClick: true })
