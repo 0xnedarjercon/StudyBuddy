@@ -186,9 +186,9 @@ AI Source Requirements
    :id: REQ-CE-AIS-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-bindAiTab, IMPL-sidepanel-isAiWebTab, IMPL-sidepanel-connectAiTab, IMPL-sidepanel-createAndBindAiTab
+   :satisfied_by: IMPL-sidepanel-bindAiTab, IMPL-sidepanel-isAiWebTab, IMPL-sidepanel-connectAiTab, IMPL-sidepanel-createAndBindAiTab, IMPL-sidepanel-requestAiUrlPermission
 
-   When `ai type` == `browser`, the CE shall contain a "Connect AI To Current Tab" button. When pressed, the CS shall connect the active tab if it is a supported AI web tab; otherwise, it shall open `https://www.google.com/search?udm=50` and connect that tab as the `ai source`.
+   When `ai type` is `browser`, the CE shall contain a "Connect AI To Current Tab" button. When pressed, the CS shall connect the active tab if it is a supported AI web tab; otherwise, it shall open the configured `ai URL` and connect that tab as the `ai source`.
 
 .. req:: REQ-CE-AIS-003: Local Model Name
    :id: REQ-CE-AIS-003
@@ -231,9 +231,9 @@ AI Source Requirements
    :id: REQ-CE-AIS-007
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-askQuestion, IMPL-sidepanel-createAndBindAiTab, IMPL-sidepanel-connectAiTab, IMPL-sidepanel-waitForTabLoad
+   :satisfied_by: IMPL-sidepanel-askQuestion, IMPL-sidepanel-createAndBindAiTab, IMPL-sidepanel-connectAiTab, IMPL-sidepanel-waitForTabLoad, IMPL-sidepanel-requestAiUrlPermission
 
-   When `ai type` is `browser`, the user presses the `ask ai button` with a non-empty `question prompt`, and no `ai source` is set, the CS shall open `https://www.google.com/search?udm=50`, connect that tab as the `ai source`, wait for it to load, and paste the `ai prompt`.
+   When `ai type` is `browser`, the user presses the `ask ai button` with a non-empty `question prompt`, and no `ai source` is set, the CS shall open `ai URL` from the settings menu, connect that tab as the `ai source`, wait for it to load, and paste the `ai prompt`.
 
 Chat Requirements
 ~~~~~~~~~~~~~~~~~
@@ -317,7 +317,7 @@ Chat Requirements
 .. req:: REQ-CE-CHT-010: Create Chat Window
    :id: REQ-CE-CHT-010
    :priority: Must
-   :status: open
+   :status: implemented
    :satisfied_by: IMPL-shared-runApiChat, IMPL-shared-runOllamaChat, IMPL-sidepanel-appendUserBubble, IMPL-sidepanel-updateOrCreateAiBubble, IMPL-sidepanel-askQuestion, IMPL-sidepanel-sendFollowUp, IMPL-shared-requestAnthropic, IMPL-shared-requestGoogle, IMPL-shared-requestOpenAiCompatible, IMPL-sidepanel-clearChatThread, IMPL-sidepanel-sendMessageWithAutoInject
 
    When `ai type` == `API key` or `local` and `ai request` is sent then the CS shall:
@@ -410,16 +410,14 @@ Settings Requirements
 
    Information: Preferences may include instructions such as "prefer Amazon for shopping" or "when I ask for in-depth details or how to implement something, mention possible existing projects which achieve a similar function".
 
-.. req:: REQ-CE-SET-005: user detials
-   :id: REQ-CE-SET-005
-   :priority: M
-   :status: draft
 
-   The settings menu shall contain an input text field for `my details` where the user can fill out thier own details for ai model to consider for every subsequent conversation/instructon
-   `my details` is referenced at the start of every new conversation
+.. req:: REQ-CE-SET-006: Preferred AI URL
+   :id: REQ-CE-SET-006
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-initializeAiUrl, IMPL-sidepanel-handleAiUrlChange, IMPL-sidepanel-normalizeAiUrl, IMPL-sidepanel-requestAiUrlPermission
 
-   Information: this is for things like "I live in USA" when using VPN or "I have an Nvidia 3090 and Ryzen" when alot of tech questions are asked
-
+   The settings menu shall contain a URL field where the user can set their preferred AI website. The URL shall use HTTPS, or HTTP on a local loopback address, persist between side panel sessions, and default to `https://www.google.com/search?udm=50`.
 
 
 Debug Requirements

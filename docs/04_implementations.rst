@@ -130,6 +130,18 @@ Implementations
 .. impl:: IMPL-sidepanel-handleAiPreferencesChange
    :id: IMPL-sidepanel-handleAiPreferencesChange
 
+.. impl:: IMPL-sidepanel-initializeAiUrl
+   :id: IMPL-sidepanel-initializeAiUrl
+
+.. impl:: IMPL-sidepanel-handleAiUrlChange
+   :id: IMPL-sidepanel-handleAiUrlChange
+
+.. impl:: IMPL-sidepanel-normalizeAiUrl
+   :id: IMPL-sidepanel-normalizeAiUrl
+
+.. impl:: IMPL-sidepanel-requestAiUrlPermission
+   :id: IMPL-sidepanel-requestAiUrlPermission
+
 .. impl:: IMPL-sidepanel-initializeLookbackSetting
    :id: IMPL-sidepanel-initializeLookbackSetting
 

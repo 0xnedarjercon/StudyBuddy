@@ -67,6 +67,9 @@ const showContextCheckbox = document.getElementById("show-context");
 const contextSection = document.getElementById("context-section");
 const aiPreferencesInput = document.getElementById("ai-preferences");
 const aiPreferencesStatus = document.getElementById("ai-preferences-status");
+const aiUrlInput = document.getElementById("ai-url");
+const aiUrlStatus = document.getElementById("ai-url-status");
+const DEFAULT_AI_URL = "https://www.google.com/search?udm=50";
 
 let quizQuestions = [];
 let quizIndex = 0;
@@ -82,6 +85,7 @@ let activeSpeechRecognition = null;
 let activeVoiceInputControls = null;
 let aiConversationStarted = false;
 let aiPreferences = "";
+let aiUrl = DEFAULT_AI_URL;
 
 /**
  * Opens the dedicated settings view in place of the main sidepanel.
@@ -207,6 +211,119 @@ async function handleAiPreferencesChange() {
 }
 
 aiPreferencesInput.addEventListener("change", handleAiPreferencesChange);
+
+/**
+ * Validates and normalizes a secure AI website URL.
+ *
+ * IMPL-sidepanel-normalizeAiUrl
+ * implements:REQ-CE-SET-006
+ *
+ * Args:
+ *   value (string): AI website URL entered by the user.
+ * Returns:
+ *   string: Normalized HTTPS URL or local loopback HTTP URL.
+ * Raises:
+ *   Error: If the value is not a valid secure URL or contains credentials.
+ */
+function normalizeAiUrl(value) {
+  const parsedUrl = new URL(value.trim());
+  const isLoopback =
+    parsedUrl.hostname === "localhost" ||
+    parsedUrl.hostname === "127.0.0.1";
+  if (
+    !parsedUrl.hostname ||
+    parsedUrl.username ||
+    parsedUrl.password ||
+    (parsedUrl.protocol !== "https:" &&
+      !(parsedUrl.protocol === "http:" && isLoopback))
+  ) {
+    throw new Error(
+      "Use an HTTPS URL, or HTTP on localhost, without embedded credentials.",
+    );
+  }
+  return parsedUrl.href;
+}
+
+/**
+ * Loads the saved AI website URL into the settings field and runtime state.
+ *
+ * IMPL-sidepanel-initializeAiUrl
+ * implements:REQ-CE-SET-006
+ *
+ * Args:
+ *   savedUrl (string): Previously saved AI URL.
+ * Returns:
+ *   None.
+ * Raises:
+ *   None; invalid saved URLs are reported in Settings and replaced with default.
+ */
+function initializeAiUrl(savedUrl) {
+  try {
+    aiUrl = normalizeAiUrl(savedUrl || DEFAULT_AI_URL);
+  } catch (error) {
+    aiUrl = DEFAULT_AI_URL;
+    aiUrlStatus.textContent = `Saved AI URL is invalid; using the default: ${error.message}`;
+  }
+  aiUrlInput.value = aiUrl;
+}
+
+/**
+ * Persists the user's preferred AI website URL.
+ *
+ * IMPL-sidepanel-handleAiUrlChange
+ * implements:REQ-CE-SET-006
+ *
+ * Args:
+ *   None.
+ * Returns:
+ *   Promise<void>.
+ * Raises:
+ *   None; validation and storage failures are reported in Settings.
+ */
+async function handleAiUrlChange() {
+  try {
+    const normalizedUrl = normalizeAiUrl(aiUrlInput.value);
+    await chrome.storage.local.set({ aiUrl: normalizedUrl });
+    aiUrl = normalizedUrl;
+    aiUrlInput.value = normalizedUrl;
+    aiUrlStatus.textContent = "Preferred AI URL saved.";
+  } catch (error) {
+    aiUrlStatus.textContent = `Could not save AI URL: ${error.message}`;
+  }
+}
+
+/**
+ * Requests Chrome permission to access the configured AI website.
+ *
+ * IMPL-sidepanel-requestAiUrlPermission
+ * implements:REQ-CE-AIS-002
+ * implements:REQ-CE-AIS-007
+ *
+ * Args:
+ *   None.
+ * Returns:
+ *   Promise<boolean>: Whether the user granted access to the AI website.
+ * Raises:
+ *   Error: If the permission request cannot be completed.
+ */
+function requestAiUrlPermission() {
+  const parsedUrl = new URL(aiUrl);
+  const requiredHosts = new Set([
+    "google.com",
+    "www.google.com",
+    "chatgpt.com",
+    "gemini.google.com",
+    "claude.ai",
+    "grok.com",
+    "x.com",
+  ]);
+  if (requiredHosts.has(parsedUrl.hostname)) return Promise.resolve(true);
+
+  const origin = parsedUrl.origin;
+  return chrome.permissions.request({ origins: [`${origin}/*`] });
+}
+
+aiUrlInput.addEventListener("change", handleAiUrlChange);
 
 /**
  * Opens the collapsible feature panels on sidepanel startup.
@@ -1211,6 +1328,7 @@ chrome.storage.local.get(
     "openaiModel",
     "aiConversationSource",
     "aiPreferences",
+    "aiUrl",
   ],
   /**
    * implements:REQ-SB-GEN-001
@@ -1256,6 +1374,7 @@ chrome.storage.local.get(
     }
     setShowContext(data.showContext !== false);
     initializeAiPreferences(data.aiPreferences || "");
+    initializeAiUrl(data.aiUrl || DEFAULT_AI_URL);
     aiConversationStarted = data.aiConversationSource === getAiSourceIdentity();
     updateModeUI(mode);
   },
@@ -1451,6 +1570,7 @@ function isAiWebTab(tabUrl) {
   } catch {
     return false;
   }
+  if (url.origin === new URL(aiUrl).origin) return true;
   if (url.protocol !== "https:") return false;
 
   const host = url.hostname.toLowerCase();
@@ -1512,7 +1632,7 @@ async function connectAiTab(tab) {
 }
 
 /**
- * Opens and connects a fresh Google AI Mode tab after it finishes loading.
+ * Opens and connects a tab at the preferred AI URL after it finishes loading.
  *
  * IMPL-sidepanel-createAndBindAiTab
  * implements:REQ-CE-AIS-007
@@ -1526,7 +1646,7 @@ async function connectAiTab(tab) {
  */
 async function createAndBindAiTab() {
   const createdTab = await chrome.tabs.create({
-    url: "https://www.google.com/search?udm=50",
+    url: aiUrl,
     active: true,
   });
   if (!createdTab?.id) throw new Error("Chrome did not return an AI tab ID.");
@@ -1537,7 +1657,7 @@ async function createAndBindAiTab() {
 }
 
 /**
- * Connects to the active AI tab or opens a Google AI search tab as a fallback.
+ * Connects to the active AI tab or opens the preferred AI URL as a fallback.
  *
  * IMPL-sidepanel-bindAiTab
  * implements:REQ-CE-AIS-002
@@ -1551,6 +1671,12 @@ async function createAndBindAiTab() {
  */
 async function bindAiTab() {
   try {
+    const hasPermission = await requestAiUrlPermission();
+    if (!hasPermission) {
+      statusEl.textContent =
+        "Grant site access to connect the preferred AI website.";
+      return;
+    }
     const [activeTab] = await chrome.tabs.query({
       active: true,
       currentWindow: true,
@@ -1604,6 +1730,19 @@ async function askQuestion() {
     return (statusEl.textContent = "Connect a YouTube tab first.");
 
   const mode = aiModeSelect.value;
+  if (mode === "tab" && !boundAiLabel.dataset.tabId) {
+    try {
+      const hasPermission = await requestAiUrlPermission();
+      if (!hasPermission) {
+        statusEl.textContent =
+          "Grant site access to open the preferred AI website.";
+        return;
+      }
+    } catch (error) {
+      statusEl.textContent = `Could not request AI website access: ${error.message}`;
+      return;
+    }
+  }
   const provider = apiProviderSelect.value;
   const providerSettings = getApiProviderSettings(provider);
   const model =
