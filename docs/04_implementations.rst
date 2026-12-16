@@ -202,6 +202,9 @@ Implementations
 .. impl:: IMPL-sidepanel-cacheContextIdentity
    :id: IMPL-sidepanel-cacheContextIdentity
 
+.. impl:: IMPL-sidepanel-buildContextualAiPrompt
+   :id: IMPL-sidepanel-buildContextualAiPrompt
+
 .. impl:: IMPL-sidepanel-getPlaylistPath
    :id: IMPL-sidepanel-getPlaylistPath
 

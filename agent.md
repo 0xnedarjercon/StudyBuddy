@@ -3,8 +3,8 @@ Project: YouTube AI Study Companion (Chrome MV3)
 ## Style Rules (Agent Execution Contract)
 1. Use Sphinx-Needs (`req`, `impl`, and `test` need types) for all requirements, implementations, and tests.
 1a.`req` follow the uniform ID format `REQ-<MODULE>-<FEATURE>-<NNN>` (zero-padded 3-digit counter starting at `001` and counting upward per `<TYPE>-<MODULE>-<FEATURE>` group), where `<MODULE>` is an uppercase module code (e.g., `BE`), and `<FEATURE>` is an uppercase feature code (e.g., `CHT`).
-1b. `impl` follows `IMPL-<FOLDER>-<FUNCTION>`, using the folder containing the implementation and the exact project-owned function name. Run `./generate_impl_rst.py` to generate directives in [docs/04_implementations.rst](/home/nj/Documents/code/StudyBuddy/docs/04_implementations.rst).
-1c. ignore `test` for now
+1b. `impl` follows `IMPL-<FOLDER>-<FUNCTION>`, using the folder containing the implementation and the exact project-owned function name. Run `./docs/scripts/generate_impl_rst.py` to generate directives in [docs/04_implementations.rst](./docs/04_implementations.rst).
+1c.  `test` follows `TEST-<FOLDER>-<FUNCTION>`, using the folder containing the test and the exact project-owned function name. Run `./docs/scripts/generate_test_rst.py` to generate directives in [docs/05_test.rst](./docs/05_tests.rst). Test names shall not contain whitespace
  Never reuse, rename, or renumber an existing ID.
 2. Requirements rst are structured as `<Index>_<Level>_<Name>`
 3. Define requirements as Sphinx-Needs `req` directives (`REQ-<MODULE>-<FEATURE>-<NNN>`) in the Sphinx requirements docs with:
@@ -15,7 +15,7 @@ Project: YouTube AI Study Companion (Chrome MV3)
 4. If `:status:` is `in_progress`, specify what remains to be implemented.
 5. Define implementations as Sphinx-Needs `impl` directives (`IMPL-<FOLDER>-<FUNCTION>`) in the Sphinx implementations docs. Implementation directives shall not contain `:implements:` links.
 6. In every project-owned function, method, and helper docstring (excluding lambdas), document `IMPL-<FOLDER>-<FUNCTION>` and `implements:REQ-<MODULE>-<FEATURE>-<NNN>` along with `Args:`, `Returns:`, and `Raises:`.
-7. Define tests as Sphinx-Needs `test` directives (`TEST-<MODULE>-<FEATURE>-<NNN>`) in the Sphinx test docs and include `TEST-<MODULE>-<FEATURE>-<NNN>` and `verifies:REQ-<MODULE>-<FEATURE>-<NNN>` in the corresponding test function docstring.
+7. Define tests as Sphinx-Needs `impl` directives (`IMPL-<FOLDER>-<FUNCTION>`) in the Sphinx implementations docs. Implementation directives shall not contain `:implements:` links.
 8. When a needed `REQ-*`, `IMPL-*`, or `TEST-*` ID is missing, reuse the matching existing group or create the next required ID. Never mix non-ID strings such as file or function paths into Sphinx-Needs link fields.
 9. Before finishing, verify that every `REQ-*`, `IMPL-*`, and `TEST-*` ID exists as a Sphinx-Needs directive and matches across directives, code docstrings, and test docstrings. Verify every `IMPL-*` ID uses `IMPL-<FOLDER>-<FUNCTION>`, every reference exists, and no duplicate links remain.
 

@@ -38,7 +38,7 @@ IGNORE_FUNCS = {
 SUPPORTED_EXTS = {".py", ".js", ".mjs", ".cjs", ".ts"}
 
 # Requirement fields in docs/*.rst that reference TEST-* IDs
-LINK_FIELDS = (":verified_by:", ":tested_by:", ":tests:")
+LINK_FIELDS = (":verified_by:", ":verified_by:")
 
 
 def strip_test_prefix(name: str) -> str:
@@ -62,21 +62,22 @@ def extract_python_tests(source: str) -> list[str]:
     return names
 
 def extract_js_tests(source: str) -> list[str]:
+    # Strip comments so commented-out test() calls are ignored
     cleaned = re.sub(r"/\*[\s\S]*?\*/|//.*", "", source)
 
-    patterns = [
-        r"^(?:export\s+)?(?:default\s+)?(?:async\s+)?function\s*\*?\s+([A-Za-z_$][\w$]*)\s*\(",
-        r"^(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>",
-        r"^(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s+)?function\b",
-    ]
+    # Match test("description", ...) or test.only("description", ...)
+    pattern = r'\btest(?:\.(?:only|skip|todo))?\s*\(\s*(["\'`])((?:\\.|(?!\1).)*)\1'
 
     found = []
-    for pattern in patterns:
-        for match in re.finditer(pattern, cleaned, re.MULTILINE):
-            name = match.group(1)
-            if name not in IGNORE_FUNCS:
-                found.append(strip_test_prefix(name))
+    for match in re.finditer(pattern, cleaned):
+        title = match.group(2).strip()
+        # Convert spaces/punctuation to clean hyphens to match Sphinx :id: rules
+        slug_title = re.sub(r"[^A-Za-z0-9_-]+", "-", title).strip("-")
+        if slug_title and slug_title not in IGNORE_FUNCS:
+            found.append(slug_title)
+
     return found
+
 
 def extract_from_file(file_path: Path) -> list[str]:
     source = file_path.read_text(encoding="utf-8", errors="ignore")

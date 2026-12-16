@@ -52,8 +52,7 @@ function successfulJsonResponse(payload) {
   };
 }
 
-test("OpenAI and Grok use compatible chat-completion APIs", /**
- * TEST-CE-CHT-001
+test("OpenAI_and_Grok_use_compatible_chat-completion_APIs", /**
  * verifies:REQ-CE-CHT-008
  *
  * Args:
@@ -115,7 +114,7 @@ test("OpenAI and Grok use compatible chat-completion APIs", /**
   }
 });
 
-test("Anthropic sends its Messages API format and displays returned text", /**
+test("Anthropic_sends_its_Messages_API_format_and_displays_returned_text", /**
  * TEST-CE-CHT-001
  * verifies:REQ-CE-CHT-008
  *
@@ -160,7 +159,7 @@ test("Anthropic sends its Messages API format and displays returned text", /**
   );
 });
 
-test("Google Gemini sends contents and displays candidate text", /**
+test("Google_Gemini_sends_contents_and_displays_candidate_text", /**
  * TEST-CE-CHT-001
  * verifies:REQ-CE-CHT-008
  *

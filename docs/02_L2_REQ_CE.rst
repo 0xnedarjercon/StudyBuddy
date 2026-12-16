@@ -266,12 +266,12 @@ Chat Requirements
 .. req:: REQ-CE-CHT-004: Contextual Prompt Format
    :id: REQ-CE-CHT-004
    :priority: Must
-   :status: in_progress
-   :satisfied_by: IMPL-sidepanel-askQuestion, IMPL-sidepanel-sendFollowUp, IMPL-sidepanel-sendMessageWithAutoInject, IMPL-sidepanel-getCachedContextIdentity, IMPL-sidepanel-cacheContextIdentity
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-askQuestion, IMPL-sidepanel-sendFollowUp, IMPL-sidepanel-sendMessageWithAutoInject, IMPL-sidepanel-getCachedContextIdentity, IMPL-sidepanel-cacheContextIdentity, IMPL-sidepanel-buildContextualAiPrompt
+   :verified_by: TEST-CE-CHT-002
 
-   CS shall generate the `ai request` as follows:
-   - ""My preferences are `ai preferences` my details are `my details` I am watching YT Video {Video Title} at Chapter {Chapter} with context:{the last `settings.lookbackTime` of context} My Question: {`question prompt`}"
-   - for subsequent `ai request`, only the changing information shall be filled i.e dont send Video Title unless a new video is opened
+   For a new conversation, the CS shall include the user's `ai preferences`, video title, chapter, current transcript context, and question in the `ai request`.
+   For subsequent requests, the CS shall send only information that changed. It shall not resend transcript context when that context is unchanged.
 
 .. req:: REQ-CE-CHT-005: Gemini Video URL Prompt
    :id: REQ-CE-CHT-005

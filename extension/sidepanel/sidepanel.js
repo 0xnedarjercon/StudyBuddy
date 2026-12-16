@@ -57,7 +57,9 @@ const recommendationCategorySelect = document.getElementById(
 );
 const recommendationStatus = document.getElementById("recommendation-status");
 const recommendationsList = document.getElementById("recommendations-list");
-const recommendationsSection = document.getElementById("recommendations-section");
+const recommendationsSection = document.getElementById(
+  "recommendations-section",
+);
 const aiSourcePanel = document.getElementById("ai-source-panel");
 const settingsButton = document.getElementById("settings-btn");
 const settingsCloseButton = document.getElementById("settings-close-btn");
@@ -228,8 +230,7 @@ aiPreferencesInput.addEventListener("change", handleAiPreferencesChange);
 function normalizeAiUrl(value) {
   const parsedUrl = new URL(value.trim());
   const isLoopback =
-    parsedUrl.hostname === "localhost" ||
-    parsedUrl.hostname === "127.0.0.1";
+    parsedUrl.hostname === "localhost" || parsedUrl.hostname === "127.0.0.1";
   if (
     !parsedUrl.hostname ||
     parsedUrl.username ||
@@ -1106,6 +1107,44 @@ function renderRecommendations() {
 }
 
 /**
+ * Builds an AI prompt without repeating unchanged transcript context.
+ *
+ * IMPL-sidepanel-buildContextualAiPrompt
+ * implements:REQ-CE-CHT-004
+ *
+ * Args:
+ *   prompt (object): Conversation identity, context, preferences, and question.
+ * Returns:
+ *   string: Formatted initial or follow-up AI prompt.
+ * Raises:
+ *   None.
+ */
+function buildContextualAiPrompt(prompt) {
+  const {
+    identityChanged,
+    contextChanged,
+    preferences,
+    title,
+    chapter,
+    context,
+    question,
+  } = prompt;
+  if (identityChanged) {
+    let response = "";
+    if (preferences !== "") {
+      response += `My preferences are ${preferences}\n`;
+    }
+
+    return (
+      response +
+      `I am watching YT Video: ${title} at Chapter:${chapter} with context:${context} My Question: ${question}`
+    );
+  }
+  if (contextChanged) return `Context: ${context} Question: ${question}`;
+  return `${question}`;
+}
+
+/**
  *
  * implements:REQ-CE-LIB-002
  *
@@ -1230,8 +1269,7 @@ async function waitForTabLoad(tabId) {
 
     chrome.tabs.onUpdated.addListener(onUpdated);
     timeout = setTimeout(
-      () =>
-        finish(new Error("Timed out waiting for the tab to load.")),
+      () => finish(new Error("Timed out waiting for the tab to load.")),
       30000,
     );
     chrome.tabs
@@ -1807,10 +1845,16 @@ async function askQuestion() {
     cachedIdentity.aiContextMode !== mode ||
     cachedIdentity.aiContextProvider !== contextProvider ||
     cachedIdentity.aiContextPreferences !== aiPreferences;
-  const preferencesPrompt = `My preferences are ${aiPreferences || "none specified"}. `;
-  const finalPrompt = identityChanged
-    ? `${preferencesPrompt}I am watching YT Video: ${title} at Chapter:${chapter} with context:${cleanContext} My Question: ${cleanQuestion}`
-    : `Context: ${cleanContext} Question: ${cleanQuestion}`;
+  const contextChanged = cleanContext !== cachedIdentity.aiContextText;
+  const finalPrompt = buildContextualAiPrompt({
+    identityChanged,
+    contextChanged,
+    preferences: aiPreferences,
+    title,
+    chapter,
+    context: cleanContext,
+    question: cleanQuestion,
+  });
   await cacheContextIdentity({
     videoId,
     title,
@@ -2080,6 +2124,7 @@ document.getElementById("ask-btn").addEventListener("click", askQuestion);
  *
  * IMPL-sidepanel-sendFollowUp
  * implements:REQ-CE-CHT-010
+ * implements:REQ-CE-CHT-004
  * implements:REQ-CE-SET-004
  *
  * Args:
@@ -2134,7 +2179,8 @@ async function sendFollowUp(suggestedPrompt = "") {
     cached.aiContextMode !== mode ||
     cached.aiContextProvider !== sourceProvider ||
     cached.aiContextPreferences !== aiPreferences;
-  if (identityChanged) {
+  const contextChanged = context !== cached.aiContextText;
+  if (identityChanged || contextChanged) {
     await cacheContextIdentity({
       videoId,
       title,
@@ -2144,12 +2190,16 @@ async function sendFollowUp(suggestedPrompt = "") {
       provider: sourceProvider,
       preferences: aiPreferences,
     });
-  } else {
-    context = cached.aiContextText || context;
   }
-  const prompt = identityChanged
-    ? `My preferences are ${aiPreferences || "none specified"}. I am watching YT Video: ${title} at Chapter:${chapter} with context:${context} My Question: ${text}`
-    : `Context: ${context} Question: ${text}`;
+  const prompt = buildContextualAiPrompt({
+    identityChanged,
+    contextChanged,
+    preferences: aiPreferences,
+    title,
+    chapter,
+    context,
+    question: text,
+  });
   if (identityChanged) clearChatThread();
   appendUserBubble(text);
   const { apiKeys = {} } = await chrome.storage.local.get("apiKeys");

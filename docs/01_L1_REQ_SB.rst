@@ -121,7 +121,7 @@ Preferences Requirements
    :id: REQ-SB-DEB-001
    :priority: M
    :status: draft
-   :satisfied_by: REQ-CE-SET-005, REQ-CE-SET-004
+   :satisfied_by: REQ-CE-SET-004
 
    The SB shall be able to configure the user's preferences with the ai chat
    
