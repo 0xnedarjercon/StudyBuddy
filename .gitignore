@@ -5,3 +5,4 @@ __pycache__/
 *.log
 .rag_cache/
 vendor/
+.agent_backups

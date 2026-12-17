@@ -153,14 +153,14 @@ Video Library Requirements
    :priority: M
    :status: open
 
-   The `suggested videos` shall contain a button to set `watch later` and add the video to that catagory
+   The `suggested videos` in the sidepanel shall contain a button to set `watch later` and add the video to that catagory
 
 .. req:: REQ-CE-LIB-007: Remove Watch Later
    :id: REQ-CE-LIB-007
    :priority: M
    :status: open
 
-   The `suggested videos` shall contain a button to unset `watch later` and add the video to that catagory
+   The `suggested videos` in the sidepanel shall contain a button to unset `watch later` and add the video to that catagory
 
 .. req:: REQ-CE-LIB-010: Collapse on connect
    :id: REQ-CE-LIB-010

@@ -10,9 +10,9 @@ Welcome to the documentation. Use the table of contents below to navigate throug
    :caption: Contents:
 
    README
-   01_L1_REQ_SB
-   02_L2_REQ_CE
-   03_L2_REQ_BS
+   01_L1_REQ_StudyBuddy
+   02_L2_REQ_ChromeExtension
+   03_L2_REQ_BackedServer
    04_implementations
    05_tests
    06_tracability
