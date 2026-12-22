@@ -23,8 +23,12 @@ Satisfaction & Verification Coverage
    type == 'req' and len(satisfied_by) > 0 and len(verified_by) == 0
    type == 'req' and len(satisfied_by) == 0
 
-Full L1 / L2 Traceability Matrix
---------------------------------
+Full L1 / L2 / L3 Traceability Matrix
+--------------------------------------
+
+The implemented trace chain is L1 -> L2 -> L3 -> implementation/test.
+L2 requirements are satisfied by L3 module contracts; implementation links
+remain on L3 requirements unless no corresponding L3 requirement exists.
 
 .. needtable:: Requirements Traceability Matrix
    :filter: type == 'req'

@@ -2,13 +2,11 @@ import ast
 import re
 from collections import defaultdict
 from pathlib import Path
-import datetime
-
-# Hardcoded source and output paths
-SOURCE_DIRS = [Path("./extension"), Path("./backend")]
-OUTPUT_FILE = Path("./docs/04_implementations.rst")
-DOCS_DIR = Path("./docs")
-PROJECT_ROOT = Path(__file__)
+# Repository-relative source and output paths
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+SOURCE_DIRS = [PROJECT_ROOT / "extension", PROJECT_ROOT / "backend"]
+DOCS_DIR = PROJECT_ROOT / "docs"
+OUTPUT_FILE = DOCS_DIR / "06_implementations.rst"
 IGNORE_FUNCS =['main']
 # Folders to skip during recursive traversal
 IGNORE_DIRS = {
@@ -113,11 +111,12 @@ def parse_existing_impl_ids(out_file: Path) -> set[str]:
     return set(re.findall(r"^\s*:id:\s*(IMPL-[A-Za-z0-9_$-]+)\s*$", text, re.MULTILINE))
 
 
-def parse_linked_impl_ids(docs_dir: Path, exclude_file: Path) -> dict[str, list[str]]:
-    """Return mapping of IMPL-ID -> list of requirement RST filenames referencing it."""
+def parse_satisfaction_links(docs_dir: Path, exclude_file: Path) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+    """Return implementation links and direct L2 implementation links."""
     linked: dict[str, list[str]] = defaultdict(list)
+    l2_direct_impl: dict[str, list[str]] = defaultdict(list)
     if not docs_dir.exists():
-        return linked
+        return linked, l2_direct_impl
 
     for rst_file in sorted(docs_dir.rglob("*.rst")):
         if rst_file.resolve() == exclude_file.resolve():
@@ -128,18 +127,26 @@ def parse_linked_impl_ids(docs_dir: Path, exclude_file: Path) -> dict[str, list[
         option_indent = 0
         collected_chunks: list[str] = []
 
+        def flush_chunks() -> None:
+            nonlocal collected_chunks
+            if not collected_chunks:
+                return
+            raw_items = ",".join(collected_chunks).split(",")
+            for item in raw_items:
+                target = item.strip()
+                if not target.startswith("IMPL-"):
+                    continue
+                linked[target].append(rst_file.name)
+                if "L2" in rst_file.name:
+                    l2_direct_impl[target].append(rst_file.name)
+            collected_chunks = []
+
         for line in lines:
             stripped = line.lstrip(" \t")
             indent = len(line) - len(stripped)
 
             if stripped.startswith(":satisfied_by:"):
-                if collected_chunks:
-                    for item in ",".join(collected_chunks).split(","):
-                        impl_id = item.strip()
-                        if impl_id:
-                            linked[impl_id].append(rst_file.name)
-                    collected_chunks.clear()
-
+                flush_chunks()
                 in_satisfied_by = True
                 option_indent = indent
                 after_colon = stripped[len(":satisfied_by:") :].strip()
@@ -151,20 +158,12 @@ def parse_linked_impl_ids(docs_dir: Path, exclude_file: Path) -> dict[str, list[
                 if stripped and indent > option_indent and not stripped.startswith(":"):
                     collected_chunks.append(stripped)
                 else:
-                    for item in ",".join(collected_chunks).split(","):
-                        impl_id = item.strip()
-                        if impl_id:
-                            linked[impl_id].append(rst_file.name)
-                    collected_chunks.clear()
+                    flush_chunks()
                     in_satisfied_by = False
 
-        if collected_chunks:
-            for item in ",".join(collected_chunks).split(","):
-                impl_id = item.strip()
-                if impl_id:
-                    linked[impl_id].append(rst_file.name)
+        flush_chunks()
 
-    return linked
+    return linked, l2_direct_impl
 
 
 def format_impl_blocks(impl_ids: list[str]) -> list[str]:
@@ -172,14 +171,13 @@ def format_impl_blocks(impl_ids: list[str]) -> list[str]:
 
 
 def main() -> None:
-    root = PROJECT_ROOT.resolve().parent
-    docs_dir = DOCS_DIR.resolve()
-    out_file = OUTPUT_FILE.resolve()
+    root = PROJECT_ROOT
+    docs_dir = DOCS_DIR
+    out_file = OUTPUT_FILE
     out_file.parent.mkdir(parents=True, exist_ok=True)
 
     previous_ids = parse_existing_impl_ids(out_file)
-    linked_map = parse_linked_impl_ids(docs_dir, out_file)
-    linked_map = {k: v for k, v in linked_map.items() if k.startswith("IMPL-")}
+    linked_map, l2_direct_impl = parse_satisfaction_links(docs_dir, out_file)
     grouped = group_files_by_folder(SOURCE_DIRS)
     used_slugs: set[str] = set()
     current_ids: list[str] = []
@@ -207,7 +205,7 @@ def main() -> None:
             current_ids.append(f"IMPL-{folder_slug}-{func_name}")
 
     # Include the repository-level documentation builder as a project implementation.
-    build_docs = root / "build_docs.py"
+    build_docs = root / "docs" / "scripts" / "build_docs.py"
     if build_docs.is_file():
         current_ids.append("IMPL-build_docs-main")
 
@@ -240,6 +238,12 @@ def main() -> None:
         for item in broken_links:
             files_str = ", ".join(sorted(set(linked_map[item])))
             print(f"  ! {item} (referenced in {files_str})")
+
+    if l2_direct_impl:
+        print("\n=== INVALID DIRECT L2 IMPLEMENTATION LINKS ===")
+        for item in sorted(l2_direct_impl):
+            files_str = ", ".join(sorted(set(l2_direct_impl[item])))
+            print(f"  ! {item} (referenced in {files_str}); use an L3 requirement instead")
 
 
 if __name__ == "__main__":

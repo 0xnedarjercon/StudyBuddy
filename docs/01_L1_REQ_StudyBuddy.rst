@@ -116,9 +116,9 @@ Suggestion Requirements
 
 
 Preferences Requirements
-~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
 .. req:: REQ-SB-PRF-001: Preferences
-   :id: REQ-SB-DEB-001
+   :id: REQ-SB-PRF-001
    :priority: M
    :status: draft
    :satisfied_by: REQ-CE-SET-004

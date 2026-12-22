@@ -16,7 +16,7 @@ Debugging Requirements
    :id: REQ-BS-DEB-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend-configure_http_logger, IMPL-backend-receive_log
+   :satisfied_by: REQ-L3-BS-LOG-001
 
    The BS shall log all http requests and thier responses (disabled in production)
 
@@ -27,7 +27,7 @@ Video Library Requirements
    :id: REQ-BS-LIB-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend-flatten_recommendation_tree, IMPL-backend-parse_recommendation_version, IMPL-backend-version_from_recommendation_path, IMPL-backend-find_recommendation_version_file, IMPL-backend-read_recommendation_file, IMPL-backend-validate_recommendation_catalog, IMPL-backend-load_current_recommendation_catalog
+   :satisfied_by: REQ-L3-BS-MODELS-001, REQ-L3-BS-CATALOG-001, REQ-L3-BS-CATALOG-002, REQ-L3-BS-CATALOG-003, REQ-L3-BS-CATALOG-004
 
    The BS shall read the `stored video lib` from `./backend/{version}_recommendations.json`
 
@@ -35,7 +35,7 @@ Video Library Requirements
    :id: REQ-BS-LIB-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend-recommendation_catalog_delta, IMPL-backend-as_sync_response, IMPL-backend-get_recommendations
+   :satisfied_by: REQ-L3-BS-SYNC-001, REQ-L3-BS-SYNC-002, REQ-L3-BS-SYNC-003
 
    When the BS receives `video lib request` then
    If the version is a major version update then `needed updates` are `all_recommendations.json` else
@@ -46,7 +46,7 @@ Video Library Requirements
    :id: REQ-BS-LIB-003
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend-atomic_write_json, IMPL-backend-update_recommendations
+   :satisfied_by: REQ-L3-BS-UPDATE-001, REQ-L3-BS-UPDATE-002
 
    When the BS receives `video lib update request` then
    BS shall update `all_recommendations.json`
@@ -59,6 +59,7 @@ AI responses storage Requirements
    :id: REQ-BS-STR-001
    :priority: M
    :status: open
+   :satisfied_by: REQ-L3-BS-STORAGE-001, REQ-L3-BS-STORAGE-002
 
    When the BS receives an AI response submission then
    BS shall store the submitted question, video timestamp, and AI response according to the project privacy policy.

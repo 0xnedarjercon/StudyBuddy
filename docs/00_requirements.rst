@@ -13,9 +13,14 @@ Welcome to the documentation. Use the table of contents below to navigate throug
    01_L1_REQ_StudyBuddy
    02_L2_REQ_ChromeExtension
    03_L2_REQ_BackedServer
-   04_implementations
-   05_tests
-   06_tracability
+   04_L3_REQ_ChromeExtension
+   05_L3_REQ_BackendServer
+   06_implementations
+   07_tests
+   08_tracability
+   ARCHITECTURE
+   requirements
+
 
 
 Indices and tables

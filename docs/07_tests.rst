@@ -1,6 +1,9 @@
 Tests
 =====
 
+.. test:: TEST-CE-CHT-002
+   :id: TEST-CE-CHT-002
+
 .. test:: TEST-backend-loads_and_validates_the_versioned_catalog
    :id: TEST-backend-loads_and_validates_the_versioned_catalog
 

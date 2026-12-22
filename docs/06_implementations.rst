@@ -43,9 +43,6 @@ Implementations
 .. impl:: IMPL-backend-update_recommendations
    :id: IMPL-backend-update_recommendations
 
-.. impl:: IMPL-background-remoteLog
-   :id: IMPL-background-remoteLog
-
 .. impl:: IMPL-background-sendToBoundBrowserTab
    :id: IMPL-background-sendToBoundBrowserTab
 
@@ -94,6 +91,9 @@ Implementations
 .. impl:: IMPL-shared-injectPromptOnly
    :id: IMPL-shared-injectPromptOnly
 
+.. impl:: IMPL-shared-remoteLog
+   :id: IMPL-shared-remoteLog
+
 .. impl:: IMPL-sidepanel-clearChatThread
    :id: IMPL-sidepanel-clearChatThread
 
@@ -106,11 +106,17 @@ Implementations
 .. impl:: IMPL-sidepanel-setYtIndicator
    :id: IMPL-sidepanel-setYtIndicator
 
-.. impl:: IMPL-sidepanel-initializeCollapsiblePanels
-   :id: IMPL-sidepanel-initializeCollapsiblePanels
-
 .. impl:: IMPL-sidepanel-updateLookbackSetting
    :id: IMPL-sidepanel-updateLookbackSetting
+
+.. impl:: IMPL-sidepanel-initializeLookbackSetting
+   :id: IMPL-sidepanel-initializeLookbackSetting
+
+.. impl:: IMPL-sidepanel-sendMessageWithAutoInject
+   :id: IMPL-sidepanel-sendMessageWithAutoInject
+
+.. impl:: IMPL-sidepanel-refreshContextBox
+   :id: IMPL-sidepanel-refreshContextBox
 
 .. impl:: IMPL-sidepanel-handleSettingsButtonClick
    :id: IMPL-sidepanel-handleSettingsButtonClick
@@ -130,26 +136,20 @@ Implementations
 .. impl:: IMPL-sidepanel-handleAiPreferencesChange
    :id: IMPL-sidepanel-handleAiPreferencesChange
 
+.. impl:: IMPL-sidepanel-normalizeAiUrl
+   :id: IMPL-sidepanel-normalizeAiUrl
+
 .. impl:: IMPL-sidepanel-initializeAiUrl
    :id: IMPL-sidepanel-initializeAiUrl
 
 .. impl:: IMPL-sidepanel-handleAiUrlChange
    :id: IMPL-sidepanel-handleAiUrlChange
 
-.. impl:: IMPL-sidepanel-normalizeAiUrl
-   :id: IMPL-sidepanel-normalizeAiUrl
-
 .. impl:: IMPL-sidepanel-requestAiUrlPermission
    :id: IMPL-sidepanel-requestAiUrlPermission
 
-.. impl:: IMPL-sidepanel-initializeLookbackSetting
-   :id: IMPL-sidepanel-initializeLookbackSetting
-
-.. impl:: IMPL-sidepanel-sendMessageWithAutoInject
-   :id: IMPL-sidepanel-sendMessageWithAutoInject
-
-.. impl:: IMPL-sidepanel-refreshContextBox
-   :id: IMPL-sidepanel-refreshContextBox
+.. impl:: IMPL-sidepanel-initializeCollapsiblePanels
+   :id: IMPL-sidepanel-initializeCollapsiblePanels
 
 .. impl:: IMPL-sidepanel-getApiProviderSettings
    :id: IMPL-sidepanel-getApiProviderSettings
@@ -202,9 +202,6 @@ Implementations
 .. impl:: IMPL-sidepanel-cacheContextIdentity
    :id: IMPL-sidepanel-cacheContextIdentity
 
-.. impl:: IMPL-sidepanel-buildContextualAiPrompt
-   :id: IMPL-sidepanel-buildContextualAiPrompt
-
 .. impl:: IMPL-sidepanel-getPlaylistPath
    :id: IMPL-sidepanel-getPlaylistPath
 
@@ -222,6 +219,9 @@ Implementations
 
 .. impl:: IMPL-sidepanel-renderRecommendations
    :id: IMPL-sidepanel-renderRecommendations
+
+.. impl:: IMPL-sidepanel-buildContextualAiPrompt
+   :id: IMPL-sidepanel-buildContextualAiPrompt
 
 .. impl:: IMPL-sidepanel-loadRecommendations
    :id: IMPL-sidepanel-loadRecommendations
@@ -253,9 +253,6 @@ Implementations
 .. impl:: IMPL-sidepanel-bindYouTubeTab
    :id: IMPL-sidepanel-bindYouTubeTab
 
-.. impl:: IMPL-sidepanel-bindAiTab
-   :id: IMPL-sidepanel-bindAiTab
-
 .. impl:: IMPL-sidepanel-isAiWebTab
    :id: IMPL-sidepanel-isAiWebTab
 
@@ -264,6 +261,9 @@ Implementations
 
 .. impl:: IMPL-sidepanel-createAndBindAiTab
    :id: IMPL-sidepanel-createAndBindAiTab
+
+.. impl:: IMPL-sidepanel-bindAiTab
+   :id: IMPL-sidepanel-bindAiTab
 
 .. impl:: IMPL-sidepanel-askQuestion
    :id: IMPL-sidepanel-askQuestion

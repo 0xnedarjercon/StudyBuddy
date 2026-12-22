@@ -2,8 +2,9 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-DOCS_DIR = Path("/home/nj/Documents/code/StudyBuddy/docs")
-EXCLUDE_FILES = {"implementations.rst", "05_tests.rst", "06_traceability.rst"}
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DOCS_DIR = PROJECT_ROOT / "docs"
+EXCLUDE_FILES = {"06_implementations.rst", "07_tests.rst", "08_tracability.rst"}
 
 
 def parse_requirements(docs_dir: Path) -> list[dict]:
@@ -12,8 +13,16 @@ def parse_requirements(docs_dir: Path) -> list[dict]:
         if rst_file.name in EXCLUDE_FILES:
             continue
 
-        # Infer L1 vs L2 from filename (e.g., 01_L1_... vs 02_L2_...)
-        level = "L1" if "L1" in rst_file.name else ("L2" if "L2" in rst_file.name else "OTHER")
+        # Infer requirement level from the filename.
+        level = (
+            "L1"
+            if "L1" in rst_file.name
+            else "L2"
+            if "L2" in rst_file.name
+            else "L3"
+            if "L3" in rst_file.name
+            else "OTHER"
+        )
 
         lines = rst_file.read_text(encoding="utf-8", errors="ignore").splitlines()
         current_req = None
