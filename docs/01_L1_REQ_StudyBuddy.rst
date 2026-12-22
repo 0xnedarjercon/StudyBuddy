@@ -16,6 +16,23 @@ Definitions
 * **SB** — The StudyBuddy combined Chrome extension (CE) and backend server (BS).
 * **CE** — The StudyBuddy Chrome extension.
 * **BS** — The StudyBuddy backend server.
+* **SP** — The Chrome extension side panel implemented by files in `extension/sidepanel/`.
+* **SPCORE** — Shared side-panel DOM bindings and state in `extension/sidepanel/sidepanel-core.js`.
+* **SPSET** — Side-panel settings and persistence in `extension/sidepanel/sidepanel-settings.js`.
+* **SPAI** — Side-panel AI source configuration in `extension/sidepanel/sidepanel-ai-source.js`.
+* **SPVOICE** — Side-panel voice input in `extension/sidepanel/sidepanel-voice.js`.
+* **SPREC** — Side-panel recommendation catalog in `extension/sidepanel/sidepanel-recommendations.js`.
+* **SPPROMPT** — Side-panel prompt construction and tab utilities in `extension/sidepanel/sidepanel-prompt.js`.
+* **SPCHAT** — Side-panel chat submission in `extension/sidepanel/sidepanel-chat-submit.js`.
+* **SPRT** — Side-panel runtime message handling in `extension/sidepanel/sidepanel-runtime.js`.
+* **YT** — YouTube page integration implemented by `extension/content/content.js`.
+* **BG** — Chrome extension service-worker orchestration in `extension/background/background.js`.
+* **AI** — Provider, Ollama, and browser-AI integration under `extension/shared/`.
+* **BSCAT** — Backend recommendation catalog parsing and data models under `backend/server.py`.
+* **BSSYNC** — Backend recommendation synchronization and delta response handling under `backend/server.py`.
+* **BSUPDATE** — Backend recommendation catalog administrator authentication and updates under `backend/server.py`.
+* **BSLOG** — Backend HTTP and privacy-safe diagnostic logging under `backend/server.py`.
+* **BSSTORE** — Backend consent-compatible AI response storage under `backend/server.py`.
 
 Purpose and Scope
 -----------------

@@ -11,8 +11,8 @@ privacy work that remains open.
 Configuration and Data Models
 -----------------------------
 
-.. req:: REQ-L3-BS-MODELS-001: Recommendation Schemas
-   :id: REQ-L3-BS-MODELS-001
+.. req:: REQ-L3-BS-CATALOG-MODELS-001: Recommendation Schemas
+   :id: REQ-L3-BS-CATALOG-MODELS-001
    :priority: Must
    :status: implemented
 
@@ -23,8 +23,8 @@ Configuration and Data Models
 Catalog Parsing and Validation
 ------------------------------
 
-.. req:: REQ-L3-BS-CATALOG-001: Tree Normalization
-   :id: REQ-L3-BS-CATALOG-001
+.. req:: REQ-L3-BS-CATALOG-TREE-NORMALIZATION-001: Tree Normalization
+   :id: REQ-L3-BS-CATALOG-TREE-NORMALIZATION-001
    :priority: Must
    :status: implemented
    :satisfied_by: IMPL-backend-flatten_recommendation_tree
@@ -33,8 +33,8 @@ Catalog Parsing and Validation
    playlist and video collections and shall reject malformed nodes or child
    collections.
 
-.. req:: REQ-L3-BS-CATALOG-002: Version Parsing
-   :id: REQ-L3-BS-CATALOG-002
+.. req:: REQ-L3-BS-CATALOG-VERSION-PARSING-001: Version Parsing
+   :id: REQ-L3-BS-CATALOG-VERSION-PARSING-001
    :priority: Must
    :status: implemented
    :satisfied_by: IMPL-backend-parse_recommendation_version, IMPL-backend-version_from_recommendation_path, IMPL-backend-find_recommendation_version_file
@@ -43,8 +43,8 @@ Catalog Parsing and Validation
    The catalog module shall accept MAJOR.MINOR or MAJOR.MINOR.PATCH versions,
    derive versions from versioned filenames, and locate exact stored snapshots.
 
-.. req:: REQ-L3-BS-CATALOG-003: Catalog Loading
-   :id: REQ-L3-BS-CATALOG-003
+.. req:: REQ-L3-BS-CATALOG-LOADING-001: Catalog Loading
+   :id: REQ-L3-BS-CATALOG-LOADING-001
    :priority: Must
    :status: implemented
    :satisfied_by: IMPL-backend-read_recommendation_file, IMPL-backend-load_current_recommendation_catalog
@@ -54,8 +54,8 @@ Catalog Parsing and Validation
    the latest valid versioned snapshot and shall return actionable HTTP errors
    for unreadable or malformed JSON.
 
-.. req:: REQ-L3-BS-CATALOG-004: Referential Validation
-   :id: REQ-L3-BS-CATALOG-004
+.. req:: REQ-L3-BS-CATALOG-REFERENTIAL-VALIDATION-001: Referential Validation
+   :id: REQ-L3-BS-CATALOG-REFERENTIAL-VALIDATION-001
    :priority: Must
    :status: implemented
    :satisfied_by: IMPL-backend-validate_recommendation_catalog
@@ -67,19 +67,28 @@ Catalog Parsing and Validation
 Synchronization API
 -------------------
 
-.. req:: REQ-L3-BS-SYNC-001: Full and Empty Responses
-   :id: REQ-L3-BS-SYNC-001
+.. req:: REQ-L3-BS-SYNC-FULL-CATALOG-001: Full Catalog Response
+   :id: REQ-L3-BS-SYNC-FULL-CATALOG-001
    :priority: Must
    :status: implemented
    :satisfied_by: IMPL-backend-as_sync_response, IMPL-backend-get_recommendations
    :verified_by: TEST-backend-matching_version_returns_empty_delta, TEST-backend-major_version_mismatch_returns_full_catalog
 
-   The synchronization endpoint shall return the full catalog for a missing or
-   major-version mismatch, and shall return an empty update set when versions
-   match.
+   The synchronization endpoint shall return the full catalog for a missing
+   requested version or a major-version mismatch.
 
-.. req:: REQ-L3-BS-SYNC-002: Minor Delta
-   :id: REQ-L3-BS-SYNC-002
+.. req:: REQ-L3-BS-SYNC-EMPTY-CATALOG-001: Empty Catalog Response
+   :id: REQ-L3-BS-SYNC-EMPTY-CATALOG-001
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-backend-get_recommendations
+   :verified_by: TEST-backend-matching_version_returns_empty_delta
+
+   The synchronization endpoint shall return an empty update set when the
+   requested and current versions match.
+
+.. req:: REQ-L3-BS-SYNC-MINOR-DELTA-001: Minor Delta
+   :id: REQ-L3-BS-SYNC-MINOR-DELTA-001
    :priority: Must
    :status: implemented
    :satisfied_by: IMPL-backend-recommendation_catalog_delta, IMPL-backend-get_recommendations
@@ -89,8 +98,8 @@ Synchronization API
    compare the requested snapshot with the current catalog and return only
    added or changed playlists/videos and removed item IDs.
 
-.. req:: REQ-L3-BS-SYNC-003: Snapshot Fallback
-   :id: REQ-L3-BS-SYNC-003
+.. req:: REQ-L3-BS-SYNC-SNAPSHOT-FALLBACK-001: Snapshot Fallback
+   :id: REQ-L3-BS-SYNC-SNAPSHOT-FALLBACK-001
    :priority: Must
    :status: implemented
    :satisfied_by: IMPL-backend-get_recommendations
@@ -101,8 +110,8 @@ Synchronization API
 Catalog Update API
 ------------------
 
-.. req:: REQ-L3-BS-UPDATE-001: Administrator Authentication
-   :id: REQ-L3-BS-UPDATE-001
+.. req:: REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-001: Administrator Authentication
+   :id: REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-001
    :priority: Must
    :status: implemented
    :satisfied_by: IMPL-backend-update_recommendations
@@ -112,22 +121,31 @@ Catalog Update API
    constant-time X-Admin-Token header, returning 503 or 401 for disabled or
    unauthorized updates.
 
-.. req:: REQ-L3-BS-UPDATE-002: Atomic Versioned Writes
-   :id: REQ-L3-BS-UPDATE-002
+.. req:: REQ-L3-BS-UPDATE-VALIDATION-001: Update Validation
+   :id: REQ-L3-BS-UPDATE-VALIDATION-001
    :priority: Must
    :status: implemented
    :satisfied_by: IMPL-backend-atomic_write_json, IMPL-backend-update_recommendations
    :verified_by: TEST-backend-update_requires_token_and_writes_catalog_files
 
-   Accepted updates shall validate the catalog, prevent downgrades or changed
-   content under an existing version, and atomically write the current and
-   versioned JSON files.
+   Accepted updates shall prevent downgrades and changed content under an
+   existing version.
+
+.. req:: REQ-L3-BS-UPDATE-ATOMIC-WRITE-001: Atomic Versioned Write
+   :id: REQ-L3-BS-UPDATE-ATOMIC-WRITE-001
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-backend-atomic_write_json
+   :verified_by: TEST-backend-update_requires_token_and_writes_catalog_files
+
+   The update module shall atomically write the current catalog and the
+   versioned snapshot.
 
 HTTP Diagnostics
 ----------------
 
-.. req:: REQ-L3-BS-LOG-001: Privacy-Safe HTTP Logging
-   :id: REQ-L3-BS-LOG-001
+.. req:: REQ-L3-BS-HTTP-LOGGING-001: Privacy-Safe HTTP Logging
+   :id: REQ-L3-BS-HTTP-LOGGING-001
    :priority: M
    :status: implemented
    :satisfied_by: IMPL-backend-configure_http_logger, IMPL-backend-receive_log
@@ -140,24 +158,43 @@ HTTP Diagnostics
 AI Response Storage
 -------------------
 
-.. req:: REQ-L3-BS-STORAGE-001: Submission Validation
-   :id: REQ-L3-BS-STORAGE-001
+.. req:: REQ-L3-BS-STORAGE-FIELD-VALIDATION-001: Submission Field Validation
+   :id: REQ-L3-BS-STORAGE-FIELD-VALIDATION-001
    :priority: M
    :status: open
 
-   The backend shall expose a consent-compatible submission contract and shall
-   validate question text, video identity or timestamp, response text, and
-   privacy-policy version before acceptance.
+   The backend shall validate question text, video identity or timestamp,
+   response text, and privacy-policy version before acceptance.
 
-.. req:: REQ-L3-BS-STORAGE-002: Privacy-Preserving Persistence
-   :id: REQ-L3-BS-STORAGE-002
+.. req:: REQ-L3-BS-STORAGE-CONSENT-CHECK-001: Submission Consent Check
+   :id: REQ-L3-BS-STORAGE-CONSENT-CHECK-001
    :priority: M
    :status: open
 
-   The backend shall persist accepted submissions only as allowed by the
-   project privacy policy, avoid secrets and unnecessary personal data,
-   define retention and deletion behavior, and provide a testable storage
-   boundary.
+   The backend shall reject submissions that do not carry an accepted
+   consent state or supported privacy-policy version.
+
+.. req:: REQ-L3-BS-STORAGE-PRIVACY-PERSISTENCE-001: Privacy-Preserving Persistence
+   :id: REQ-L3-BS-STORAGE-PRIVACY-PERSISTENCE-001
+   :priority: M
+   :status: open
+
+   The backend shall persist accepted submissions using only fields allowed by
+   the project privacy policy.
+
+.. req:: REQ-L3-BS-STORAGE-RETENTION-001: Submission Retention
+   :id: REQ-L3-BS-STORAGE-RETENTION-001
+   :priority: M
+   :status: open
+
+   The backend shall apply a defined retention period to accepted submissions.
+
+.. req:: REQ-L3-BS-STORAGE-DELETION-001: Submission Deletion
+   :id: REQ-L3-BS-STORAGE-DELETION-001
+   :priority: M
+   :status: open
+
+   The backend shall provide a testable deletion path for accepted submissions.
 
 Gap Summary
 -----------

@@ -94,63 +94,6 @@ Implementations
 .. impl:: IMPL-shared-remoteLog
    :id: IMPL-shared-remoteLog
 
-.. impl:: IMPL-sidepanel-clearChatThread
-   :id: IMPL-sidepanel-clearChatThread
-
-.. impl:: IMPL-sidepanel-appendUserBubble
-   :id: IMPL-sidepanel-appendUserBubble
-
-.. impl:: IMPL-sidepanel-updateOrCreateAiBubble
-   :id: IMPL-sidepanel-updateOrCreateAiBubble
-
-.. impl:: IMPL-sidepanel-setYtIndicator
-   :id: IMPL-sidepanel-setYtIndicator
-
-.. impl:: IMPL-sidepanel-updateLookbackSetting
-   :id: IMPL-sidepanel-updateLookbackSetting
-
-.. impl:: IMPL-sidepanel-initializeLookbackSetting
-   :id: IMPL-sidepanel-initializeLookbackSetting
-
-.. impl:: IMPL-sidepanel-sendMessageWithAutoInject
-   :id: IMPL-sidepanel-sendMessageWithAutoInject
-
-.. impl:: IMPL-sidepanel-refreshContextBox
-   :id: IMPL-sidepanel-refreshContextBox
-
-.. impl:: IMPL-sidepanel-handleSettingsButtonClick
-   :id: IMPL-sidepanel-handleSettingsButtonClick
-
-.. impl:: IMPL-sidepanel-handleSettingsCloseButtonClick
-   :id: IMPL-sidepanel-handleSettingsCloseButtonClick
-
-.. impl:: IMPL-sidepanel-setShowContext
-   :id: IMPL-sidepanel-setShowContext
-
-.. impl:: IMPL-sidepanel-handleShowContextChange
-   :id: IMPL-sidepanel-handleShowContextChange
-
-.. impl:: IMPL-sidepanel-initializeAiPreferences
-   :id: IMPL-sidepanel-initializeAiPreferences
-
-.. impl:: IMPL-sidepanel-handleAiPreferencesChange
-   :id: IMPL-sidepanel-handleAiPreferencesChange
-
-.. impl:: IMPL-sidepanel-normalizeAiUrl
-   :id: IMPL-sidepanel-normalizeAiUrl
-
-.. impl:: IMPL-sidepanel-initializeAiUrl
-   :id: IMPL-sidepanel-initializeAiUrl
-
-.. impl:: IMPL-sidepanel-handleAiUrlChange
-   :id: IMPL-sidepanel-handleAiUrlChange
-
-.. impl:: IMPL-sidepanel-requestAiUrlPermission
-   :id: IMPL-sidepanel-requestAiUrlPermission
-
-.. impl:: IMPL-sidepanel-initializeCollapsiblePanels
-   :id: IMPL-sidepanel-initializeCollapsiblePanels
-
 .. impl:: IMPL-sidepanel-getApiProviderSettings
    :id: IMPL-sidepanel-getApiProviderSettings
 
@@ -166,26 +109,44 @@ Implementations
 .. impl:: IMPL-sidepanel-refreshAiIndicator
    :id: IMPL-sidepanel-refreshAiIndicator
 
-.. impl:: IMPL-sidepanel-getSpeechRecognitionConstructor
-   :id: IMPL-sidepanel-getSpeechRecognitionConstructor
+.. impl:: IMPL-sidepanel-askQuestion
+   :id: IMPL-sidepanel-askQuestion
 
-.. impl:: IMPL-sidepanel-setVoiceInputRecording
-   :id: IMPL-sidepanel-setVoiceInputRecording
+.. impl:: IMPL-sidepanel-sendFollowUp
+   :id: IMPL-sidepanel-sendFollowUp
 
-.. impl:: IMPL-sidepanel-appendVoiceTranscript
-   :id: IMPL-sidepanel-appendVoiceTranscript
+.. impl:: IMPL-sidepanel-handleQuickPromptClick
+   :id: IMPL-sidepanel-handleQuickPromptClick
 
-.. impl:: IMPL-sidepanel-speechRecognitionErrorMessage
-   :id: IMPL-sidepanel-speechRecognitionErrorMessage
+.. impl:: IMPL-sidepanel-handleFollowupKeydown
+   :id: IMPL-sidepanel-handleFollowupKeydown
 
-.. impl:: IMPL-sidepanel-startVoiceInput
-   :id: IMPL-sidepanel-startVoiceInput
+.. impl:: IMPL-sidepanel-handleQuestionKeydown
+   :id: IMPL-sidepanel-handleQuestionKeydown
 
-.. impl:: IMPL-sidepanel-stopVoiceInput
-   :id: IMPL-sidepanel-stopVoiceInput
+.. impl:: IMPL-sidepanel-returnToYouTube
+   :id: IMPL-sidepanel-returnToYouTube
 
-.. impl:: IMPL-sidepanel-handleVoiceInputClick
-   :id: IMPL-sidepanel-handleVoiceInputClick
+.. impl:: IMPL-sidepanel-clearChatThread
+   :id: IMPL-sidepanel-clearChatThread
+
+.. impl:: IMPL-sidepanel-appendUserBubble
+   :id: IMPL-sidepanel-appendUserBubble
+
+.. impl:: IMPL-sidepanel-updateOrCreateAiBubble
+   :id: IMPL-sidepanel-updateOrCreateAiBubble
+
+.. impl:: IMPL-sidepanel-buildContextualAiPrompt
+   :id: IMPL-sidepanel-buildContextualAiPrompt
+
+.. impl:: IMPL-sidepanel-loadRecommendations
+   :id: IMPL-sidepanel-loadRecommendations
+
+.. impl:: IMPL-sidepanel-waitForTabLoad
+   :id: IMPL-sidepanel-waitForTabLoad
+
+.. impl:: IMPL-sidepanel-openRecommendedVideo
+   :id: IMPL-sidepanel-openRecommendedVideo
 
 .. impl:: IMPL-sidepanel-normalizeRecommendationCatalog
    :id: IMPL-sidepanel-normalizeRecommendationCatalog
@@ -220,17 +181,83 @@ Implementations
 .. impl:: IMPL-sidepanel-renderRecommendations
    :id: IMPL-sidepanel-renderRecommendations
 
-.. impl:: IMPL-sidepanel-buildContextualAiPrompt
-   :id: IMPL-sidepanel-buildContextualAiPrompt
+.. impl:: IMPL-sidepanel-handleAiStatusMessage
+   :id: IMPL-sidepanel-handleAiStatusMessage
 
-.. impl:: IMPL-sidepanel-loadRecommendations
-   :id: IMPL-sidepanel-loadRecommendations
+.. impl:: IMPL-sidepanel-handleAiResultMessage
+   :id: IMPL-sidepanel-handleAiResultMessage
 
-.. impl:: IMPL-sidepanel-waitForTabLoad
-   :id: IMPL-sidepanel-waitForTabLoad
+.. impl:: IMPL-sidepanel-handleSidepanelRuntimeMessage
+   :id: IMPL-sidepanel-handleSidepanelRuntimeMessage
 
-.. impl:: IMPL-sidepanel-openRecommendedVideo
-   :id: IMPL-sidepanel-openRecommendedVideo
+.. impl:: IMPL-sidepanel-handleSettingsButtonClick
+   :id: IMPL-sidepanel-handleSettingsButtonClick
+
+.. impl:: IMPL-sidepanel-handleSettingsCloseButtonClick
+   :id: IMPL-sidepanel-handleSettingsCloseButtonClick
+
+.. impl:: IMPL-sidepanel-setShowContext
+   :id: IMPL-sidepanel-setShowContext
+
+.. impl:: IMPL-sidepanel-handleShowContextChange
+   :id: IMPL-sidepanel-handleShowContextChange
+
+.. impl:: IMPL-sidepanel-initializeAiPreferences
+   :id: IMPL-sidepanel-initializeAiPreferences
+
+.. impl:: IMPL-sidepanel-handleAiPreferencesChange
+   :id: IMPL-sidepanel-handleAiPreferencesChange
+
+.. impl:: IMPL-sidepanel-normalizeAiUrl
+   :id: IMPL-sidepanel-normalizeAiUrl
+
+.. impl:: IMPL-sidepanel-initializeAiUrl
+   :id: IMPL-sidepanel-initializeAiUrl
+
+.. impl:: IMPL-sidepanel-handleAiUrlChange
+   :id: IMPL-sidepanel-handleAiUrlChange
+
+.. impl:: IMPL-sidepanel-requestAiUrlPermission
+   :id: IMPL-sidepanel-requestAiUrlPermission
+
+.. impl:: IMPL-sidepanel-initializeCollapsiblePanels
+   :id: IMPL-sidepanel-initializeCollapsiblePanels
+
+.. impl:: IMPL-sidepanel-getSpeechRecognitionConstructor
+   :id: IMPL-sidepanel-getSpeechRecognitionConstructor
+
+.. impl:: IMPL-sidepanel-setVoiceInputRecording
+   :id: IMPL-sidepanel-setVoiceInputRecording
+
+.. impl:: IMPL-sidepanel-appendVoiceTranscript
+   :id: IMPL-sidepanel-appendVoiceTranscript
+
+.. impl:: IMPL-sidepanel-speechRecognitionErrorMessage
+   :id: IMPL-sidepanel-speechRecognitionErrorMessage
+
+.. impl:: IMPL-sidepanel-startVoiceInput
+   :id: IMPL-sidepanel-startVoiceInput
+
+.. impl:: IMPL-sidepanel-stopVoiceInput
+   :id: IMPL-sidepanel-stopVoiceInput
+
+.. impl:: IMPL-sidepanel-handleVoiceInputClick
+   :id: IMPL-sidepanel-handleVoiceInputClick
+
+.. impl:: IMPL-sidepanel-setYtIndicator
+   :id: IMPL-sidepanel-setYtIndicator
+
+.. impl:: IMPL-sidepanel-updateLookbackSetting
+   :id: IMPL-sidepanel-updateLookbackSetting
+
+.. impl:: IMPL-sidepanel-initializeLookbackSetting
+   :id: IMPL-sidepanel-initializeLookbackSetting
+
+.. impl:: IMPL-sidepanel-sendMessageWithAutoInject
+   :id: IMPL-sidepanel-sendMessageWithAutoInject
+
+.. impl:: IMPL-sidepanel-refreshContextBox
+   :id: IMPL-sidepanel-refreshContextBox
 
 .. impl:: IMPL-sidepanel-updateModeUI
    :id: IMPL-sidepanel-updateModeUI
@@ -264,33 +291,6 @@ Implementations
 
 .. impl:: IMPL-sidepanel-bindAiTab
    :id: IMPL-sidepanel-bindAiTab
-
-.. impl:: IMPL-sidepanel-askQuestion
-   :id: IMPL-sidepanel-askQuestion
-
-.. impl:: IMPL-sidepanel-sendFollowUp
-   :id: IMPL-sidepanel-sendFollowUp
-
-.. impl:: IMPL-sidepanel-handleQuickPromptClick
-   :id: IMPL-sidepanel-handleQuickPromptClick
-
-.. impl:: IMPL-sidepanel-handleFollowupKeydown
-   :id: IMPL-sidepanel-handleFollowupKeydown
-
-.. impl:: IMPL-sidepanel-handleQuestionKeydown
-   :id: IMPL-sidepanel-handleQuestionKeydown
-
-.. impl:: IMPL-sidepanel-returnToYouTube
-   :id: IMPL-sidepanel-returnToYouTube
-
-.. impl:: IMPL-sidepanel-handleAiStatusMessage
-   :id: IMPL-sidepanel-handleAiStatusMessage
-
-.. impl:: IMPL-sidepanel-handleAiResultMessage
-   :id: IMPL-sidepanel-handleAiResultMessage
-
-.. impl:: IMPL-sidepanel-handleSidepanelRuntimeMessage
-   :id: IMPL-sidepanel-handleSidepanelRuntimeMessage
 
 .. impl:: IMPL-build_docs-main
    :id: IMPL-build_docs-main

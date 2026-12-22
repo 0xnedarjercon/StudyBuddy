@@ -5,7 +5,7 @@ const test = require("node:test");
 const vm = require("node:vm");
 
 const sidepanelSource = fs.readFileSync(
-  path.join(__dirname, "../sidepanel/sidepanel.js"),
+  path.join(__dirname, "../sidepanel/sidepanel-prompt.js"),
   "utf8",
 );
 const promptBuilderSource = sidepanelSource.match(
@@ -51,7 +51,7 @@ test("initial_prompts_include_context_and_follow-ups_omit_unchanged_context", /*
     context: "Initial transcript.",
     question: "Give an example.",
   });
-  assert.equal(followUpPrompt, "Question: Give an example.");
+  assert.equal(followUpPrompt, "Give an example.");
   assert.doesNotMatch(followUpPrompt, /context|transcript/i);
 
   const changedContextPrompt = sandbox.buildContextualAiPrompt({
