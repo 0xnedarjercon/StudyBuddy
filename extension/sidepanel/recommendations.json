@@ -13,263 +13,474 @@
           "youtube_url": null,
           "children": [
             {
-              "id": "stanford-cme295-autumn-2026",
-              "title": "Stanford CME295 Transformers & LLMs | Autumn 2026",
-              "youtube_url": "https://youtube.com/playlist?list=PLakGfbKCei80&si=HF2tNywj7nXIQq8X",
+              "id": "beginner-broad",
+              "title": "Beginner & Broad Foundations",
               "parent_id": "ai",
+              "youtube_url": null,
+              "tags": [
+                "level:beginner",
+                "scope:broad"
+              ],
               "children": [
                 {
-                  "id": "114i2Kz-LZA",
-                  "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 1 - Transformers",
-                  "url": "https://www.youtube.com/watch?v=114i2Kz-LZA",
-                  "category": "Lecture",
-                  "description": "Stanford CME295 Transformers & LLMs (Autumn 2026) Lecture 1 on Transformers by Afshine Amidi and Shervine Amidi (Stanford Online). Covers tokenization, Word2Vec, RNN/LSTM, self-attention, Q/K/V, Transformer encoder and decoder, positional embeddings, residual connections, layer normalization, multi-head attention, and an end-to-end example.",
+                  "id": "mit-6-s191-intro-to-deep-learning",
+                  "title": "MIT 6.S191: Introduction to Deep Learning",
+                  "youtube_url": "https://youtube.com",
+                  "parent_id": "beginner-broad",
                   "tags": [
-                    "stanford",
-                    "cme295",
-                    "transformers",
-                    "llms",
-                    "autumn-2026",
-                    "tokenization",
-                    "word2vec",
-                    "rnn",
-                    "lstm",
-                    "self-attention",
-                    "encoder-decoder"
+                    "level:beginner",
+                    "scope:broad",
+                    "mit",
+                    "deep-learning"
                   ],
-                  "playlist_ids": [
-                    "stanford-cme295-autumn-2026"
+                  "children": [
+                    {
+                      "id": "II4giR4vOOo",
+                      "title": "MIT Introduction to Deep Learning 6.S191: Lecture 1 *New 2026 Edition* Foundations of Deep Learning",
+                      "url": "https://youtube.com",
+                      "category": "Lecture",
+                      "description": "Fast-paced, accessible overview of deep learning fundamentals, perceptrons, backpropagation, and neural network training.",
+                      "tags": [
+                        "level:beginner",
+                        "scope:broad",
+                        "mit",
+                        "6-s191",
+                        "foundations",
+                        "neural-networks"
+                      ],
+                      "playlist_ids": [
+                        "mit-6-s191-intro-to-deep-learning"
+                      ]
+                    }
                   ]
                 },
                 {
-                  "id": "GaIeu3npx04",
-                  "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 2 - Large Language Models",
-                  "url": "https://www.youtube.com/watch?v=GaIeu3npx04",
-                  "category": "Lecture",
-                  "description": "Stanford CME295 Transformers & LLMs (Autumn 2026) Lecture 2 on Large Language Models by Afshine Amidi and Shervine Amidi (Stanford Online). Covers BERT and encoder-only models, GPT and decoder-only models, scaling laws, mixture of experts (MoE), rotary position embeddings (RoPE), sliding window attention (SWA), group query attention (GQA), RMSNorm, decoding strategies, prompting, context rot, and chain of thought (CoT).",
+                  "id": "karpathy-neural-networks-zero-to-hero",
+                  "title": "Andrej Karpathy: Neural Networks: Zero to Hero",
+                  "youtube_url": "https://youtube.com",
+                  "parent_id": "beginner-broad",
                   "tags": [
-                    "stanford",
-                    "cme295",
-                    "transformers",
-                    "llms",
-                    "autumn-2026",
-                    "bert",
-                    "gpt",
-                    "scaling-laws",
-                    "moe",
-                    "rope",
-                    "swa",
-                    "gqa",
-                    "rmsnorm",
-                    "chain-of-thought"
+                    "level:beginner",
+                    "scope:broad",
+                    "karpathy",
+                    "from-scratch"
                   ],
-                  "playlist_ids": [
-                    "stanford-cme295-autumn-2026"
+                  "children": [
+                    {
+                      "id": "VMj-3S1tku0",
+                      "title": "The spelled-out intro to neural networks and backpropagation: building micrograd",
+                      "url": "https://youtube.com",
+                      "category": "Lecture",
+                      "description": "Code-first introduction building an autograd engine and neural networks from scratch in Python.",
+                      "tags": [
+                        "level:beginner",
+                        "scope:broad",
+                        "andrej-karpathy",
+                        "micrograd",
+                        "backpropagation"
+                      ],
+                      "playlist_ids": [
+                        "karpathy-neural-networks-zero-to-hero"
+                      ]
+                    }
                   ]
                 },
                 {
-                  "id": "S3bCDcJhz4s",
-                  "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 3 - LLM training",
-                  "url": "https://www.youtube.com/watch?v=S3bCDcJhz4s",
-                  "category": "Lecture",
-                  "description": "Stanford CME295 Transformers & LLMs (Autumn 2026) Lecture 3 on LLM Training by Afshine Amidi and Shervine Amidi (Stanford Online). Covers pretraining, cross-entropy loss, data mixtures, midtraining, long context training, supervised fine-tuning (SFT), LoRA, preference tuning, Bradley-Terry formulation, RLHF, DPO, reasoning, GRPO, and on-policy distillation (OPD).",
+                  "id": "cohere-llm-university",
+                  "title": "Cohere: LLM University",
+                  "youtube_url": "https://www.youtube.com/playlist?list=PLLalUvky4CLIpL4PkbTyf9DeXxJaZzEgU",
+                  "parent_id": "beginner-broad",
                   "tags": [
-                    "stanford",
-                    "cme295",
-                    "transformers",
-                    "llms",
-                    "autumn-2026",
-                    "pretraining",
-                    "sft",
-                    "lora",
-                    "rlhf",
-                    "dpo",
-                    "grpo",
-                    "reasoning",
-                    "distillation"
+                    "level:beginner",
+                    "scope:broad",
+                    "nlp",
+                    "llms"
                   ],
-                  "playlist_ids": [
-                    "stanford-cme295-autumn-2026"
+                  "children": [
+                    {
+                      "id": "llmu-transformers",
+                      "title": "What are Transformer Models and How do they Work? | LLM University",
+                      "url": "https://www.youtube.com/playlist?list=PLLalUvky4CLIpL4PkbTyf9DeXxJaZzEgU",
+                      "category": "Lecture",
+                      "description": "Visual, intuition-first introduction to embeddings, semantic similarity, attention, and Transformer models without heavy math prerequisites.",
+                      "tags": [
+                        "level:beginner",
+                        "scope:broad",
+                        "cohere",
+                        "transformers",
+                        "embeddings"
+                      ],
+                      "playlist_ids": [
+                        "cohere-llm-university"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "intermediate-core",
+              "title": "Intermediate & Core Architectures",
+              "parent_id": "ai",
+              "youtube_url": null,
+              "tags": [
+                "level:intermediate",
+                "scope:core"
+              ],
+              "children": [
+                {
+                  "id": "stanford-cs229-spring-2026",
+                  "title": "Stanford CS229: Machine Learning | Spring 2026",
+                  "youtube_url": "https://youtube.com",
+                  "parent_id": "intermediate-core",
+                  "tags": [
+                    "level:intermediate",
+                    "scope:broad",
+                    "stanford",
+                    "machine-learning"
+                  ],
+                  "children": [
+                    {
+                      "id": "DATnpGoGhM8",
+                      "title": "Stanford CS229 Machine Learning | Spring 2026 | Lecture 1: Introduction",
+                      "url": "https://youtube.com",
+                      "category": "Lecture",
+                      "description": "Mathematical foundation in supervised learning, unsupervised learning, optimization, and statistical pattern recognition.",
+                      "tags": [
+                        "level:intermediate",
+                        "scope:broad",
+                        "stanford",
+                        "cs229",
+                        "supervised-learning",
+                        "optimization"
+                      ],
+                      "playlist_ids": [
+                        "stanford-cs229-spring-2026"
+                      ]
+                    }
                   ]
                 },
                 {
-                  "id": "3Vaj0Oka_t4",
-                  "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 4 - Reinforcement Learning with LLMs",
-                  "url": "https://www.youtube.com/watch?v=3Vaj0Oka_t4",
-                  "category": "Lecture",
-                  "description": "Stanford CME295 Transformers & LLMs (Autumn 2026) Lecture 4 on Reinforcement Learning with LLMs by Afshine Amidi and Shervine Amidi (Stanford Online). Covers RL setup, reward design, policy gradient, derivation of the gradient, REINFORCE, importance sampling ratio, challenges of policy gradients, Proximal Policy Optimization (PPO), value function and advantage, policy ratio, ratio clipping, KL penalty, connection with DPO, Group Relative Policy Optimization (GRPO), comparison of GRPO and PPO, limitations of GRPO, DAPO, Dr. GRPO, On-Policy Distillation (OPD), and Self (OPSD) and Multi-Teacher (OPD) variants.",
+                  "id": "cmu-11-785-intro-to-deep-learning-fall-2026",
+                  "title": "CMU 11-785: Introduction to Deep Learning (Fall 2026)",
+                  "youtube_url": "https://youtube.com",
+                  "parent_id": "intermediate-core",
                   "tags": [
+                    "level:intermediate",
+                    "scope:broad",
+                    "cmu",
+                    "deep-learning"
+                  ],
+                  "children": [
+                    {
+                      "id": "40Ql7hdaJfU",
+                      "title": "CMU Introduction To Deep Learning 11-785, Fall 2026: Lecture 1",
+                      "url": "https://youtube.com",
+                      "category": "Lecture",
+                      "description": "Comprehensive graduate-level deep learning curriculum spanning MLPs, CNNs, sequence models, and attention across vision, speech, and language.",
+                      "tags": [
+                        "level:intermediate",
+                        "scope:broad",
+                        "cmu",
+                        "11-785",
+                        "neural-networks"
+                      ],
+                      "playlist_ids": [
+                        "cmu-11-785-intro-to-deep-learning-fall-2026"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "stanford-cs224n-spring-2024",
+                  "title": "Stanford CS224N: NLP with Deep Learning",
+                  "youtube_url": "https://youtube.com",
+                  "parent_id": "intermediate-core",
+                  "tags": [
+                    "level:intermediate",
+                    "scope:specialized",
                     "stanford",
-                    "cme295",
+                    "nlp"
+                  ],
+                  "children": [
+                    {
+                      "id": "DzpHeXVSC5I",
+                      "title": "Stanford CS224N: NLP with Deep Learning | Lecture 1 - Intro and Word Vectors",
+                      "url": "https://youtube.com",
+                      "category": "Lecture",
+                      "description": "Core NLP sequence covering word embeddings, RNNs, Transformers, pretraining, and prompting.",
+                      "tags": [
+                        "level:intermediate",
+                        "scope:specialized",
+                        "stanford",
+                        "cs224n",
+                        "nlp",
+                        "word-vectors"
+                      ],
+                      "playlist_ids": [
+                        "stanford-cs224n-spring-2024"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "stanford-cs231n-computer-vision",
+                  "title": "Stanford CS231N: Deep Learning for Computer Vision",
+                  "youtube_url": "https://www.youtube.com/playlist?list=PLf7L7Kg8_FNxHATtLwDceyh72QQL9pvpQ",
+                  "parent_id": "intermediate-core",
+                  "tags": [
+                    "level:intermediate",
+                    "scope:specialized",
+                    "stanford",
+                    "computer-vision"
+                  ],
+                  "children": [
+                    {
+                      "id": "2fq9wYslV0A",
+                      "title": "Stanford CS231N Deep Learning for Computer Vision | Lecture 1: Introduction",
+                      "url": "https://www.youtube.com/watch?v=2fq9wYslV0A",
+                      "category": "Lecture",
+                      "description": "Covers convolutional architectures, visual recognition, object detection, segmentation, and vision transformers.",
+                      "tags": [
+                        "level:intermediate",
+                        "scope:specialized",
+                        "stanford",
+                        "cs231n",
+                        "cnn",
+                        "computer-vision"
+                      ],
+                      "playlist_ids": [
+                        "stanford-cs231n-computer-vision"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "stanford-cme295-autumn-2026",
+                  "title": "Stanford CME295: Transformers & LLMs | Autumn 2026",
+                  "youtube_url": "youtube.com",
+                  "parent_id": "intermediate-core",
+                  "tags": [
+                    "level:intermediate",
+                    "scope:specialized",
+                    "stanford",
                     "transformers",
-                    "llms",
-                    "autumn-2026",
+                    "llms"
+                  ],
+                  "children": [
+                    {
+                      "id": "114i2Kz-LZA",
+                      "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 1 - Transformers",
+                      "url": "youtube.com",
+                      "category": "Lecture",
+                      "description": "Covers tokenization, Word2Vec, RNN/LSTM, self-attention, Q/K/V, Transformer encoder and decoder, and positional embeddings.",
+                      "tags": [
+                        "level:intermediate",
+                        "scope:specialized",
+                        "stanford",
+                        "cme295",
+                        "transformers",
+                        "self-attention"
+                      ],
+                      "playlist_ids": [
+                        "stanford-cme295-autumn-2026"
+                      ]
+                    },
+                    {
+                      "id": "GaIeu3npx04",
+                      "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 2 - Large Language Models",
+                      "url": "youtube.com",
+                      "category": "Lecture",
+                      "description": "Covers BERT vs. GPT architectures, scaling laws, Mixture of Experts (MoE), RoPE, GQA, RMSNorm, decoding, and Chain of Thought.",
+                      "tags": [
+                        "level:intermediate",
+                        "scope:specialized",
+                        "stanford",
+                        "cme295",
+                        "moe",
+                        "rope",
+                        "gqa"
+                      ],
+                      "playlist_ids": [
+                        "stanford-cme295-autumn-2026"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "ucl-deepmind-reinforcement-learning",
+                  "title": "DeepMind x UCL: Reinforcement Learning (David Silver)",
+                  "youtube_url": "https://www.youtube.com/playlist?list=PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ",
+                  "parent_id": "intermediate-core",
+                  "tags": [
+                    "level:intermediate",
+                    "scope:specialized",
+                    "ucl",
+                    "deepmind",
+                    "reinforcement-learning"
+                  ],
+                  "children": [
+                    {
+                      "id": "david-silver-rl-1",
+                      "title": "Lecture 1: Introduction to Reinforcement Learning (David Silver)",
+                      "url": "https://www.youtube.com/playlist?list=PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ",
+                      "category": "Lecture",
+                      "description": "Foundational RL sequence covering Markov Decision Processes, dynamic programming, model-free control, value approximation, and policy gradients.",
+                      "tags": [
+                        "level:intermediate",
+                        "scope:specialized",
+                        "reinforcement-learning",
+                        "mdp",
+                        "policy-gradient"
+                      ],
+                      "playlist_ids": [
+                        "ucl-deepmind-reinforcement-learning"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "expert-specialized",
+              "title": "Expert & Specialized Systems",
+              "parent_id": "ai",
+              "youtube_url": null,
+              "tags": [
+                "level:expert",
+                "scope:specialized"
+              ],
+              "children": [
+                {
+                  "id": "stanford-cs336-spring-2026",
+                  "title": "Stanford CS336: Language Modeling from Scratch | Spring 2026",
+                  "youtube_url": "youtube.com",
+                  "parent_id": "expert-specialized",
+                  "tags": [
+                    "level:expert",
+                    "scope:specialized",
+                    "stanford",
+                    "systems",
+                    "pretraining"
+                  ],
+                  "children": [
+                    {
+                      "id": "lVynu4bo1rY",
+                      "title": "Stanford CS336 Language Modeling from Scratch | Spring 2026 | Lecture 1: Overview, Tokenization",
+                      "url": "youtube.com",
+                      "category": "Lecture",
+                      "description": "Deep systems course on building, scaling, and training frontier-style language models end-to-end from raw data to GPU kernels.",
+                      "tags": [
+                        "level:expert",
+                        "scope:specialized",
+                        "stanford",
+                        "cs336",
+                        "language-modeling",
+                        "systems"
+                      ],
+                      "playlist_ids": [
+                        "stanford-cs336-spring-2026"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "cmu-11-768-ai-agents-fall-2026",
+                  "title": "CMU 11-768: AI Agents | Fall 2026",
+                  "youtube_url": "youtube.com",
+                  "parent_id": "expert-specialized",
+                  "tags": [
+                    "level:expert",
+                    "scope:specialized",
+                    "cmu",
+                    "agents",
+                    "tool-use"
+                  ],
+                  "children": [
+                    {
+                      "id": "w05Mk2tjl_U",
+                      "title": "CMU AI Agents (Fall 2026) | Lecture 1: What Are Agents? And How Do They Work?",
+                      "url": "youtube.com",
+                      "category": "Lecture",
+                      "description": "Graduate course on agentic loops, tool-use training, harness engineering, and systems stacks for autonomous coding and web agents.",
+                      "tags": [
+                        "level:expert",
+                        "scope:specialized",
+                        "cmu",
+                        "11-768",
+                        "ai-agents",
+                        "harness-engineering"
+                      ],
+                      "playlist_ids": [
+                        "cmu-11-768-ai-agents-fall-2026"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "cmu-llm-inference",
+                  "title": "CMU: LLM Inference & Systems Optimization",
+                  "youtube_url": "https://www.youtube.com/watch?v=F-mduXzNcRQ",
+                  "parent_id": "expert-specialized",
+                  "tags": [
+                    "level:expert",
+                    "scope:specialized",
+                    "cmu",
+                    "inference",
+                    "systems"
+                  ],
+                  "children": [
+                    {
+                      "id": "F-mduXzNcRQ",
+                      "title": "CMU LLM Inference (1): Introduction to Language Model Inference",
+                      "url": "https://www.youtube.com/watch?v=F-mduXzNcRQ",
+                      "category": "Lecture",
+                      "description": "Specialized university lectures focusing on LLM inference mechanics, KV-cache memory constraints, quantization, and serving optimization.",
+                      "tags": [
+                        "level:expert",
+                        "scope:specialized",
+                        "cmu",
+                        "llm-inference",
+                        "kv-cache",
+                        "serving"
+                      ],
+                      "playlist_ids": [
+                        "cmu-llm-inference"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "princeton-ece524-rl",
+                  "title": "Princeton ECE524: Foundations of Reinforcement Learning",
+                  "youtube_url": "https://www.youtube.com/watch?v=QwTBtKWmA0M",
+                  "parent_id": "expert-specialized",
+                  "tags": [
+                    "level:expert",
+                    "scope:specialized",
+                    "princeton",
                     "reinforcement-learning",
-                    "policy-gradient",
-                    "reinforce",
-                    "importance-sampling",
-                    "ppo",
-                    "advantage",
-                    "kl-penalty",
-                    "dpo",
-                    "grpo",
-                    "dapo",
-                    "dr-grpo",
-                    "on-policy-distillation",
-                    "opsd"
+                    "theory"
                   ],
-                  "playlist_ids": [
-                    "stanford-cme295-autumn-2026"
-                  ]
-                },
-                {
-                  "id": "25KIyaeI_Fg",
-                  "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 5 -  LLM Systems",
-                  "url": "https://www.youtube.com/watch?v=25KIyaeI_Fg",
-                  "category": "Lecture",
-                  "description": "Stanford CME295 Transformers & LLMs (Autumn 2026) Lecture 5 on LLM Systems by Afshine Amidi and Shervine Amidi (Stanford Online). Covers Flash Attention, distributed training, data parallelism (DP), Zero Redundancy Optimizer (ZeRO), tensor parallelism (TP), pipeline parallelism (PP), context parallelism (CP), expert parallelism (EP), inference optimizations, KV caching, paged attention, grouped-query attention (GQA), multi-head latent attention (MLA), speculative decoding, and multi-token prediction (MTP).",
-                  "tags": [
-                    "stanford",
-                    "cme295",
-                    "transformers",
-                    "llms",
-                    "autumn-2026",
-                    "llm-systems",
-                    "flash-attention",
-                    "distributed-training",
-                    "data-parallelism",
-                    "zero",
-                    "tensor-parallelism",
-                    "pipeline-parallelism",
-                    "context-parallelism",
-                    "expert-parallelism",
-                    "inference-optimizations",
-                    "kv-caching",
-                    "paged-attention",
-                    "gqa",
-                    "mla",
-                    "speculative-decoding",
-                    "multi-token-prediction"
-                  ],
-                  "playlist_ids": [
-                    "stanford-cme295-autumn-2026"
-                  ]
-                },
-                {
-                  "id": "nU2a2lm6vDE",
-                  "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 6 - AI Agents",
-                  "url": "https://www.youtube.com/watch?v=nU2a2lm6vDE",
-                  "category": "Lecture",
-                  "description": "Stanford CME295 Transformers & LLMs (Autumn 2026) Lecture 6 on AI Agents by Afshine Amidi and Shervine Amidi (Stanford Online). Covers retrieval-augmented generation (RAG), candidate retrieval (bi-encoder, cross-encoder, BM25), re-ranking, retrieval evaluation (NDCG, MRR, precision, recall), tool calling, tool selection, Model Context Protocol (MCP), harness engineering, Reason + Act (ReAct), context compaction, memory, and coding agents.",
-                  "tags": [
-                    "stanford",
-                    "cme295",
-                    "transformers",
-                    "llms",
-                    "autumn-2026",
-                    "ai-agents",
-                    "rag",
-                    "bi-encoder",
-                    "cross-encoder",
-                    "bm25",
-                    "re-ranking",
-                    "ndcg",
-                    "mrr",
-                    "tool-calling",
-                    "tool-selection",
-                    "mcp",
-                    "harness-engineering",
-                    "react",
-                    "context-compaction",
-                    "memory",
-                    "coding-agents"
-                  ],
-                  "playlist_ids": [
-                    "stanford-cme295-autumn-2026"
-                  ]
-                },
-                {
-                  "id": "uoSynlTDyMs",
-                  "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 7 - LLM Evaluation",
-                  "url": "https://www.youtube.com/watch?v=uoSynlTDyMs",
-                  "category": "Lecture",
-                  "description": "Stanford CME295 Transformers & LLMs (Autumn 2026) Lecture 7 on LLM Evaluation by Afshine Amidi and Shervine Amidi (Stanford Online). Covers human ratings, Cohen's kappa, rule-based metrics, Pass@k, BLEU, METEOR, ROUGE, LLM-as-a-Judge, prompt hillclimbing, structured outputs, position, verbosity, and self-enhancement bias, agent evaluation, benchmarks with Artificial Analysis, benchmaxxing, Pareto frontier, and best practices.",
-                  "tags": [
-                    "stanford",
-                    "cme295",
-                    "transformers",
-                    "llms",
-                    "autumn-2026",
-                    "llm-evaluation",
-                    "human-ratings",
-                    "cohens-kappa",
-                    "rule-based-metrics",
-                    "pass-at-k",
-                    "bleu",
-                    "meteor",
-                    "rouge",
-                    "llm-as-a-judge",
-                    "prompt-hillclimbing",
-                    "structured-outputs",
-                    "position-bias",
-                    "verbosity-bias",
-                    "self-enhancement-bias",
-                    "agent-evaluation",
-                    "artificial-analysis",
-                    "benchmaxxing",
-                    "pareto-frontier"
-                  ],
-                  "playlist_ids": [
-                    "stanford-cme295-autumn-2026"
-                  ]
-                },
-                {
-                  "id": "rkByitBwAQo",
-                  "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 8 - Diffusion LLMs",
-                  "url": "https://www.youtube.com/watch?v=rkByitBwAQo",
-                  "category": "Lecture",
-                  "description": "Stanford CME295 Transformers & LLMs (Autumn 2026) Lecture 8 on Diffusion LLMs by Afshine Amidi and Shervine Amidi (Stanford Online). Covers limitations of the autoregressive paradigm, motivation behind diffusion, continuous diffusion, discrete diffusion, masking, objective of masked diffusion, derivation of ELBO, loss derivation, training, inference, remasking, inference speed, and training signal.",
-                  "tags": [
-                    "stanford",
-                    "cme295",
-                    "transformers",
-                    "llms",
-                    "autumn-2026",
-                    "diffusion-llms",
-                    "autoregressive",
-                    "continuous-diffusion",
-                    "discrete-diffusion",
-                    "masking",
-                    "masked-diffusion",
-                    "elbo",
-                    "loss-derivation",
-                    "remasking",
-                    "inference-speed"
-                  ],
-                  "playlist_ids": [
-                    "stanford-cme295-autumn-2026"
-                  ]
-                },
-                {
-                  "id": "gx4J9WvG1cY",
-                  "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 9 - Trending Topics",
-                  "url": "https://www.youtube.com/watch?v=gx4J9WvG1cY",
-                  "category": "Lecture",
-                  "description": "Stanford CME295 Transformers & LLMs (Autumn 2026) Lecture 9 on Trending Topics by Afshine Amidi and Shervine Amidi (Stanford Online). Covers a recap of transformers, large language models, LLM training, reinforcement learning with LLMs, LLM systems, AI agents, LLM evaluation, and diffusion LLMs, plus multimodality, Jev and decision models, looped transformers, other research directions, and closing thoughts.",
-                  "tags": [
-                    "stanford",
-                    "cme295",
-                    "transformers",
-                    "llms",
-                    "autumn-2026",
-                    "trending-topics",
-                    "multimodality",
-                    "jev",
-                    "decision-models",
-                    "looped-transformers"
-                  ],
-                  "playlist_ids": [
-                    "stanford-cme295-autumn-2026"
+                  "children": [
+                    {
+                      "id": "QwTBtKWmA0M",
+                      "title": "Lecture 1: Foundations of Reinforcement Learning (Princeton ECE524)",
+                      "url": "https://www.youtube.com/watch?v=QwTBtKWmA0M",
+                      "category": "Lecture",
+                      "description": "Theoretical and mathematical treatment of sample complexity, exploration bounds, and modern RL algorithms.",
+                      "tags": [
+                        "level:expert",
+                        "scope:specialized",
+                        "princeton",
+                        "ece524",
+                        "reinforcement-learning",
+                        "theory"
+                      ],
+                      "playlist_ids": [
+                        "princeton-ece524-rl"
+                      ]
+                    }
                   ]
                 }
               ]
