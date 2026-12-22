@@ -36,7 +36,6 @@ async function runApiChat(
   modelName,
   userPrompt,
   isNewTopic,
-  isQuizRequest = false,
 ) {
   const provider = API_PROVIDER_CONFIG[providerId];
   if (!provider) {
@@ -80,7 +79,6 @@ async function runApiChat(
             apiKey,
             model,
             messages,
-            isQuizRequest,
           )
         : provider.format === "anthropic"
           ? await requestAnthropic(apiKey, model, messages)
@@ -94,7 +92,6 @@ async function runApiChat(
       header: `Answer from ${model}:`,
       answer: finalOutput,
       isFinal: true,
-      quiz: isQuizRequest,
     });
   } catch (error) {
     chrome.runtime.sendMessage({
@@ -113,7 +110,6 @@ async function requestOpenAiCompatible(
   apiKey,
   model,
   messages,
-  isQuizRequest,
 ) {
   const res = await fetch(provider.endpoint, {
     method: "POST",
@@ -159,7 +155,6 @@ async function requestOpenAiCompatible(
             header: `Streaming from ${model}...`,
             answer: fullAnswer,
             isFinal: false,
-            quiz: isQuizRequest,
           });
         }
       } catch {

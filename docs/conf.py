@@ -134,7 +134,6 @@ exclude_patterns = [
     "agent.md",
     "build_docs.py",
     "requirements-docs.txt",
-    "quiz.txt",
 ]
 
 html_theme = "furo"

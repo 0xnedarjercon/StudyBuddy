@@ -177,7 +177,7 @@ async def receive_log(request: Request):
     return {"ok": True}
 
 # In-memory store (replace with PostgreSQL / SQLite / vector DB in production)
-VIDEO_DB = {}  # { video_id: { "transcript": [], "slides": "", "faqs": [], "quiz": "" } }
+VIDEO_DB = {}  # { video_id: { "transcript": [], "slides": "", "faqs": [] } }
 
 # def get_video_record(video_id: str):
 #     """
@@ -189,13 +189,7 @@ VIDEO_DB = {}  # { video_id: { "transcript": [], "slides": "", "faqs": [], "quiz
 #             "transcript": [],
 #             "slides": "",
 #             "faqs": [],
-#             "quiz": "",
-#             "quiz_chapter": "",
 #         }
-#     else:
-#         record = VIDEO_DB[video_id]
-#         record.setdefault("quiz", "")
-#         record.setdefault("quiz_chapter", "")
 #     return VIDEO_DB[video_id]
 
 class SyncPayload(BaseModel):
@@ -208,10 +202,6 @@ class ChatPayload(BaseModel):
     question: str
     save_as_faq: bool = False
 
-class QuizPayload(BaseModel):
-    youtube_url: str
-    chapter: str = ""
-    context: str = ""
 
 class Recommendation(BaseModel):
     id: str
@@ -689,48 +679,6 @@ def update_recommendations(
 #     if parsed.hostname in {"youtu.be"}:
 #         return parsed.path.strip("/")
 #     return parse_qs(parsed.query).get("v", [""])[0]
-
-# @app.post("/api/quiz")
-# def generate_quiz(payload: QuizPayload):
-#     """
-#     implements:REQ-SB-GEN-001
-#     """
-#     video_id = get_video_id(payload.youtube_url) or uuid.uuid4().hex[:12]
-#     record = get_video_record(video_id)
-
-#     if record["quiz"] and record["quiz_chapter"] == payload.chapter:
-#         return {
-#             "quiz_tsv": record["quiz"],
-#             "video_id": video_id,
-#             "cached": True,
-#         }
-#     if True:
-#         with open("./quiz.txt", 'r')as f:
-#                   quiz_tsv = f.read()
-#     else:
-#         prompt = f"""Create 8 multiple-choice study questions.
-#     YouTube URL: {payload.youtube_url}
-#     Chapter: {payload.chapter or "No chapter detected"}
-#     Context: {payload.context or "No transcript context available"}
-
-#     Output only TSV. One question per line.
-#     Exactly 7 tab-separated fields:
-#     question<TAB>A<TAB>B<TAB>C<TAB>D<TAB>correct-letter<TAB>brief-explanation
-#     Do not include a header, Markdown, numbering, or extra text."""
-
-#         completion = get_openai_client().chat.completions.create(
-#             model="gpt-4o-mini",
-#             messages=[{"role": "user", "content": prompt}],
-#         )
-#         quiz_tsv = completion.choices[0].message.content or ""
-#         record["quiz"] = quiz_tsv
-#         record["quiz_chapter"] = payload.chapter
-
-#     return {
-#         "quiz_tsv": quiz_tsv,
-#         "video_id": video_id,
-#         "cached": False,
-#     }
 
 # @app.post("/api/chat")
 # def chat_with_context(payload: ChatPayload):

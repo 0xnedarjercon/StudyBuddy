@@ -8,7 +8,6 @@ async function runOllamaChat(
   userPrompt,
   isNewTopic,
   enableThinking,
-  isQuizRequest = false,
 ) {
   const ollamaUrl = ["http://localhost", "11434/api/chat"].join(":");
   const model = modelName || "qwen3.5:4b";
@@ -99,7 +98,6 @@ async function runOllamaChat(
               thinking: enableThinking ? fullThinking : "",
               answer: fullAnswer,
               isFinal: false,
-              quiz: isQuizRequest,
             });
           }
         } catch {}
@@ -119,7 +117,6 @@ async function runOllamaChat(
       thinking: enableThinking ? fullThinking : "",
       answer: finalOutput,
       isFinal: true,
-      quiz: isQuizRequest,
     });
   } catch (err) {
     chrome.runtime.sendMessage({

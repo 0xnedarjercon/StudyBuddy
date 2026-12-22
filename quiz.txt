@@ -1,3 +1,0 @@
-What does CSS stand for?	Cascading Style Sheets	Creative Style Syntax	Computer Styled Sections	Colorful Site Styling	A	Styles define how HTML elements are displayed.
-Which HTTP method is commonly used to retrieve data?	POST	GET	PUT	DELETE	B	GET requests data from a server.
-What is HTML used for?	Styling pages	Defining page structure	Running databases	Managing networks	B	HTML provides the structure of web pages.

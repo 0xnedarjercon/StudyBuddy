@@ -70,7 +70,6 @@ function dispatchAiPrompt(msg) {
       msg.prompt,
       isNewTopic,
       Boolean(msg.enableThinking),
-      Boolean(msg.quiz),
     );
   } else if (msg.mode === "api") {
     runApiChat(
@@ -79,7 +78,6 @@ function dispatchAiPrompt(msg) {
       msg.model,
       msg.prompt,
       isNewTopic,
-      Boolean(msg.quiz),
     );
   } else if (msg.mode === "tab") {
     sendToBoundBrowserTab(msg.prompt);

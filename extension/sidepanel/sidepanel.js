@@ -40,13 +40,6 @@ const followupVoiceControls = {
 };
 const statusEl = document.getElementById("status");
 const backToYoutubeBtn = document.getElementById("back-to-youtube-btn");
-// const startQuizBtn = document.getElementById("start-quiz-btn");
-const quizSection = document.getElementById("quiz-section");
-const quizProgress = document.getElementById("quiz-progress");
-const quizQuestion = document.getElementById("quiz-question");
-const quizOptions = document.getElementById("quiz-options");
-const quizFeedback = document.getElementById("quiz-feedback");
-const quizNextBtn = document.getElementById("quiz-next-btn");
 const playlistBackButton = document.getElementById("playlist-back");
 const playlistBreadcrumb = document.getElementById("playlist-breadcrumb");
 const recommendationSearchInput = document.getElementById(
@@ -73,11 +66,6 @@ const aiUrlInput = document.getElementById("ai-url");
 const aiUrlStatus = document.getElementById("ai-url-status");
 const DEFAULT_AI_URL = "https://www.google.com/search?udm=50";
 
-let quizQuestions = [];
-let quizIndex = 0;
-let quizScore = 0;
-let quizAnswered = false;
-let quizRequestPending = false;
 let recommendations = [];
 let recommendationPlaylists = [];
 let selectedPlaylistId = null;
@@ -1343,8 +1331,6 @@ function updateModeUI(mode) {
     ? "none"
     : "";
   backToYoutubeBtn.textContent = tabMode ? "Back to YouTube" : "Resume YouTube";
-  // startQuizBtn.style.display = "block";
-  if (tabMode) quizSection.style.display = "none";
   refreshAiIndicator();
 }
 
@@ -1895,231 +1881,6 @@ async function askQuestion() {
 document.getElementById("ask-btn").addEventListener("click", askQuestion);
 
 /**
- * implements:REQ-SB-GEN-001
- */
-// function parseQuizText(text) {
-//   const cleaned = text
-//     .replace(/```(?:text|tsv|csv)?/gi, "")
-//     .replace(/```/g, "")
-//     .trim();
-
-//   return cleaned
-//     .split(/\r?\n/)
-//     .map(
-//       /**
-//        * implements:REQ-SB-GEN-001
-//        */ (line) => line.trim(),
-//     )
-//     .filter(Boolean)
-//     .map(
-//       /**
-//        * implements:REQ-SB-GEN-001
-//        */ (line) => line.split("\t"),
-//     )
-//     .filter(
-//       /**
-//        * implements:REQ-SB-GEN-001
-//        */ (fields) => fields.length >= 6,
-//     )
-//     .map(
-//       /**
-//        * implements:REQ-SB-GEN-001
-//        */ (fields) => ({
-//         question: fields[0].replace(/^Q\d*[:.)\s-]*/i, "").trim(),
-//         options: fields.slice(1, 5).map(
-//           /**
-//            * implements:REQ-SB-GEN-001
-//            */ (option) => option.trim(),
-//         ),
-//         answer: fields[5]
-//           .trim()
-//           .toUpperCase()
-//           .replace(/[^A-D]/g, "")
-//           .slice(0, 1),
-//         explanation: fields[6]?.trim() || "",
-//       }),
-//     )
-//     .filter(
-//       /**
-//        * implements:REQ-SB-GEN-001
-//        */ (item) =>
-//         item.question &&
-//         item.options.length === 4 &&
-//         item.options.every(Boolean) &&
-//         /^[A-D]$/.test(item.answer),
-//     );
-// }
-
-/**
- * implements:REQ-SB-GEN-001
- */
-// function renderQuizQuestion() {
-//   quizAnswered = false;
-//   quizFeedback.textContent = "";
-//   quizNextBtn.style.display = "none";
-
-//   if (quizIndex >= quizQuestions.length) {
-//     quizProgress.textContent = `Quiz complete`;
-//     quizQuestion.textContent = `Score: ${quizScore} / ${quizQuestions.length}`;
-//     quizOptions.innerHTML =
-//       '<button id="quiz-restart-btn" class="secondary-btn">Start Another Quiz</button>';
-//     quizFeedback.textContent =
-//       quizScore === quizQuestions.length
-//         ? "Perfect score!"
-//         : "Review the explanations and try again.";
-//     document
-//       .getElementById("quiz-restart-btn")
-//       .addEventListener("click", startQuiz);
-//     return;
-//   }
-
-//   const item = quizQuestions[quizIndex];
-//   quizProgress.textContent = `Question ${quizIndex + 1} of ${quizQuestions.length}`;
-//   quizQuestion.textContent = item.question;
-//   quizOptions.innerHTML = "";
-
-//   item.options.forEach(
-//     /**
-//      * implements:REQ-SB-GEN-001
-//      */ (option, optionIndex) => {
-//       const letter = String.fromCharCode(65 + optionIndex);
-//       const label = document.createElement("label");
-//       label.className = "quiz-option";
-//       label.innerHTML = `<input type="radio" name="quiz-answer" value="${letter}" /><span><strong>${letter})</strong> ${option}</span>`;
-//       label.querySelector("input").addEventListener(
-//         "change",
-//         /**
-//          * implements:REQ-SB-GEN-001
-//          */ () => {
-//           if (quizAnswered) return;
-//           quizAnswered = true;
-//           const correct = letter === item.answer;
-//           if (correct) quizScore++;
-
-//           quizOptions.querySelectorAll(".quiz-option").forEach(
-//             /**
-//              * implements:REQ-SB-GEN-001
-//              */ (optionLabel) => {
-//               const radio = optionLabel.querySelector("input");
-//               if (radio.value === item.answer)
-//                 optionLabel.classList.add("correct");
-//               if (radio.checked && !correct)
-//                 optionLabel.classList.add("incorrect");
-//               radio.disabled = true;
-//             },
-//           );
-
-//           quizFeedback.textContent = `${correct ? "Correct." : `Incorrect. The answer is ${item.answer}.`}${item.explanation ? ` ${item.explanation}` : ""}`;
-//           quizNextBtn.style.display = "block";
-//         },
-//       );
-//       quizOptions.appendChild(label);
-//     },
-//   );
-// }
-
-/**
- * implements:REQ-SB-GEN-001
- */
-// async function startQuiz() {
-//   if (!boundYtTabId) {
-//     statusEl.textContent = "Connect a YouTube tab first.";
-//     return;
-//   }
-
-//   const res = await sendMessageWithAutoInject(boundYtTabId, {
-//     type: "PAUSE_AND_GET_CONTEXT",
-//     lookbackSeconds: Number(slider.value),
-//   });
-//   if (!res) {
-//     statusEl.textContent = "Could not connect to YouTube tab.";
-//     return;
-//   }
-
-//   const title = res.title || cachedVideoTitle;
-//   const chapter = res.chapter || "No chapter detected";
-//   const cleanContext =
-//     ((userEditedContext ? contextBox.value : res.cleanText) || "")
-//       .replace(/[\r\n]+/g, " ")
-//       .replace(/\s+/g, " ")
-//       .trim() || "(No captions captured)";
-
-//   quizQuestions = [];
-//   quizIndex = 0;
-//   quizScore = 0;
-//   quizSection.style.display = "block";
-//   document.getElementById("chat-thread").style.display = "none";
-//   document.getElementById("followup-section").style.display = "none";
-//   quizProgress.textContent = "Generating quiz...";
-//   quizQuestion.textContent = "";
-//   quizOptions.innerHTML = "";
-//   quizFeedback.textContent = "";
-//   statusEl.textContent = "Generating quiz...";
-
-//   try {
-//     const tab = await chrome.tabs.get(boundYtTabId);
-//     const youtubeUrl = tab.url || "";
-//     if (
-//       !youtubeUrl.includes("youtube.com") &&
-//       !youtubeUrl.includes("youtu.be")
-//     ) {
-//       quizProgress.textContent = "Could not load quiz";
-//       quizQuestion.textContent =
-//         "The bound tab does not contain a YouTube URL.";
-//       return;
-//     }
-
-//     const response = await fetch("http://127.0.0.1:8000/api/quiz", {
-//       method: "POST",
-//       headers: { "Content-Type": "application/json" },
-//       body: JSON.stringify({
-//         youtube_url: youtubeUrl,
-//         chapter,
-//         context: cleanContext,
-//       }),
-//     });
-
-//     if (!response.ok) {
-//       throw new Error(`Quiz server returned HTTP ${response.status}`);
-//     }
-
-//     const payload = await response.json();
-//     quizQuestions = parseQuizText(payload.quiz_tsv || "");
-//     if (!quizQuestions.length) {
-//       quizProgress.textContent = "Could not load quiz";
-//       quizQuestion.textContent =
-//         "The server did not return the required TSV quiz format.";
-//       quizOptions.innerHTML = "";
-//       quizFeedback.textContent = "";
-//       return;
-//     }
-
-//     quizRequestPending = false;
-//     quizIndex = 0;
-//     quizScore = 0;
-//     statusEl.textContent = payload.cached ? "Quiz loaded." : "Quiz generated.";
-//     renderQuizQuestion();
-//   } catch (error) {
-//     quizRequestPending = false;
-//     quizProgress.textContent = "Could not load quiz";
-//     quizQuestion.textContent =
-//       "Start the local API server on http://127.0.0.1:8000.";
-//     quizOptions.innerHTML = "";
-//     quizFeedback.textContent = error.message;
-//     statusEl.textContent = `Quiz error: ${error.message}`;
-//   }
-// }
-
-// startQuizBtn.addEventListener("click", startQuiz);
-
-// quizNextBtn.addEventListener(
-//   "click", () => {
-//     quizIndex++;
-//     renderQuizQuestion();
-//   },
-// );
-
-/**
  * Builds and routes a follow-up request, starting a new conversation if its context changed.
  *
  * IMPL-sidepanel-sendFollowUp
@@ -2343,34 +2104,9 @@ function handleAiStatusMessage(statusText) {
   }
 }
 
-// /**
-//  * Parses a completed quiz response and renders the first question or an error state.
-//  *
-//  * Implements: REQ-XXX
-//  *
-//  * @param {string} rawAnswer - Raw TSV quiz output from the AI model.
-//  */
-// function handleQuizResult(rawAnswer) {
-//   quizRequestPending = false;
-//   quizQuestions = parseQuizText(rawAnswer || "");
-
-//   if (!quizQuestions.length) {
-//     quizProgress.textContent = "Could not load quiz";
-//     quizQuestion.textContent =
-//       "The AI did not return the required TSV format. Start the quiz again.";
-//     quizOptions.innerHTML = "";
-//     quizFeedback.textContent = "";
-//     return;
-//   }
-
-//   quizIndex = 0;
-//   quizScore = 0;
-//   renderQuizQuestion();
-// }
-
 /**
  *
- * Processes an incoming AI response message for either quiz mode or chat bubbles.
+ * Processes an incoming AI response message and updates the chat bubble.
  *
  * implements: REQ-XXX
  *
@@ -2381,12 +2117,6 @@ function handleAiResultMessage(msg) {
   aiConversationStarted = true;
   chrome.storage.local.set({ aiConversationSource: getAiSourceIdentity() });
   refreshAiIndicator();
-
-  // if (msg.quiz) {
-  //   if (!msg.isFinal) return;
-  //   handleQuizResult(msg.answer || "");
-  //   return;
-  // }
 
   updateOrCreateAiBubble(
     msg.answer || "",
