@@ -61,6 +61,7 @@ sphinxcontrib-devhelp==2.0.0
 sphinxcontrib-htmlhelp==2.1.0
 sphinxcontrib-jquery==4.1
 sphinxcontrib-jsmath==2.0.0
+sphinxcontrib-mermaid==1.0.0
 sphinxcontrib-plantuml==0.31
 sphinxcontrib-qthelp==2.0.0
 sphinxcontrib-serializinghtml==2.0.0

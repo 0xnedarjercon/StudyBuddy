@@ -2,8 +2,14 @@ project = "StudyBuddy"
 author = "StudyBuddy contributors"
 release = "1.0"
 
-extensions = ["myst_parser", "sphinx_needs", "sphinxcontrib.plantuml", "sphinx_copybutton",
-    "sphinx_design",]
+extensions = [
+    "myst_parser",
+    "sphinx_needs",
+    "sphinxcontrib.plantuml",
+    "sphinxcontrib.mermaid",
+    "sphinx_copybutton",
+    "sphinx_design",
+]
 plantuml = "java -jar /usr/share/plantuml/plantuml.jar"
 plantuml_output_format = "svg"
 
@@ -11,6 +17,7 @@ import re
 import sphinx_needs.directives.needsequence as _needsequence
 
 _original_needsequence_get_message_needs = _needsequence.get_message_needs
+
 
 def _sanitize_needsequence_uml(participants, connections):
     participants = re.sub(
@@ -23,7 +30,7 @@ def _sanitize_needsequence_uml(participants, connections):
     )
     lines = []
     for line in connections.splitlines():
-        match = re.match(r'^([A-Za-z0-9_$-]+) -> ([A-Za-z0-9_$-]+):(.*)$', line)
+        match = re.match(r"^([A-Za-z0-9_$-]+) -> ([A-Za-z0-9_$-]+):(.*)$", line)
         if match:
             sender = match.group(1).replace("-", "_")
             receiver = match.group(2).replace("-", "_")
@@ -31,6 +38,7 @@ def _sanitize_needsequence_uml(participants, connections):
         else:
             lines.append(line)
     return participants, "\n".join(lines) + ("\n" if connections else "")
+
 
 def _needsequence_get_message_needs(
     app,
@@ -59,6 +67,7 @@ def _needsequence_get_message_needs(
         connections,
     )
     return messages, participants, connections
+
 
 _needsequence.get_message_needs = _needsequence_get_message_needs
 needs_default_layout = "clean"
@@ -94,7 +103,14 @@ needs_fields = {
     "status": {
         "schema": {
             "type": "string",
-            "enum": ["draft", "open", "in_progress", "implemented", "verified", "deprecated"],
+            "enum": [
+                "draft",
+                "open",
+                "in_progress",
+                "implemented",
+                "verified",
+                "deprecated",
+            ],
         }
     },
 }
