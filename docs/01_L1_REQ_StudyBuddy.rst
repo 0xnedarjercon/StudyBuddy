@@ -37,7 +37,7 @@ Definitions
 Purpose and Scope
 -----------------
 
-Describe the problem this document covers and what is out of scope.
+The scope of the requirements include the Title, Id, priority, status and satisfied by links of each requirement
 
 Requirements
 ------------

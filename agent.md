@@ -15,7 +15,7 @@ Project: YouTube AI Study Companion (Chrome MV3)
 4. If `:status:` is `in_progress`, specify what remains to be implemented.
 5. Define implementations as Sphinx-Needs `impl` directives (`IMPL-<FOLDER>-<FUNCTION>`) in the Sphinx implementations docs. Implementation directives shall not contain `:implements:` links.
 6. In every project-owned function, method, and helper docstring (excluding lambdas), document `IMPL-<FOLDER>-<FUNCTION>` and `implements:REQ-<MODULE>-<FEATURE>-<NNN>` along with `Args:`, `Returns:`, and `Raises:`.
-7. Define tests as Sphinx-Needs `impl` directives (`IMPL-<FOLDER>-<FUNCTION>`) in the Sphinx implementations docs. Implementation directives shall not contain `:implements:` links.
+7. Define tests as Sphinx-Needs `impl` directives (`TEST-<FOLDER>-<FUNCTION>`) in the Sphinx implementations docs. Implementation directives shall not contain `:implements:` links.
 8. When a needed `REQ-*`, `IMPL-*`, or `TEST-*` ID is missing, reuse the matching existing group or create the next required ID. Never mix non-ID strings such as file or function paths into Sphinx-Needs link fields.
 9. Before finishing, verify that every `REQ-*`, `IMPL-*`, and `TEST-*` ID exists as a Sphinx-Needs directive and matches across directives, code docstrings, and test docstrings. Verify every `IMPL-*` ID uses `IMPL-<FOLDER>-<FUNCTION>`, every reference exists, and no duplicate links remain.
 
