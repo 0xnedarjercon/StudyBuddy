@@ -4,7 +4,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DOCS_DIR = PROJECT_ROOT / "docs"
-EXCLUDE_FILES = {"06_implementations.rst", "07_tests.rst", "08_tracability.rst"}
+EXCLUDE_FILES = {"06_implementations.rst", "07_tests.rst", "08_tracability_report.rst"}
 
 
 def parse_requirements(docs_dir: Path) -> list[dict]:
@@ -17,11 +17,11 @@ def parse_requirements(docs_dir: Path) -> list[dict]:
         level = (
             "L1"
             if "L1" in rst_file.name
-            else "L2"
-            if "L2" in rst_file.name
-            else "L3"
-            if "L3" in rst_file.name
-            else "OTHER"
+            else (
+                "L2"
+                if "L2" in rst_file.name
+                else "L3" if "L3" in rst_file.name else "OTHER"
+            )
         )
 
         lines = rst_file.read_text(encoding="utf-8", errors="ignore").splitlines()
@@ -114,9 +114,13 @@ def main() -> None:
     print("      REQUIREMENTS COVERAGE SUMMARY       ")
     print("==========================================")
     print(f"Total Requirements : {total}")
-    print(f"Satisfied (IMPL)   : {len(satisfied)}/{total} ({pct(len(satisfied), total)})")
+    print(
+        f"Satisfied (IMPL)   : {len(satisfied)}/{total} ({pct(len(satisfied), total)})"
+    )
     print(f"Verified  (TEST)   : {len(verified)}/{total} ({pct(len(verified), total)})")
-    print(f"Full Coverage      : {len(fully_covered)}/{total} ({pct(len(fully_covered), total)})\n")
+    print(
+        f"Full Coverage      : {len(fully_covered)}/{total} ({pct(len(fully_covered), total)})\n"
+    )
 
     print("--- Breakdown by Level & Status ---")
     for level in sorted(by_level.keys()):
