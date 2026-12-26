@@ -7,3 +7,5 @@ __pycache__/
 vendor/
 .agent_backups
 .agent_cache/
+.aider*
+opencode.json
