@@ -613,10 +613,10 @@ Gap Summary
 
 The current L3 decomposition identifies three open implementation gaps:
 
-* Watch Later toggle, persistence, and section behavior (REQ-CE-LIB-006,
-  REQ-CE-LIB-006A, REQ-CE-LIB-006B, and REQ-CE-LIB-007).
-* Gemini initial and follow-up prompt formatting (REQ-CE-CHT-005 and
-  REQ-CE-CHT-005A).
-* Privacy-consented AI response submission (REQ-CE-CHT-009).
+* Watch Later toggle, persistence, and section behavior (REQ-L2-CE-LIB-006,
+  REQ-L2-CE-LIB-006A, REQ-L2-CE-LIB-006B, and REQ-L2-CE-LIB-007).
+* Gemini initial and follow-up prompt formatting (REQ-L2-CE-CHT-005 and
+  REQ-L2-CE-CHT-005A).
+* Privacy-consented AI response submission (REQ-L2-CE-CHT-009).
 
 Verification coverage remains open for each new L1/L2/L3 requirement.

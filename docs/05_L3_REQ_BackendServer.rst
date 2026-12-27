@@ -280,10 +280,10 @@ AI Response Storage
 Gap Summary
 -----------
 
-The backend has one open response-submission gap associated with REQ-BS-STR-001:
+The backend has one open response-submission gap associated with REQ-L2-BS-STR-001:
 
 * Submission endpoint, field and consent validation, privacy-safe persistence,
-  retention, and deletion (REQ-BS-STR-001 through REQ-BS-STR-003).
+  retention, and deletion (REQ-L2-BS-STR-001 through REQ-L2-BS-STR-003).
 
 The remaining identified gaps are not missing backend implementation; they
 require test coverage across the L1/L2 contracts and a correction of

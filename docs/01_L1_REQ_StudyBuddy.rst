@@ -23,47 +23,47 @@ Requirements
 General Requirements
 ~~~~~~~~~~~~~~~~~~~~
 
-.. req:: REQ-SB-GEN-001: Provide assistance
-   :id: REQ-SB-GEN-001
+.. req:: REQ-L1-SB-GEN-001: Provide assistance
+   :id: REQ-L1-SB-GEN-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-CE-CHT-001, REQ-CE-CHT-004, REQ-CE-CHT-006, REQ-CE-CHT-008, REQ-CE-CHT-011, REQ-CE-VIS-001, REQ-CE-VIS-002, REQ-CE-VIS-003, REQ-CE-VIS-004
+   :satisfied_by: REQ-L2-CE-CHT-001, REQ-L2-CE-CHT-004, REQ-L2-CE-CHT-006, REQ-L2-CE-CHT-008, REQ-L2-CE-CHT-011, REQ-L2-CE-VIS-001, REQ-L2-CE-VIS-002, REQ-L2-CE-VIS-003, REQ-L2-CE-VIS-004
 
    When the user submits a question for educational video content, the SB shall
    request AI assistance using the available video context.
 
-.. req:: REQ-SB-GEN-002: Modes
-   :id: REQ-SB-GEN-002
+.. req:: REQ-L1-SB-GEN-002: Modes
+   :id: REQ-L1-SB-GEN-002
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-CE-AIS-001, REQ-CE-AIS-002, REQ-CE-AIS-003, REQ-CE-AIS-005, REQ-CE-CHT-008, REQ-CE-SET-001, REQ-CE-SET-002, REQ-CE-SET-003
+   :satisfied_by: REQ-L2-CE-AIS-001, REQ-L2-CE-AIS-002, REQ-L2-CE-AIS-003, REQ-L2-CE-AIS-005, REQ-L2-CE-CHT-008, REQ-L2-CE-SET-001, REQ-L2-CE-SET-002, REQ-L2-CE-SET-003
 
    When the user selects local AI mode, the SB shall support AI assistance
    through a local provider.
 
-.. req:: REQ-SB-GEN-002A: Browser AI mode
-   :id: REQ-SB-GEN-002A
+.. req:: REQ-L1-SB-GEN-002A: Browser AI mode
+   :id: REQ-L1-SB-GEN-002A
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-CE-AIS-002, REQ-CE-CHT-006
+   :satisfied_by: REQ-L2-CE-AIS-002, REQ-L2-CE-CHT-006
 
    When the user selects browser-tab AI mode, the SB shall support AI assistance
    through a bound browser AI tab.
 
-.. req:: REQ-SB-GEN-002B: API-key mode
-   :id: REQ-SB-GEN-002B
+.. req:: REQ-L1-SB-GEN-002B: API-key mode
+   :id: REQ-L1-SB-GEN-002B
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-CE-AIS-004, REQ-CE-CHT-008
+   :satisfied_by: REQ-L2-CE-AIS-004, REQ-L2-CE-CHT-008
 
    When the user selects API-key mode, the SB shall support AI assistance
    through a configured API-key provider.
 
-.. req:: REQ-SB-GEN-003: Providers
-   :id: REQ-SB-GEN-003
+.. req:: REQ-L1-SB-GEN-003: Providers
+   :id: REQ-L1-SB-GEN-003
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-CE-AIS-004, REQ-CE-CHT-008, REQ-CE-CHT-011
+   :satisfied_by: REQ-L2-CE-AIS-004, REQ-L2-CE-CHT-008, REQ-L2-CE-CHT-011
 
    The SB shall interface with Google Gemini, Anthropic, xAI Grok, and OpenAI
    when the corresponding provider is selected.
@@ -71,37 +71,37 @@ General Requirements
 Chat Requirements
 ~~~~~~~~~~~~~~~~~
 
-.. req:: REQ-SB-CHT-001: Ease of use - Web Tab
-   :id: REQ-SB-CHT-001
+.. req:: REQ-L1-SB-CHT-001: Ease of use - Web Tab
+   :id: REQ-L1-SB-CHT-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-CE-CHT-006, REQ-CE-CHT-007
+   :satisfied_by: REQ-L2-CE-CHT-006, REQ-L2-CE-CHT-007
 
    When browser-tab AI mode is active, the SB shall let the user ask a question,
    read the injected prompt workflow, and return to watching within three clicks.
 
-.. req:: REQ-SB-CHT-002: Ease of use - API/Local
-   :id: REQ-SB-CHT-002
+.. req:: REQ-L1-SB-CHT-002: Ease of use - API/Local
+   :id: REQ-L1-SB-CHT-002
    :priority: Must
    :status: in_progress
-   :satisfied_by: REQ-CE-CHT-001, REQ-CE-CHT-002, REQ-CE-CHT-007, REQ-CE-CHT-008, REQ-CE-CHT-010, REQ-CE-CHT-011
+   :satisfied_by: REQ-L2-CE-CHT-001, REQ-L2-CE-CHT-002, REQ-L2-CE-CHT-007, REQ-L2-CE-CHT-008, REQ-L2-CE-CHT-010, REQ-L2-CE-CHT-011
 
    When API-key or local mode is active, the SB shall let the user ask a
    question, read the response, and return to watching within one click.
 
-.. req:: REQ-SB-CHT-003:
-   :id: REQ-SB-CHT-003
+.. req:: REQ-L1-SB-CHT-003:
+   :id: REQ-L1-SB-CHT-003
    :priority: Must
    :status: in_progress
-   :satisfied_by: REQ-CE-CHT-001, REQ-CE-CHT-003, REQ-CE-CHT-013
+   :satisfied_by: REQ-L2-CE-CHT-001, REQ-L2-CE-CHT-003, REQ-L2-CE-CHT-013
 
    When the user uses the question prompt, the SB shall accept text entry.
 
-.. req:: REQ-SB-CHT-003A: Voice question input
-   :id: REQ-SB-CHT-003A
+.. req:: REQ-L1-SB-CHT-003A: Voice question input
+   :id: REQ-L1-SB-CHT-003A
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-CE-CHT-013
+   :satisfied_by: REQ-L2-CE-CHT-013
 
    When the user activates voice input for the question prompt, the SB shall
    append recognized speech to that prompt.
@@ -109,37 +109,37 @@ Chat Requirements
 Suggestion Requirements
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-.. req:: REQ-SB-SUG-001: Provide Suggestions
-   :id: REQ-SB-SUG-001
+.. req:: REQ-L1-SB-SUG-001: Provide Suggestions
+   :id: REQ-L1-SB-SUG-001
    :priority: Must
    :status: in_progress
-   :satisfied_by: REQ-CE-LIB-001, REQ-CE-LIB-005, REQ-CE-LIB-008, REQ-CE-LIB-009, REQ-CE-LIB-010
+   :satisfied_by: REQ-L2-CE-LIB-001, REQ-L2-CE-LIB-005, REQ-L2-CE-LIB-008, REQ-L2-CE-LIB-009, REQ-L2-CE-LIB-010
 
    When educational recommendations are available, the SB shall present them
    as a searchable, hierarchical, categorized video list.
 
-.. req:: REQ-SB-SUG-002: Update Suggestions
-   :id: REQ-SB-SUG-002
+.. req:: REQ-L1-SB-SUG-002: Update Suggestions
+   :id: REQ-L1-SB-SUG-002
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-BS-LIB-002, REQ-BS-LIB-003, REQ-CE-LIB-002, REQ-CE-LIB-003, REQ-CE-LIB-004
+   :satisfied_by: REQ-L2-BS-LIB-002, REQ-L2-BS-LIB-003, REQ-L2-CE-LIB-002, REQ-L2-CE-LIB-003, REQ-L2-CE-LIB-004
 
    When the recommendation catalog changes, the SB shall deliver the changes
    without requiring an extension update.
 
-.. req:: REQ-SB-DOC-001: Build documentation
-   :id: REQ-SB-DOC-001
+.. req:: REQ-L1-SB-DOC-001: Build documentation
+   :id: REQ-L1-SB-DOC-001
    :priority: M
    :status: implemented
 
    The SB project shall provide a command-line script that builds the Sphinx
    documentation.
 
-.. req:: REQ-SB-GEN-004: Privacy-preserving response storage
-   :id: REQ-SB-GEN-004
+.. req:: REQ-L1-SB-GEN-004: Privacy-preserving response storage
+   :id: REQ-L1-SB-GEN-004
    :priority: M
    :status: open
-   :satisfied_by: REQ-CE-CHT-009, REQ-BS-STR-001
+   :satisfied_by: REQ-L2-CE-CHT-009, REQ-L2-BS-STR-001
 
    When the user submits a question and AI response with consent, the SB shall
    store them according to the privacy policy.
@@ -147,31 +147,31 @@ Suggestion Requirements
 
 Preferences Requirements
 ~~~~~~~~~~~~~~~~~~~~~~~~
-.. req:: REQ-SB-PRF-001: Preferences
-   :id: REQ-SB-PRF-001
+.. req:: REQ-L1-SB-PRF-001: Preferences
+   :id: REQ-L1-SB-PRF-001
    :priority: M
    :status: draft
-   :satisfied_by: REQ-CE-SET-004
+   :satisfied_by: REQ-L2-CE-SET-004
 
    When the user configures AI-chat preferences, the SB shall use those
    preferences in subsequent AI conversations.
    
 Diagnostic Requirements
 ~~~~~~~~~~~~~~~~~~~~~~~
-.. req:: REQ-SB-DEB-001: Diagnostics
-   :id: REQ-SB-DEB-001
+.. req:: REQ-L1-SB-DEB-001: Diagnostics
+   :id: REQ-L1-SB-DEB-001
    :priority: M
    :status: implemented
-   :satisfied_by: REQ-CE-DEB-001, REQ-BS-DEB-001
+   :satisfied_by: REQ-L2-CE-DEB-001, REQ-L2-BS-DEB-001
 
    The SB shall provide CE diagnostic events without exposed credentials or
    request and response bodies.
 
-.. req:: REQ-SB-DEB-001A: Backend diagnostics
-   :id: REQ-SB-DEB-001A
+.. req:: REQ-L1-SB-DEB-001A: Backend diagnostics
+   :id: REQ-L1-SB-DEB-001A
    :priority: M
    :status: implemented
-   :satisfied_by: REQ-BS-DEB-001
+   :satisfied_by: REQ-L2-BS-DEB-001
 
    The SB shall provide BS diagnostic metadata and shall disable diagnostic
    logging in production.

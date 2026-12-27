@@ -34,7 +34,7 @@ Atomic L3 Traceability
 ----------------------
 
 .. needtable:: L2 to L3 Traceability
-   :filter: id.startswith('REQ-CE-') or id.startswith('REQ-BS-')
+   :filter: id.startswith('REQ-L2-CE-') or id.startswith('REQ-L2-BS-')
    :columns: id, title, satisfied_by
    :style: datatables
    :sort: id
