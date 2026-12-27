@@ -1,3 +1,7 @@
+// implements:REQ-L3-AI-BROWSER-INJECTION-001
+// implements:REQ-L3-BG-TAB-CONTROL-002
+// implements:REQ-L3-BG-RUNTIME-DISPATCH-001
+// implements:REQ-L3-BS-HTTP-LOGGING-001
 importScripts(
   "../shared/ollama-service.js",
   "../shared/api-service.js",
@@ -13,7 +17,7 @@ chrome.sidePanel
 
 /**
  *
- * implements:REQ-CE-CHT-006
+ * implements:REQ-L3-AI-BROWSER-INJECTION-001
  */
 function sendToBoundBrowserTab(promptText) {
   chrome.storage.local.get(["aiTabId"], ({ aiTabId }) => {
@@ -43,7 +47,7 @@ function sendToBoundBrowserTab(promptText) {
  *
  * Switches focus back to the stored YouTube tab if available.
  *
- * Implements: REQ-CE-CHT-007
+ * implements:REQ-L3-BG-TAB-CONTROL-002
  *
  * @returns {Promise<void>}
  */
@@ -58,7 +62,7 @@ async function switchBackToYouTubeTab() {
  *
  * Routes an incoming prompt to the configured AI backend (Ollama, external API, or bound browser tab).
  *
- * Implements: REQ-CE-CHT-008
+ * implements:REQ-L3-BG-RUNTIME-DISPATCH-001
  *
  * @param {Object} msg - Incoming extension runtime message payload.
  */
@@ -87,9 +91,9 @@ function dispatchAiPrompt(msg) {
 /**
  *
  * Handles incoming runtime messages for logging, AI prompt routing, and tab switching.
- * implements: REQ-BS-DEB-001
- * implements: REQ-CE-CHT-008
- * implements: REQ-CE-CHT-007
+ * implements: REQ-L3-BS-HTTP-LOGGING-001
+ * implements: REQ-L3-BG-RUNTIME-DISPATCH-001
+ * implements: REQ-L3-BG-TAB-CONTROL-002
  * @param {Object} msg - Incoming extension runtime message.
  */
 function handleRuntimeMessage(msg) {

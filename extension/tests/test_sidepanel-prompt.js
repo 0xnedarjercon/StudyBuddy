@@ -18,7 +18,7 @@ vm.runInNewContext(promptBuilderSource[0], sandbox);
 
 test("initial_prompts_include_context_and_follow-ups_omit_unchanged_context", /**
  * TEST-CE-CHT-002
- * verifies:REQ-CE-CHT-004
+ * verifies:REQ-L3-SP-CONTEXT-PROMPT-001
  *
  * Args:
  *   None.

@@ -1,3 +1,6 @@
+// implements:REQ-L3-AI-SOURCE-STATUS-001
+// implements:REQ-L3-YT-CAPTION-CAPTURE-002
+// implements:REQ-L3-SP-LOOKBACK-PERSISTENCE-001
 const boundYtLabel = document.getElementById("bind-yt-btn");
 const ytStatusText = document.getElementById("yt-status-text");
 const slider = document.getElementById("lookback-slider");
@@ -15,7 +18,7 @@ let contextRefreshFailureLogged = false;
  * Updates the YouTube connection badge color and status label in the UI.
  *
  * IMPL-sidepanel-setYtIndicator
- * implements:REQ-CE-VIS-002
+ * implements:REQ-L3-AI-SOURCE-STATUS-001
  *
  * Args:
  *   state (string): Indicator state, either red, yellow, or green.
@@ -39,7 +42,7 @@ function setYtIndicator(state, message) {
  * Saves the updated lookback slider value and triggers a forced context refresh.
  *
  * IMPL-sidepanel-updateLookbackSetting
- * implements:REQ-CE-SET-002
+ * implements:REQ-L3-SP-LOOKBACK-PERSISTENCE-001
  *
  * Args:
  *   None.
@@ -61,7 +64,7 @@ function updateLookbackSetting() {
  * Registers the lookback slider change handler.
  *
  * IMPL-sidepanel-initializeLookbackSetting
- * implements:REQ-CE-SET-002
+ * implements:REQ-L3-SP-LOOKBACK-PERSISTENCE-001
  *
  * Args:
  *   None.
@@ -80,16 +83,16 @@ contextBox.addEventListener("input", () => {
 });
 /**
  *
- * implements:REQ-CE-VIS-003: Collect Context
- * implements:REQ-CE-LIB-008
- * implements:REQ-CE-CHT-001
- * implements:REQ-CE-CHT-002
- * implements:REQ-CE-CHT-003
- * implements:REQ-CE-CHT-004
- * implements:REQ-CE-CHT-008
- * implements:REQ-CE-CHT-010
- * implements:REQ-CE-CHT-007
- * implements:REQ-CE-LIB-008
+ * implements:REQ-L3-YT-CAPTION-CAPTURE-002: Collect Context
+ * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
+ * implements:REQ-L3-SP-QUESTION-VALIDATION-001
+ * implements:REQ-L3-SP-PAUSE-SUBMISSION-001
+ * implements:REQ-L3-SP-QUESTION-VALIDATION-001
+ * implements:REQ-L3-SP-CONTEXT-PROMPT-001
+ * implements:REQ-L3-BG-RUNTIME-DISPATCH-001
+ * implements:REQ-L3-SP-CHAT-RENDERING-001
+ * implements:REQ-L3-BG-TAB-CONTROL-002
+ * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
  */
 async function sendMessageWithAutoInject(tabId, payload) {
   return new Promise((resolve) => {
@@ -120,8 +123,8 @@ async function sendMessageWithAutoInject(tabId, payload) {
  * Refreshes the visible transcript context and connection indicator.
  *
  * IMPL-sidepanel-refreshContextBox
- * implements:REQ-CE-VIS-003: Collect Context
- * implements:REQ-CE-DEB-001
+ * implements:REQ-L3-YT-CAPTION-CAPTURE-002: Collect Context
+ * implements:REQ-L3-SP-DIAGNOSTICS-001
  *
  * Args:
  *   force (boolean): Whether to overwrite user-edited context.

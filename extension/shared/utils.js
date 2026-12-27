@@ -3,8 +3,8 @@
  * Sends diagnostic information to the local logging service.
  *
  * IMPL-background-remoteLog
- * implements:REQ-BS-DEB-001
- * implements:REQ-CE-DEB-001
+ * implements:REQ-L3-BS-HTTP-LOGGING-001
+ * implements:REQ-L3-SP-DIAGNOSTICS-001
  *
  * Args:
  *   source (string): Component emitting the diagnostic.

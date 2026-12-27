@@ -43,6 +43,9 @@ Implementations
 .. impl:: IMPL-backend-update_recommendations
    :id: IMPL-backend-update_recommendations
 
+.. impl:: IMPL-backend-server
+   :id: IMPL-backend-server
+
 .. impl:: IMPL-background-sendToBoundBrowserTab
    :id: IMPL-background-sendToBoundBrowserTab
 
@@ -54,6 +57,9 @@ Implementations
 
 .. impl:: IMPL-background-handleRuntimeMessage
    :id: IMPL-background-handleRuntimeMessage
+
+.. impl:: IMPL-background-background
+   :id: IMPL-background-background
 
 .. impl:: IMPL-content-getCleanContext
    :id: IMPL-content-getCleanContext
@@ -72,6 +78,9 @@ Implementations
 
 .. impl:: IMPL-content-handleResumeVideo
    :id: IMPL-content-handleResumeVideo
+
+.. impl:: IMPL-content-content
+   :id: IMPL-content-content
 
 .. impl:: IMPL-shared-runApiChat
    :id: IMPL-shared-runApiChat
@@ -93,6 +102,9 @@ Implementations
 
 .. impl:: IMPL-shared-remoteLog
    :id: IMPL-shared-remoteLog
+
+.. impl:: IMPL-shared-api-service
+   :id: IMPL-shared-api-service
 
 .. impl:: IMPL-sidepanel-getApiProviderSettings
    :id: IMPL-sidepanel-getApiProviderSettings
@@ -291,6 +303,30 @@ Implementations
 
 .. impl:: IMPL-sidepanel-bindAiTab
    :id: IMPL-sidepanel-bindAiTab
+
+.. impl:: IMPL-sidepanel-sidepanel
+   :id: IMPL-sidepanel-sidepanel
+
+.. impl:: IMPL-sidepanel-sidepanel-ai-source
+   :id: IMPL-sidepanel-sidepanel-ai-source
+
+.. impl:: IMPL-sidepanel-sidepanel-chat
+   :id: IMPL-sidepanel-sidepanel-chat
+
+.. impl:: IMPL-sidepanel-sidepanel-chat-submit
+   :id: IMPL-sidepanel-sidepanel-chat-submit
+
+.. impl:: IMPL-sidepanel-sidepanel-core
+   :id: IMPL-sidepanel-sidepanel-core
+
+.. impl:: IMPL-sidepanel-sidepanel-runtime
+   :id: IMPL-sidepanel-sidepanel-runtime
+
+.. impl:: IMPL-sidepanel-sidepanel-settings
+   :id: IMPL-sidepanel-sidepanel-settings
+
+.. impl:: IMPL-sidepanel-sidepanel-youtube
+   :id: IMPL-sidepanel-sidepanel-youtube
 
 .. impl:: IMPL-build_docs-main
    :id: IMPL-build_docs-main

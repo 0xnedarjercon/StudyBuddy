@@ -1,3 +1,7 @@
+// implements:REQ-L3-AI-SOURCE-CONFIG-001
+// implements:REQ-L3-AI-SOURCE-CONFIG-003
+// implements:REQ-L3-AI-SOURCE-CONFIG-001
+// implements:REQ-L3-AI-SOURCE-CONFIG-002
 const API_PROVIDERS = {
   openai: {
     name: "OpenAI",
@@ -27,7 +31,7 @@ const API_PROVIDERS = {
 
 /**
  *
- * implements:REQ-CE-AIS-004
+ * implements:REQ-L3-AI-SOURCE-CONFIG-002
  */
 function getApiProviderSettings(provider = apiProviderSelect.value) {
   return API_PROVIDERS[provider] || API_PROVIDERS.openai;
@@ -35,7 +39,7 @@ function getApiProviderSettings(provider = apiProviderSelect.value) {
 
 /**
  *
- * implements:REQ-CE-AIS-004
+ * implements:REQ-L3-AI-SOURCE-CONFIG-002
  */
 function updateApiProviderUI(keys = {}, models = {}) {
   const provider = apiProviderSelect.value;
@@ -48,7 +52,7 @@ function updateApiProviderUI(keys = {}, models = {}) {
   apiModelInput.value = models[provider] || settings.model;
 }
 
-/** implements:REQ-CE-AIS-005 */
+/** implements:REQ-L3-AI-SOURCE-STATUS-001 */
 /**  */
 function getAiSourceIdentity() {
   if (aiModeSelect.value === "tab") {
@@ -60,7 +64,7 @@ function getAiSourceIdentity() {
   return `ollama:${ollamaModelInput.value.trim() || "qwen3.5:4b"}`;
 }
 
-/** implements:REQ-CE-AIS-005 */
+/** implements:REQ-L3-AI-SOURCE-STATUS-001 */
 /**  */
 function setAiIndicator(state, message) {
   boundAiLabel.classList.remove("badge-red", "badge-yellow", "badge-green");
@@ -68,7 +72,7 @@ function setAiIndicator(state, message) {
   aiStatusText.textContent = message;
 }
 
-/** implements:REQ-CE-AIS-005 */
+/** implements:REQ-L3-AI-SOURCE-STATUS-001 */
 /**  */
 async function refreshAiIndicator() {
   if (aiModeSelect.value === "tab") {

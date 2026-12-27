@@ -1,8 +1,10 @@
+// implements:REQ-L3-AI-SOURCE-STATUS-001
+// implements:REQ-L3-SP-CHAT-RENDERING-003
 /**
  *
  * Updates the UI status label and AI connection badge based on an incoming status message.
  *
- * Implements: REQ-CE-AIS-005
+ * implements:REQ-L3-AI-SOURCE-STATUS-001
  *
  * @param {string} statusText - Status text received from the AI worker.
  */
@@ -31,7 +33,7 @@ function handleAiStatusMessage(statusText) {
  *
  * Processes an incoming AI response message and updates the chat bubble.
  *
- * implements: REQ-XXX
+ * implements:REQ-L3-SP-CHAT-RENDERING-003
  *
  * @param {Object} msg - The AI_RESULT runtime message payload.
  */
@@ -51,8 +53,8 @@ function handleAiResultMessage(msg) {
 /**
  *
  * Routes incoming runtime messages from the AI worker to the sidepanel UI handlers.
- * implements: REQ-CE-CHT-007
- * implements: REQ-CE-CHT-008
+ * implements: REQ-L3-BG-TAB-CONTROL-002
+ * implements: REQ-L3-BG-RUNTIME-DISPATCH-001
  * @param {Object} msg - Incoming extension runtime message.
  */
 function handleSidepanelRuntimeMessage(msg) {

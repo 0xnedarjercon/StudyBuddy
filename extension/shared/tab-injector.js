@@ -1,7 +1,7 @@
 /**
  *
- * implements:REQ-CE-CHT-006
- * implements:REQ-SB-CHT-001
+ * implements:REQ-L3-AI-BROWSER-INJECTION-001
+ * implements:REQ-L3-SP-QUESTION-VALIDATION-001
  */
 function injectPromptOnly(promptText, tabTitle) {
   const log = (message, data = null) => {

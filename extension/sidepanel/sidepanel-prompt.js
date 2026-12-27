@@ -2,7 +2,7 @@
  * Builds an AI prompt without repeating unchanged transcript context.
  *
  * IMPL-sidepanel-buildContextualAiPrompt
- * implements:REQ-CE-CHT-004
+ * implements:REQ-L3-SP-CONTEXT-PROMPT-001
  *
  * Args:
  *   prompt (object): Conversation identity, context, preferences, and question.
@@ -38,10 +38,10 @@ function buildContextualAiPrompt(prompt) {
 
 /**
  *
- * implements:REQ-CE-LIB-002
+ * implements:REQ-L3-SP-CATALOG-INITIALIZATION-001
  *
- * implements:REQ-CE-LIB-003
- * implements:REQ-SB-SUG-002
+ * implements:REQ-L3-SP-CATALOG-INITIALIZATION-002
+ * implements:REQ-L3-SP-CATALOG-INITIALIZATION-002
  */
 async function loadRecommendations() {
   try {
@@ -131,8 +131,8 @@ async function loadRecommendations() {
  * Waits for a browser tab to finish loading.
  *
  * IMPL-sidepanel-waitForTabLoad
- * implements:REQ-CE-LIB-008
- * implements:REQ-CE-AIS-007
+ * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
+ * implements:REQ-L3-AI-SOURCE-CONFIG-004
  *
  * Args:
  *   tabId (number): ID of the tab to wait for.
@@ -178,8 +178,8 @@ async function waitForTabLoad(tabId) {
  * Opens a recommended video and connects it as the YouTube context source.
  *
  * IMPL-sidepanel-openRecommendedVideo
- * implements:REQ-CE-LIB-008
- * implements:REQ-CE-LIB-010
+ * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
+ * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
  *
  * Args:
  *   video (object): Recommended video to open.

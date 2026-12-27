@@ -1,10 +1,12 @@
+// implements:REQ-L3-SP-CHAT-RENDERING-001
+// implements:REQ-L3-SP-CHAT-RENDERING-003
 const chatThread = document.getElementById("chat-thread");
 const followupSection = document.getElementById("followup-section");
 let currentAiBubble = null;
 
 /**
  *
- * implements:REQ-CE-CHT-008
+ * implements:REQ-L3-BG-RUNTIME-DISPATCH-001
  */
 function clearChatThread() {
   chatThread.innerHTML = "";
@@ -13,7 +15,7 @@ function clearChatThread() {
 
 /**
  *
- * implements:REQ-CE-CHT-010
+ * implements:REQ-L3-SP-CHAT-RENDERING-001
  */
 function appendUserBubble(text) {
   chatThread.style.display = "flex";
@@ -28,8 +30,8 @@ function appendUserBubble(text) {
 
 /**
  *
- * implements:REQ-CE-CHT-010
- * implements:REQ-CE-CHT-011
+ * implements:REQ-L3-SP-CHAT-RENDERING-001
+ * implements:REQ-L3-SP-CHAT-RENDERING-003
  */
 function updateOrCreateAiBubble(answerText, thinkingText, isFinal) {
   chatThread.style.display = "flex";

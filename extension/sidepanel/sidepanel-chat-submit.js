@@ -1,14 +1,21 @@
+// implements:REQ-L3-SP-QUESTION-VALIDATION-001
+// implements:REQ-L3-SP-PAUSE-SUBMISSION-001
+// implements:REQ-L3-SP-QUESTION-VALIDATION-001
+// implements:REQ-L3-SP-CONTEXT-PROMPT-001
+// implements:REQ-L3-BG-RUNTIME-DISPATCH-001
+// implements:REQ-L3-SP-CHAT-RENDERING-001
+// implements:REQ-L3-SP-QUICK-PROMPT-001
 /**
  * Builds the initial request for a question and routes it to the selected AI provider.
  *
  * IMPL-sidepanel-askQuestion
- * implements:REQ-CE-CHT-001
- * implements:REQ-CE-CHT-002
- * implements:REQ-CE-CHT-003
- * implements:REQ-CE-CHT-004
- * implements:REQ-CE-CHT-008
- * implements:REQ-CE-SET-004
- * implements:REQ-CE-AIS-007
+ * implements:REQ-L3-SP-QUESTION-VALIDATION-001
+ * implements:REQ-L3-SP-PAUSE-SUBMISSION-001
+ * implements:REQ-L3-SP-QUESTION-VALIDATION-001
+ * implements:REQ-L3-SP-CONTEXT-PROMPT-001
+ * implements:REQ-L3-BG-RUNTIME-DISPATCH-001
+ * implements:REQ-L3-SP-AI-PREFERENCE-PERSISTENCE-001
+ * implements:REQ-L3-AI-SOURCE-CONFIG-004
  *
  * Args:
  *   None.
@@ -164,9 +171,9 @@ document.getElementById("ask-btn").addEventListener("click", askQuestion);
  * Builds and routes a follow-up request, starting a new conversation if its context changed.
  *
  * IMPL-sidepanel-sendFollowUp
- * implements:REQ-CE-CHT-010
- * implements:REQ-CE-CHT-004
- * implements:REQ-CE-SET-004
+ * implements:REQ-L3-SP-CHAT-RENDERING-001
+ * implements:REQ-L3-SP-CONTEXT-PROMPT-001
+ * implements:REQ-L3-SP-AI-PREFERENCE-PERSISTENCE-001
  *
  * Args:
  *   suggestedPrompt (string): Optional prompt supplied by a suggested action.
@@ -265,7 +272,7 @@ document.getElementById("followup-btn").addEventListener("click", sendFollowUp);
  *
  * Populates the main question input with a quick-prompt preset and submits it.
  *
- * Implements: REQ-CE-CHT-012
+ * implements:REQ-L3-SP-QUICK-PROMPT-001
  *
  * @param {MouseEvent} event - Click event from a `.quick-prompt-btn` button.
  */
@@ -280,7 +287,7 @@ function handleQuickPromptClick(event) {
  * Submits the follow-up message when the user presses Enter inside the follow-up input.
  *
  * IMPL-sidepanel-handleFollowupKeydown
- * implements:REQ-CE-CHT-014
+ * implements:REQ-L3-SP-ENTER-SUBMISSION-001
  *
  * Args:
  *   event (KeyboardEvent): Keydown event from `followupInput`.
@@ -301,7 +308,7 @@ function handleFollowupKeydown(event) {
  * Submits the main question when Enter is pressed; Shift+Enter inserts a newline.
  *
  * IMPL-sidepanel-handleQuestionKeydown
- * implements:REQ-CE-CHT-014
+ * implements:REQ-L3-SP-ENTER-SUBMISSION-001
  *
  * Args:
  *   event (KeyboardEvent): Keydown event from `questionInput`.
@@ -331,7 +338,7 @@ questionInput.addEventListener("keydown", handleQuestionKeydown);
 
 /**
  *
- * implements:REQ-CE-CHT-007
+ * implements:REQ-L3-BG-TAB-CONTROL-002
  */
 async function returnToYouTube() {
   const { ytTabId } = await chrome.storage.local.get(["ytTabId"]);

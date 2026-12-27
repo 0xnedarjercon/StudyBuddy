@@ -1,3 +1,5 @@
+// implements:REQ-L3-BG-RUNTIME-DISPATCH-001
+// implements:REQ-L3-SP-CHAT-RENDERING-003
 const API_PROVIDER_CONFIG = {
   openai: {
     name: "OpenAI",
@@ -27,8 +29,8 @@ const STUDY_ASSISTANT_INSTRUCTION =
 /**
  *
  *
- * implements:REQ-CE-CHT-010
- * implements:REQ-CE-CHT-011
+ * implements:REQ-L3-SP-CHAT-RENDERING-001
+ * implements:REQ-L3-SP-CHAT-RENDERING-003
  */
 async function runApiChat(
   providerId,
@@ -102,8 +104,8 @@ async function runApiChat(
 }
 
 /**
- * implements:REQ-CE-CHT-010
- * implements:REQ-CE-CHT-011
+ * implements:REQ-L3-SP-CHAT-RENDERING-001
+ * implements:REQ-L3-SP-CHAT-RENDERING-003
  */
 async function requestOpenAiCompatible(
   provider,
@@ -167,8 +169,8 @@ async function requestOpenAiCompatible(
 }
 
 /**
- * implements:REQ-CE-CHT-010
- * implements:REQ-CE-CHT-011
+ * implements:REQ-L3-SP-CHAT-RENDERING-001
+ * implements:REQ-L3-SP-CHAT-RENDERING-003
  */
 async function requestAnthropic(apiKey, model, messages) {
   const res = await fetch(API_PROVIDER_CONFIG.anthropic.endpoint, {
@@ -199,8 +201,8 @@ async function requestAnthropic(apiKey, model, messages) {
 }
 
 /**
- * implements:REQ-CE-CHT-010
- * implements:REQ-CE-CHT-011
+ * implements:REQ-L3-SP-CHAT-RENDERING-001
+ * implements:REQ-L3-SP-CHAT-RENDERING-003
  */
 async function requestGoogle(apiKey, model, messages) {
   const endpoint =

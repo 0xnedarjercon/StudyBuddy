@@ -22,7 +22,7 @@ from backend.server import (
 class RecommendationSyncTests(unittest.TestCase):
     def test_loads_and_validates_the_versioned_catalog(self):
         """TEST-BS-LIB-001
-        verifies:REQ-BS-LIB-001
+        verifies:REQ-L3-BS-CATALOG-MODELS-001
 
         Args:
             self: The test case instance.
@@ -41,7 +41,7 @@ class RecommendationSyncTests(unittest.TestCase):
 
     def test_matching_version_returns_empty_delta(self):
         """TEST-BS-LIB-002
-        verifies:REQ-BS-LIB-002
+        verifies:REQ-L3-BS-SYNC-FULL-CATALOG-001
 
         Args:
             self: The test case instance.
@@ -63,7 +63,7 @@ class RecommendationSyncTests(unittest.TestCase):
 
     def test_major_version_mismatch_returns_full_catalog(self):
         """TEST-BS-LIB-002
-        verifies:REQ-BS-LIB-002
+        verifies:REQ-L3-BS-SYNC-FULL-CATALOG-001
 
         Args:
             self: The test case instance.
@@ -82,7 +82,7 @@ class RecommendationSyncTests(unittest.TestCase):
 
     def test_minor_version_request_returns_a_delta(self):
         """TEST-BS-LIB-002
-        verifies:REQ-BS-LIB-002
+        verifies:REQ-L3-BS-SYNC-FULL-CATALOG-001
 
         Args:
             self: The test case instance.
@@ -157,7 +157,7 @@ class RecommendationSyncTests(unittest.TestCase):
 
     def test_minor_delta_includes_added_changed_and_removed_items(self):
         """TEST-BS-LIB-002
-        verifies:REQ-BS-LIB-002
+        verifies:REQ-L3-BS-SYNC-FULL-CATALOG-001
 
         Args:
             self: The test case instance.
@@ -230,7 +230,7 @@ class RecommendationSyncTests(unittest.TestCase):
 
     def test_update_requires_token_and_writes_catalog_files(self):
         """TEST-BS-LIB-003
-        verifies:REQ-BS-LIB-003
+        verifies:REQ-L3-BS-UPDATE-ATOMIC-WRITE-001
 
         Args:
             self: The test case instance.
@@ -312,7 +312,7 @@ class RequestResponseLoggingTests(unittest.TestCase):
     def test_http_access_log_records_metadata_without_query_or_body(self):
         """TEST-BS-DEB-009
 
-        verifies:REQ-BS-DEB-001
+        verifies:REQ-L3-BS-HTTP-LOGGING-001
 
         Args:
             self: The test case instance.
@@ -325,7 +325,7 @@ class RequestResponseLoggingTests(unittest.TestCase):
         """
         async def app(scope, receive, send):
             """TEST-BS-DEB-001
-            verifies:REQ-BS-DEB-001
+            verifies:REQ-L3-BS-HTTP-LOGGING-001
 
             Args:
                 scope: ASGI connection scope.
@@ -357,7 +357,7 @@ class RequestResponseLoggingTests(unittest.TestCase):
 
         async def receive():
             """TEST-BS-DEB-001
-            verifies:REQ-BS-DEB-001
+            verifies:REQ-L3-BS-HTTP-LOGGING-001
 
             Args:
                 None.
@@ -372,7 +372,7 @@ class RequestResponseLoggingTests(unittest.TestCase):
 
         async def send(message):
             """TEST-BS-DEB-001
-            verifies:REQ-BS-DEB-001
+            verifies:REQ-L3-BS-HTTP-LOGGING-001
 
             Args:
                 message: The ASGI response message.

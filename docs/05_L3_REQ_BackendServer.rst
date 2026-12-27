@@ -15,6 +15,7 @@ Configuration and Data Models
    :id: REQ-L3-BS-CATALOG-MODELS-001
    :priority: Must
    :status: implemented
+   :satisfied_by: IMPL-backend-server, IMPL-backend-find_recommendation_version_file, IMPL-backend-flatten_recommendation_tree, IMPL-backend-load_current_recommendation_catalog, IMPL-backend-parse_recommendation_version, IMPL-backend-read_recommendation_file, IMPL-backend-validate_recommendation_catalog, IMPL-backend-version_from_recommendation_path
 
    The backend recommendation module shall provide Pydantic models for
    playlists, videos, flattened catalogs, catalog updates, synchronization
@@ -71,7 +72,7 @@ Synchronization API
    :id: REQ-L3-BS-SYNC-FULL-CATALOG-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend-as_sync_response, IMPL-backend-get_recommendations
+   :satisfied_by: IMPL-backend-as_sync_response, IMPL-backend-get_recommendations, IMPL-backend-server, IMPL-backend-recommendation_catalog_delta
    :verified_by: TEST-backend-matching_version_returns_empty_delta, TEST-backend-major_version_mismatch_returns_full_catalog
 
    The synchronization endpoint shall return the full catalog for a missing
@@ -163,7 +164,7 @@ Catalog Update API
    :id: REQ-L3-BS-UPDATE-ATOMIC-WRITE-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend-atomic_write_json
+   :satisfied_by: IMPL-backend-atomic_write_json, IMPL-backend-server, IMPL-backend-update_recommendations
    :verified_by: TEST-backend-update_requires_token_and_writes_catalog_files
 
    The update module shall atomically write the current catalog and the
@@ -176,7 +177,7 @@ HTTP Diagnostics
    :id: REQ-L3-BS-HTTP-LOGGING-001
    :priority: M
    :status: implemented
-   :satisfied_by: IMPL-backend-configure_http_logger, IMPL-backend-receive_log
+   :satisfied_by: IMPL-backend-configure_http_logger, IMPL-backend-receive_log, IMPL-background-background, IMPL-backend-server, IMPL-background-handleRuntimeMessage, IMPL-shared-remoteLog
    :verified_by: TEST-backend-http_access_log_records_metadata_without_query_or_body
 
    When backend HTTP logging is enabled, the backend shall log request method,
@@ -207,6 +208,7 @@ AI Response Storage
    :id: REQ-L3-BS-STORAGE-ENDPOINT-001
    :priority: M
    :status: open
+   :satisfied_by: IMPL-backend-server, IMPL-backend-recommendation_catalog_delta
 
    The backend shall expose an authenticated or consent-gated HTTP endpoint that
    accepts question, timestamp, AI response, consent, and privacy-policy fields.

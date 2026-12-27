@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def main():
 
     """IMPL-build_docs-main
-    implements:REQ-SB-DOC-001
+    implements:REQ-L3-DOC-BUILD-001
     """
 
     parser = argparse.ArgumentParser(
