@@ -131,7 +131,7 @@ needs_links = {
         "copy": False,
     },
 }
-needs_id_regex = r"^(REQ-[A-Z][A-Z0-9]*(?:-[A-Za-z][A-Za-z0-9]*)*-[0-9]{3}|(IMPL|TEST)-[A-Za-z0-9_$_-]+)$"
+needs_id_regex = r"^(REQ-[A-Z][A-Z0-9]*(?:-[A-Za-z][A-Za-z0-9]*)*-[0-9]{3}[A-Za-z]*|(IMPL|TEST)-[A-Za-z0-9_$_-]+)$"
 suppress_warnings = ["misc.highlighting_failure"]
 
 

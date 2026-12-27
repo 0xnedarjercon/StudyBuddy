@@ -46,9 +46,25 @@ Video Source Requirements
    :status: implemented
    :satisfied_by: REQ-L3-YT-CAPTION-CAPTURE-001, REQ-L3-BG-TAB-CONTROL-001
 
-   The CE shall contain a `Connect Video To Current Tab` Button
-   When `Connect Video To Current Tab` is pressed the CS shall set the current tab as `context source` and
-   The CS shall enable `closed captions`
+   The CE shall display a `Connect Video To Current Tab` button.
+
+.. req:: REQ-CE-VIS-001A: Connect current video
+   :id: REQ-CE-VIS-001A
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-YT-CAPTION-CAPTURE-001, REQ-L3-BG-TAB-CONTROL-001
+
+   When the user presses `Connect Video To Current Tab`, the CE shall bind the
+   current YouTube tab as the context source.
+
+.. req:: REQ-CE-VIS-001B: Enable captions
+   :id: REQ-CE-VIS-001B
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-YT-CAPTION-CAPTURE-001
+
+   After the CE binds a YouTube tab, the CE shall enable closed captions for
+   that tab.
 
 .. req:: REQ-CE-VIS-002: Connect Status
    :id: REQ-CE-VIS-002
@@ -56,10 +72,33 @@ Video Source Requirements
    :status: implemented
    :satisfied_by: REQ-L3-YT-CAPTION-CAPTURE-001
 
-   The CE shall combine the `context source` indicator with the `Connect Video To Current Tab` button.
-   The `indicator` shall be red when not connected
-   The `indicator` shall be yellow when connected but no `context text` has been yet received
-   The `indicator` shall be green when `context source` and `context text` are set
+   The CE shall display one context-status indicator beside the connect control.
+
+.. req:: REQ-CE-VIS-002A: Disconnected status
+   :id: REQ-CE-VIS-002A
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-YT-CAPTION-CAPTURE-001
+
+   When no context source is bound, the CE shall show a red context indicator.
+
+.. req:: REQ-CE-VIS-002B: Waiting status
+   :id: REQ-CE-VIS-002B
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-YT-CAPTION-CAPTURE-001
+
+   When a context source is bound without received context text, the CE shall
+   show a yellow context indicator.
+
+.. req:: REQ-CE-VIS-002C: Connected status
+   :id: REQ-CE-VIS-002C
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-YT-CAPTION-CAPTURE-001
+
+   When a context source and context text are available, the CE shall show a
+   green context indicator.
 
 .. req:: REQ-CE-VIS-003: Collect Context
    :id: REQ-CE-VIS-003
@@ -67,7 +106,16 @@ Video Source Requirements
    :status: implemented
    :satisfied_by: REQ-L3-YT-CAPTION-CAPTURE-001
 
-   While the `context source` is set the CE shall monitor and store the `closed captions`
+   While a context source is bound, the CE shall monitor closed captions.
+
+.. req:: REQ-CE-VIS-003A: Store collected context
+   :id: REQ-CE-VIS-003A
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-YT-CAPTION-CAPTURE-001
+
+   While a context source is bound, the CE shall store collected closed-caption
+   text for later AI prompts.
 
 .. req:: REQ-CE-VIS-004: Free Context
    :id: REQ-CE-VIS-004
@@ -75,7 +123,7 @@ Video Source Requirements
    :status: implemented
    :satisfied_by: REQ-L3-YT-CONTEXT-RETENTION-001
 
-   Every 5 minutes the CS shall purge all of the stored `closed captions` which are older than 5 minutes
+   The CE shall purge stored closed captions older than five minutes.
 
 .. req:: REQ-CE-VIS-005: Connect Button
    :id: REQ-CE-VIS-005
@@ -83,7 +131,8 @@ Video Source Requirements
    :status: implemented
    :satisfied_by: REQ-L3-YT-CONTEXT-RETENTION-001
 
-   When the video is changed the CS shall clear `context text`
+   When the bound YouTube video changes, the CE shall clear the previous
+   context text.
 
 Video Library Requirements
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -102,7 +151,8 @@ Video Library Requirements
    :status: implemented
    :satisfied_by: REQ-L3-SP-CATALOG-INITIALIZATION-001
 
-   The CE shall initialise `suggested videos` from hard coded source and `local stored source`
+   When the CE initializes, the CE shall initialize suggested videos from the
+   bundled catalog and the locally stored catalog.
 
 .. req:: REQ-CE-LIB-003: Request Suggested Video Updates
    :id: REQ-CE-LIB-003
@@ -110,9 +160,8 @@ Video Library Requirements
    :status: implemented
    :satisfied_by: REQ-L3-SP-CATALOG-INITIALIZATION-001
 
-   When the CE is initialised then
-   the CE shall send `suggested videos request` to BS
-   `suggested videos request` shall contain the `current suggested version`
+   When the CE initializes, the CE shall send the current catalog version to
+   the BS with the catalog update request.
 
 .. req:: REQ-CE-LIB-004: Apply Suggested Video Updates
    :id: REQ-CE-LIB-004
@@ -120,8 +169,17 @@ Video Library Requirements
    :status: implemented
    :satisfied_by: REQ-L3-SP-CATALOG-DELTA-MERGE-001
 
-   When the CE received `suggested videos response` from BS then
-   the CE shall update the `suggested videos`, `local stored source` and `current suggested version`
+   When the CE receives a catalog response from the BS, the CE shall apply the
+   response to the displayed catalog and locally stored catalog.
+
+.. req:: REQ-CE-LIB-004A: Update catalog version
+   :id: REQ-CE-LIB-004A
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-SP-CATALOG-DELTA-MERGE-001
+
+   When the CE receives a catalog response with a new version, the CE shall
+   persist that catalog version.
 
 .. req:: REQ-CE-LIB-005: Navigate Video Hierarchy
    :id: REQ-CE-LIB-005
@@ -129,7 +187,7 @@ Video Library Requirements
    :status: implemented
    :satisfied_by: REQ-L3-SP-CATALOG-HIERARCHY-001
 
-   The `suggested videos` shall be navigatable heararchically within a catagorised structure
+   The CE shall present suggested videos in a navigable, categorized hierarchy.
 
 .. req:: REQ-CE-LIB-008: Open Video
    :id: REQ-CE-LIB-008
@@ -137,8 +195,17 @@ Video Library Requirements
    :status: implemented
    :satisfied_by: REQ-L3-SP-CATALOG-HIERARCHY-001, REQ-L3-BG-TAB-CONTROL-001
 
-   When a video in `suggested videos` is selected then
-   CE shall open the video in a new tab and set it as the `context source`
+   When the user selects a suggested video, the CE shall open that video in a
+   new browser tab.
+
+.. req:: REQ-CE-LIB-008A: Bind selected video
+   :id: REQ-CE-LIB-008A
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-BG-TAB-CONTROL-001
+
+   When the CE opens a selected suggested video, the CE shall bind that tab as
+   the context source.
 
 .. req:: REQ-CE-LIB-009: Search Suggested Videos
    :id: REQ-CE-LIB-009
@@ -154,7 +221,25 @@ Video Library Requirements
    :status: open
    :satisfied_by: REQ-L3-SP-WATCH-LATER-CONTROL-001
 
-   The `suggested videos` in the sidepanel shall contain a small star button to set/unset `watch later` for that video and store locally
+   The suggested-video list shall display a star control for each video.
+
+.. req:: REQ-CE-LIB-006A: Toggle Watch Later
+   :id: REQ-CE-LIB-006A
+   :priority: M
+   :status: open
+   :satisfied_by: REQ-L3-SP-WATCH-LATER-CONTROL-001
+
+   When the user activates a suggested video's star control, the CE shall toggle
+   that video's Watch Later state.
+
+.. req:: REQ-CE-LIB-006B: Persist Watch Later
+   :id: REQ-CE-LIB-006B
+   :priority: M
+   :status: open
+   :satisfied_by: REQ-L3-SP-WATCH-LATER-PERSISTENCE-001
+
+   When a Watch Later state changes, the CE shall persist it in extension-local
+   storage.
 
 .. req:: REQ-CE-LIB-007: Watch Later Section
    :id: REQ-CE-LIB-007
@@ -162,7 +247,7 @@ Video Library Requirements
    :status: open
    :satisfied_by: REQ-L3-SP-WATCH-LATER-PERSISTENCE-001, REQ-L3-SP-WATCH-LATER-SECTION-001
 
-   The `suggested videos` in the sidepanel shall contain section to show videos marked `watch later`
+   The CE shall display a dedicated section containing videos marked Watch Later.
 
 .. req:: REQ-CE-LIB-010: Collapse on connect
    :id: REQ-CE-LIB-010
@@ -181,8 +266,7 @@ AI Source Requirements
    :status: implemented
    :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001
 
-   The CE shall contain a dropdown menu to select the `ai type`
-   The `ai type` shall contain the options `local`, `browser` and `API Key`
+   The CE shall display a dropdown containing `Local`, `Browser`, and `API Key`.
 
 .. req:: REQ-CE-AIS-002: Connect Button
    :id: REQ-CE-AIS-002
@@ -190,7 +274,27 @@ AI Source Requirements
    :status: implemented
    :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001, REQ-L3-BG-TAB-CONTROL-001
 
-   When `ai type` is `browser`, the CE shall contain a "Connect AI To Current Tab" button. When pressed, the CS shall connect the active tab if it is a supported AI web tab; otherwise, it shall open the configured `ai URL` and connect that tab as the `ai source`.
+   When browser AI mode is selected, the CE shall display a
+   `Connect AI To Current Tab` button.
+
+.. req:: REQ-CE-AIS-002A: Connect supported browser tab
+   :id: REQ-CE-AIS-002A
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001
+
+   When the user presses `Connect AI To Current Tab` while a supported AI web
+   tab is active, the CE shall bind that tab as the AI source.
+
+.. req:: REQ-CE-AIS-002B: Open configured browser AI
+   :id: REQ-CE-AIS-002B
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001
+
+   When the user presses `Connect AI To Current Tab` while no supported AI web
+   tab is active, the CE shall open the configured AI URL and bind the resulting
+   tab as the AI source.
 
 .. req:: REQ-CE-AIS-003: Local Model Name
    :id: REQ-CE-AIS-003
@@ -198,7 +302,7 @@ AI Source Requirements
    :status: implemented
    :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001
 
-   when `ai type` == `local`, the CE shall contain a "Model Name" `input field`
+   When local AI mode is selected, the CE shall display a `Model Name` field.
 
 .. req:: REQ-CE-AIS-004: API Key Input
    :id: REQ-CE-AIS-004
@@ -206,9 +310,23 @@ AI Source Requirements
    :status: implemented
    :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001
 
-   when `ai type` == `API Key`, the CE shall contain a "API Key" `input field`
-   the `input field` shall be hideable with a `show key` checkbox
-   the `input field` shall not be accessible from outside the CE
+   When API-key mode is selected, the CE shall display an `API Key` field.
+
+.. req:: REQ-CE-AIS-004A: Hide API key
+   :id: REQ-CE-AIS-004A
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001
+
+   When the user toggles `Show key`, the CE shall show or mask the API-key field.
+
+.. req:: REQ-CE-AIS-004B: Protect API key
+   :id: REQ-CE-AIS-004B
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001
+
+   The CE shall keep the configured API key in extension-local storage.
 
 .. req:: REQ-CE-AIS-005: Connect Status
    :id: REQ-CE-AIS-005
@@ -216,10 +334,33 @@ AI Source Requirements
    :status: implemented
    :satisfied_by: REQ-L3-AI-SOURCE-STATUS-001
 
-   The CE shall contain an `indicator` of the current `ai source`
-   The `indicator` shall be red when not connected
-   The `indicator` shall be yellow when connected but no `conversation` has been started yet
-   The `indicator` shall be green when there is an `ai source` and `conversation` has been started
+   The CE shall display an indicator for the current AI source.
+
+.. req:: REQ-CE-AIS-005A: Disconnected AI status
+   :id: REQ-CE-AIS-005A
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-AI-SOURCE-STATUS-001
+
+   When no AI source is available, the CE shall show a red AI-source indicator.
+
+.. req:: REQ-CE-AIS-005B: Connected AI status
+   :id: REQ-CE-AIS-005B
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-AI-SOURCE-STATUS-001
+
+   When an AI source is available but no conversation has started, the CE shall
+   show a yellow AI-source indicator.
+
+.. req:: REQ-CE-AIS-005C: Active AI status
+   :id: REQ-CE-AIS-005C
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-AI-SOURCE-STATUS-001
+
+   When an AI source is available and a conversation has started, the CE shall
+   show a green AI-source indicator.
 
 .. req:: REQ-CE-AIS-006: Reset context on model change
    :id: REQ-CE-AIS-006
@@ -235,7 +376,17 @@ AI Source Requirements
    :status: implemented
    :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001, REQ-L3-AI-BROWSER-INJECTION-001
 
-   When `ai type` is `browser`, the user presses the `ask ai button` with a non-empty `question prompt`, and no `ai source` is set, the CS shall open `ai URL` from the settings menu, connect that tab as the `ai source`, wait for it to load, and paste the `ai prompt`.
+   When browser mode is active, no AI source is bound, and the user submits a
+   non-empty question, the CE shall open the configured AI URL and bind it.
+
+.. req:: REQ-CE-AIS-007A: Paste browser prompt
+   :id: REQ-CE-AIS-007A
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-AI-BROWSER-INJECTION-001
+
+   When browser mode becomes ready with a non-empty question, the CE shall wait
+   for the AI tab and paste the generated prompt without submitting it.
 
 Chat Requirements
 ~~~~~~~~~~~~~~~~~
@@ -254,8 +405,16 @@ Chat Requirements
    :status: implemented
    :satisfied_by: REQ-L3-SP-PAUSE-SUBMISSION-001
 
-   The CE shall contain an `ask ai button`
-   When the `ask ai button` is pressed the CE shall pause the video
+   The CE shall display an `Ask AI` button.
+
+.. req:: REQ-CE-CHT-002A: Pause on submit
+   :id: REQ-CE-CHT-002A
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-SP-PAUSE-SUBMISSION-001
+
+   When the user submits a non-empty question, the CE shall pause the bound
+   YouTube video.
 
 .. req:: REQ-CE-CHT-003: Focus Empty Question
    :id: REQ-CE-CHT-003
@@ -272,8 +431,18 @@ Chat Requirements
    :satisfied_by: REQ-L3-SP-CONTEXT-PROMPT-001
    :verified_by: TEST-CE-CHT-002
 
-   For a new conversation, the CS shall include the user's `ai preferences`, video title, chapter, current transcript context, and question in the `ai request`.
-   For subsequent requests, the CS shall send only information that changed. It shall not resend transcript context when that context is unchanged.
+   For a new conversation, the CE shall include AI preferences, video metadata,
+   current transcript context, and the question in the AI request.
+
+.. req:: REQ-CE-CHT-004A: Follow-up prompt changes
+   :id: REQ-CE-CHT-004A
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-SP-CONTEXT-PROMPT-001
+   :verified_by: TEST-CE-CHT-002
+
+   For a follow-up request, the CE shall omit transcript and video information
+   that has not changed.
 
 .. req:: REQ-CE-CHT-005: Gemini Video URL Prompt
    :id: REQ-CE-CHT-005
@@ -281,11 +450,20 @@ Chat Requirements
    :status: open
    :satisfied_by: REQ-L3-SP-GEMINI-INITIAL-PROMPT-001, REQ-L3-SP-GEMINI-FOLLOWUP-PROMPT-001
 
-   CS shall generate the `ai request` as follows only for Google Gemini:
-   - "My preferences are `ai preferences` my details are `my details` I am watching YT Video {Video URL} at {Video Timestamp} My Question: {`question prompt`}"
-   - for subsequent `ai request`, only the changing information shall be filled i.e dont send Video Title unless a new video is opened
+   When a Gemini request starts a new conversation, the CE shall include user
+   preferences, user details, the YouTube URL, the video timestamp, and the
+   question.
 
    :Note: This is because Gemini can uniquely access video transcripts, includes `API Key` and `web browser` modes
+
+.. req:: REQ-CE-CHT-005A: Gemini follow-up prompt
+   :id: REQ-CE-CHT-005A
+   :priority: M
+   :status: open
+   :satisfied_by: REQ-L3-SP-GEMINI-FOLLOWUP-PROMPT-001
+
+   When a Gemini follow-up request is sent, the CE shall omit unchanged video
+   URL, timestamp, and context fields.
 
 .. req:: REQ-CE-CHT-006: Paste to Browser AI
    :id: REQ-CE-CHT-006
@@ -293,9 +471,18 @@ Chat Requirements
    :status: implemented
    :satisfied_by: REQ-L3-AI-BROWSER-INJECTION-001, REQ-L3-BG-TAB-CONTROL-001
 
-   When `ai type` == `browser` and `ask ai button` is pressed and the `question prompt` is not empty the CS shall:
-   - Navigate to the `ai source` tab
-   - Paste the `ai request`
+   When browser mode is selected and a non-empty question is submitted, the CE
+   shall activate the bound AI tab.
+
+.. req:: REQ-CE-CHT-006A: Paste browser request
+   :id: REQ-CE-CHT-006A
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-AI-BROWSER-INJECTION-001
+
+   When browser mode is selected and a non-empty question is submitted, the CE
+   shall paste the generated AI request into the bound AI tab without submitting
+   it.
 
    :Note: We cannot automatically submit as this may violate the providers ToS and must leave this step to the user
 
@@ -305,8 +492,16 @@ Chat Requirements
    :status: implemented
    :satisfied_by: REQ-L3-BG-TAB-CONTROL-001, REQ-L3-SP-QUESTION-CLEAR-001
 
-   The CS shall contain a `back to Youtube` button
-   when `back to Youtube` is pressed, the CS shall clear `question prompt` and switch back to `context source` tab
+   The CE shall display a `Back to YouTube` button.
+
+.. req:: REQ-CE-CHT-007A: Return to YouTube
+   :id: REQ-CE-CHT-007A
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-BG-TAB-CONTROL-001, REQ-L3-SP-QUESTION-CLEAR-001
+
+   When `Back to YouTube` is pressed, the CE shall clear the question prompt
+   and activate the bound YouTube tab.
 
 .. req:: REQ-CE-CHT-008: Direct AI Request
    :id: REQ-CE-CHT-008
@@ -314,8 +509,17 @@ Chat Requirements
    :status: implemented
    :satisfied_by: REQ-L3-BG-RUNTIME-DISPATCH-001, REQ-L3-AI-API-PROVIDERS-001, REQ-L3-AI-OLLAMA-001
 
-   When `ai type` == `API key` or `local` and `ask ai button` is pressed and the `question prompt` is not empty the CS shall:
-   send `ai request` to the selected provider. For API-key mode, supported providers shall include OpenAI, Google Gemini, Anthropic, and xAI Grok.
+   When API-key or local mode is selected and a non-empty question is submitted,
+   the CE shall send the AI request to the selected provider.
+
+.. req:: REQ-CE-CHT-008A: Supported API providers
+   :id: REQ-CE-CHT-008A
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-AI-API-PROVIDERS-001
+
+   In API-key mode, the CE shall support OpenAI, Google Gemini, Anthropic, and
+   xAI Grok.
 
 .. req:: REQ-CE-CHT-010: Create Chat Window
    :id: REQ-CE-CHT-010
@@ -323,9 +527,8 @@ Chat Requirements
    :status: implemented
    :satisfied_by: REQ-L3-SP-CHAT-RENDERING-001, REQ-L3-AI-API-PROVIDERS-001, REQ-L3-AI-OLLAMA-001
 
-   When `ai type` == `API key` or `local` and `ai request` is sent then the CS shall:
-   - create a `chat window` to continue the conversation with the ai and
-   - post the user's queries in the `chat window`
+   When API-key or local mode sends an AI request, the CE shall create a chat
+   thread and display the user's query.
 
 
 .. req:: REQ-CE-CHT-009: Send Responses to Backend
@@ -334,8 +537,8 @@ Chat Requirements
    :status: open
    :satisfied_by: REQ-L3-SP-RESPONSE-CONSENT-001, REQ-L3-SP-RESPONSE-PAYLOAD-001
 
-   When the CS receives an `ai response` then the CS shall:
-   - Send the `question prompt`, `video timestamp` and `ai response` to the BS
+   When consent is granted and the CE receives an AI response, the CE shall
+   send the question, video timestamp, and AI response to the BS.
 
    :Note: response in sent to BS to use for future features (showing other's questions+responses) MUST ensure this is in the Privacy policy/Permissions
 
@@ -346,9 +549,8 @@ Chat Requirements
    :status: implemented
    :satisfied_by: REQ-L3-SP-CHAT-RENDERING-001, REQ-L3-AI-API-PROVIDERS-001, REQ-L3-AI-OLLAMA-001
 
-   When the CS receives an `ai response` then the CS shall:
-   - format the response with katex
-   - display the result in `chat window`
+   When the CE receives an AI response, the CE shall render the response with
+   KaTeX and Markdown formatting in the chat thread.
 
 .. req:: REQ-CE-CHT-012: Quick Prompts
    :id: REQ-CE-CHT-012
@@ -356,8 +558,16 @@ Chat Requirements
    :status: implemented
    :satisfied_by: REQ-L3-SP-QUICK-PROMPT-001
 
-   When the CS shall contain 4 `quick prompt` buttons
-   the `quick prompt` buttons shall directly send the `ai request` with the question being the button text
+   The CE shall display four quick-prompt buttons.
+
+.. req:: REQ-CE-CHT-012A: Quick prompt submission
+   :id: REQ-CE-CHT-012A
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-SP-QUICK-PROMPT-001
+
+   When a quick-prompt button is pressed, the CE shall submit its configured
+   text as the question.
 
 
 .. req:: REQ-CE-CHT-013: Voice Input
@@ -366,7 +576,17 @@ Chat Requirements
    :status: implemented
    :satisfied_by: REQ-L3-SP-VOICE-INPUT-001
 
-   The CS shall provide a voice input button for both the chat follow-up prompt and the question prompt. When pressed, the button shall transcribe speech and append the recognized text to the corresponding prompt.
+   The CE shall provide voice input controls for the question and follow-up
+   prompts.
+
+.. req:: REQ-CE-CHT-013A: Append voice text
+   :id: REQ-CE-CHT-013A
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-SP-VOICE-INPUT-001
+
+   When voice recognition succeeds, the CE shall append recognized text to the
+   prompt from which voice input was activated.
 
 .. req:: REQ-CE-CHT-014: Enter Handling
    :id: REQ-CE-CHT-014
@@ -374,7 +594,17 @@ Chat Requirements
    :status: implemented
    :satisfied_by: REQ-L3-SP-ENTER-SUBMISSION-001
 
-   When Enter is pressed while the chat follow-up input or question prompt is focused, the CE shall submit the question to the configured AI mode. Shift+Enter in the multiline question prompt shall insert a newline.
+   When Enter is pressed in the question or follow-up prompt, the CE shall
+   submit that prompt.
+
+.. req:: REQ-CE-CHT-014A: Shift Enter newline
+   :id: REQ-CE-CHT-014A
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-SP-ENTER-SUBMISSION-001
+
+   When Shift+Enter is pressed in the multiline question prompt, the CE shall
+   insert a newline instead of submitting.
 
 
 Settings Requirements
@@ -386,7 +616,17 @@ Settings Requirements
    :status: implemented
    :satisfied_by: REQ-L3-SP-SETTINGS-VIEW-001
 
-   When the Settings button is pressed, the CE shall replace the main sidepanel content with a dedicated settings view. Closing the settings view shall restore the main content and its previous UI state.
+   When the Settings button is pressed, the CE shall replace the main side-panel
+   content with a dedicated settings view.
+
+.. req:: REQ-CE-SET-001A: Restore settings view
+   :id: REQ-CE-SET-001A
+   :priority: M
+   :status: implemented
+   :satisfied_by: REQ-L3-SP-SETTINGS-VIEW-001
+
+   When the settings view is closed, the CE shall restore the previous main
+   side-panel content and UI state.
 
 .. req:: REQ-CE-SET-002: Lookback
    :id: REQ-CE-SET-002
@@ -402,7 +642,16 @@ Settings Requirements
    :status: implemented
    :satisfied_by: REQ-L3-SP-CONTEXT-VISIBILITY-001
 
-   The settings menu shall allow the user to show or hide the transcript context section. The preference shall persist between side panel sessions and default to visible.
+   The settings menu shall allow the user to show or hide the transcript context
+   section.
+
+.. req:: REQ-CE-SET-003A: Persist context visibility
+   :id: REQ-CE-SET-003A
+   :priority: M
+   :status: implemented
+   :satisfied_by: REQ-L3-SP-CONTEXT-VISIBILITY-001
+
+   The CE shall persist context-section visibility and default it to visible.
 
 .. req:: REQ-CE-SET-004: ai preferences
    :id: REQ-CE-SET-004
@@ -410,7 +659,25 @@ Settings Requirements
    :status: implemented
    :satisfied_by: REQ-L3-SP-CONTEXT-PROMPT-001, REQ-L3-SP-AI-PREFERENCE-PERSISTENCE-001
 
-   The settings menu shall contain a text field for `ai preferences`. The CS shall persist these preferences and include them at the start of each new AI conversation.
+   The settings menu shall contain a text field for AI preferences.
+
+.. req:: REQ-CE-SET-004A: Persist AI preferences
+   :id: REQ-CE-SET-004A
+   :priority: M
+   :status: implemented
+   :satisfied_by: REQ-L3-SP-AI-PREFERENCE-PERSISTENCE-001
+
+   When the user changes AI preferences, the CE shall persist them for later
+   side-panel sessions.
+
+.. req:: REQ-CE-SET-004B: Apply AI preferences
+   :id: REQ-CE-SET-004B
+   :priority: M
+   :status: implemented
+   :satisfied_by: REQ-L3-SP-CONTEXT-PROMPT-001
+
+   When a new AI conversation starts, the CE shall include the persisted AI
+   preferences in the initial request.
 
    Information: Preferences may include instructions such as "prefer Amazon for shopping" or "when I ask for in-depth details or how to implement something, mention possible existing projects which achieve a similar function".
 
@@ -421,7 +688,25 @@ Settings Requirements
    :status: implemented
    :satisfied_by: REQ-L3-SP-AI-URL-PERSISTENCE-001
 
-   The settings menu shall contain a URL field where the user can set their preferred AI website. The URL shall use HTTPS, or HTTP on a local loopback address, persist between side panel sessions, and default to `https://www.google.com/search?udm=50`.
+   The settings menu shall contain a URL field for the preferred AI website.
+
+.. req:: REQ-CE-SET-006A: Validate preferred AI URL
+   :id: REQ-CE-SET-006A
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-SP-AI-URL-PERSISTENCE-001
+
+   When the preferred AI URL is changed, the CE shall accept HTTPS URLs and
+   HTTP URLs for local loopback addresses.
+
+.. req:: REQ-CE-SET-006B: Persist preferred AI URL
+   :id: REQ-CE-SET-006B
+   :priority: Must
+   :status: implemented
+   :satisfied_by: REQ-L3-SP-AI-URL-PERSISTENCE-001
+
+   The CE shall persist the preferred AI URL and default to
+   `https://www.google.com/search?udm=50`.
 
 
 Debug Requirements
@@ -432,4 +717,22 @@ Debug Requirements
    :status: implemented
    :satisfied_by: REQ-L3-SP-DIAGNOSTICS-001
 
-   The CS shall send logging info to the BS (will be disabled in Production)
+   When non-production diagnostics are enabled, the CE shall send diagnostic
+   events to the BS.
+
+.. req:: REQ-CE-DEB-002: Disable diagnostics
+   :id: REQ-CE-DEB-002
+   :priority: M
+   :status: implemented
+   :satisfied_by: REQ-L3-SP-DIAGNOSTICS-001
+
+   When the CE runs in production, the CE shall not send diagnostic events.
+
+.. req:: REQ-CE-DEB-003: Privacy-safe diagnostics
+   :id: REQ-CE-DEB-003
+   :priority: M
+   :status: implemented
+   :satisfied_by: REQ-L3-SP-DIAGNOSTICS-001
+
+   When the CE sends diagnostics, it shall omit API keys, request bodies, and
+   response bodies.

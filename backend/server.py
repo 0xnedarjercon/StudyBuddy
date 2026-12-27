@@ -211,6 +211,8 @@ class Recommendation(BaseModel):
     description: str = ""
     tags: list[str] = Field(default_factory=list)
     playlist_ids: list[str] = Field(default_factory=list)
+    watch_later: bool = False
+
 
 class RecommendationPlaylist(BaseModel):
     id: str

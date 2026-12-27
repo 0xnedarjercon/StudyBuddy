@@ -17,9 +17,16 @@ Layout Module
    :status: implemented
    :satisfied_by: IMPL-sidepanel-initializeCollapsiblePanels
 
-   The side-panel layout shall render the settings control, video library,
-   and AI source as independent sections or collapsible panels and shall
-   restore the main view after settings closes.
+   The side panel shall render the settings control, video library, and AI
+   source as independent sections or collapsible panels.
+
+.. req:: REQ-L3-SP-LAYOUT-002: Restore Main View
+   :id: REQ-L3-SP-LAYOUT-002
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-initializeCollapsiblePanels
+
+   When settings closes, the side panel shall restore the previous main view.
 
 .. req:: REQ-L3-SP-SETTINGS-VIEW-001: Settings View
    :id: REQ-L3-SP-SETTINGS-VIEW-001
@@ -39,9 +46,26 @@ Content Script Module
    :status: implemented
    :satisfied_by: IMPL-content-getCleanContext, IMPL-content-handlePauseAndGetContext
 
-   The YouTube content script shall collect captions while bound to a video,
-   return context for the configured lookback period, and pause/resume the
-   player when requested by the side panel.
+   While bound to a YouTube video, the content script shall collect caption
+   segments.
+
+.. req:: REQ-L3-YT-CAPTION-CAPTURE-002: Context Return
+   :id: REQ-L3-YT-CAPTION-CAPTURE-002
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-content-getCleanContext
+
+   When the side panel requests context, the content script shall return caption
+   text within the configured lookback period.
+
+.. req:: REQ-L3-YT-CAPTION-CONTROL-001: Pause and Resume
+   :id: REQ-L3-YT-CAPTION-CONTROL-001
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-content-handlePauseAndGetContext
+
+   When the side panel requests submission pause control, the content script
+   shall pause or resume the bound YouTube player.
 
 .. req:: REQ-L3-YT-CONTEXT-RETENTION-001: Caption Retention
    :id: REQ-L3-YT-CONTEXT-RETENTION-001
@@ -49,8 +73,17 @@ Content Script Module
    :status: implemented
    :satisfied_by: IMPL-content-pruneCaptionHistory
 
-   The YouTube content script shall discard caption entries older than five
-   minutes and shall clear caption state when the YouTube video changes.
+   When a caption entry is older than five minutes, the YouTube content script
+   shall discard that entry.
+
+.. req:: REQ-L3-YT-CONTEXT-RETENTION-002: Clear Changed Video Context
+   :id: REQ-L3-YT-CONTEXT-RETENTION-002
+   :priority: M
+   :status: implemented
+   :satisfied_by: IMPL-content-resetIfVideoChanged
+
+   When the YouTube video ID changes, the content script shall clear stored
+   caption state for the previous video.
 
 Side Panel Module
 -----------------
@@ -62,9 +95,17 @@ Side Panel Module
    :satisfied_by: IMPL-sidepanel-getCachedContextIdentity, IMPL-sidepanel-cacheContextIdentity, IMPL-sidepanel-buildContextualAiPrompt
    :verified_by: TEST-CE-CHT-002
 
-   The side panel shall construct an initial contextual prompt containing
-   preferences, video metadata, current transcript context, and the question.
-   Follow-up prompts shall omit unchanged context.
+   When a new conversation starts, the side panel shall construct a prompt
+   containing preferences, video metadata, transcript context, and the question.
+
+.. req:: REQ-L3-SP-CONTEXT-PROMPT-002: Follow-up Prompt Construction
+   :id: REQ-L3-SP-CONTEXT-PROMPT-002
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-getCachedContextIdentity, IMPL-sidepanel-cacheContextIdentity, IMPL-sidepanel-buildContextualAiPrompt
+
+   When a follow-up conversation starts, the side panel shall omit context that
+   has not changed.
 
 .. req:: REQ-L3-SP-QUESTION-VALIDATION-001: Validate Question
    :id: REQ-L3-SP-QUESTION-VALIDATION-001
@@ -99,8 +140,17 @@ Side Panel Module
    :status: implemented
    :satisfied_by: IMPL-sidepanel-handleQuestionKeydown, IMPL-sidepanel-handleFollowupKeydown
 
-   The side panel shall submit with Enter when a prompt is focused and shall
-   insert a newline for Shift+Enter in the multiline question prompt.
+   When Enter is pressed with the question or follow-up prompt focused, the side
+   panel shall submit that prompt.
+
+.. req:: REQ-L3-SP-ENTER-SUBMISSION-002: Shift-Enter Newline
+   :id: REQ-L3-SP-ENTER-SUBMISSION-002
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-handleQuestionKeydown
+
+   When Shift+Enter is pressed in the multiline question prompt, the side panel
+   shall insert a newline instead of submitting.
 
 .. req:: REQ-L3-SP-QUICK-PROMPT-001: Quick Prompt Submission
    :id: REQ-L3-SP-QUICK-PROMPT-001
@@ -117,8 +167,26 @@ Side Panel Module
    :status: implemented
    :satisfied_by: IMPL-sidepanel-appendUserBubble, IMPL-sidepanel-updateOrCreateAiBubble, IMPL-sidepanel-clearChatThread, IMPL-sidepanel-handleAiResultMessage
 
-   The side panel chat module shall render user and streamed AI messages,
-   clear the thread when context changes, and display final provider responses.
+   The side panel chat module shall render user messages and streamed AI
+   messages.
+
+.. req:: REQ-L3-SP-CHAT-RENDERING-002: Clear Chat on Context Change
+   :id: REQ-L3-SP-CHAT-RENDERING-002
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-clearChatThread
+
+   When the bound video or AI context changes, the side panel shall clear the
+   existing chat thread.
+
+.. req:: REQ-L3-SP-CHAT-RENDERING-003: Final Provider Response
+   :id: REQ-L3-SP-CHAT-RENDERING-003
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-handleAiResultMessage
+
+   When the provider sends a final response, the side panel shall display that
+   response in the chat thread.
 
 .. req:: REQ-L3-SP-LOOKBACK-PERSISTENCE-001: Lookback Persistence
    :id: REQ-L3-SP-LOOKBACK-PERSISTENCE-001
@@ -167,8 +235,26 @@ Side Panel Module
    :status: implemented
    :satisfied_by: IMPL-sidepanel-startVoiceInput, IMPL-sidepanel-stopVoiceInput, IMPL-sidepanel-appendVoiceTranscript, IMPL-sidepanel-speechRecognitionErrorMessage
 
-   The side panel shall use browser speech recognition for both initial and
-   follow-up prompts and shall expose recording and recognition error states.
+   When voice input is activated, the side panel shall capture speech using
+   browser speech recognition.
+
+.. req:: REQ-L3-SP-VOICE-INPUT-002: Voice Input Targets
+   :id: REQ-L3-SP-VOICE-INPUT-002
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-startVoiceInput, IMPL-sidepanel-stopVoiceInput, IMPL-sidepanel-appendVoiceTranscript
+
+   The side panel shall support voice input for both the initial question and
+   follow-up prompt fields.
+
+.. req:: REQ-L3-SP-VOICE-INPUT-003: Voice Input Errors
+   :id: REQ-L3-SP-VOICE-INPUT-003
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-speechRecognitionErrorMessage
+
+   When voice recognition fails or is unsupported, the side panel shall expose
+   a visible error state.
 
 .. req:: REQ-L3-SP-CATALOG-INITIALIZATION-001: Catalog Initialization
    :id: REQ-L3-SP-CATALOG-INITIALIZATION-001
@@ -176,8 +262,17 @@ Side Panel Module
    :status: implemented
    :satisfied_by: IMPL-sidepanel-normalizeRecommendationCatalog, IMPL-sidepanel-loadRecommendations
 
-   The recommendation module shall initialize the built-in and local catalogs
-   and request backend updates.
+   When the side panel initializes, the recommendation module shall load the
+   built-in and locally stored catalogs.
+
+.. req:: REQ-L3-SP-CATALOG-INITIALIZATION-002: Catalog Update Request
+   :id: REQ-L3-SP-CATALOG-INITIALIZATION-002
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-loadRecommendations
+
+   When the side panel initializes, the recommendation module shall request
+   catalog updates from the backend.
 
 .. req:: REQ-L3-SP-CATALOG-DELTA-MERGE-001: Catalog Delta Merge
    :id: REQ-L3-SP-CATALOG-DELTA-MERGE-001
@@ -185,8 +280,17 @@ Side Panel Module
    :status: implemented
    :satisfied_by: IMPL-sidepanel-mergeRecommendationCatalogs, IMPL-sidepanel-applyRecommendationUpdates
 
-   The recommendation module shall merge a full catalog or apply playlist and
-   video upserts and deletions received from the backend.
+   When the backend returns a full catalog, the recommendation module shall
+   replace the local displayed catalog with that catalog.
+
+.. req:: REQ-L3-SP-CATALOG-DELTA-MERGE-002: Catalog Delta Items
+   :id: REQ-L3-SP-CATALOG-DELTA-MERGE-002
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-mergeRecommendationCatalogs, IMPL-sidepanel-applyRecommendationUpdates
+
+   When the backend returns catalog updates, the recommendation module shall
+   apply playlist and video upserts and deletions.
 
 .. req:: REQ-L3-SP-CATALOG-HIERARCHY-001: Catalog Hierarchy Rendering
    :id: REQ-L3-SP-CATALOG-HIERARCHY-001
@@ -257,8 +361,8 @@ Side Panel Module
    :priority: M
    :status: open
 
-   The side panel shall submit the question, video timestamp, and AI response
-   to the backend after consent is granted.
+   When response submission is consented, the side panel shall submit the
+   question, video timestamp, and AI response to the backend.
 
 Background Module
 -----------------
@@ -269,9 +373,26 @@ Background Module
    :status: implemented
    :satisfied_by: IMPL-background-dispatchAiPrompt, IMPL-background-handleRuntimeMessage
 
-   The service worker shall dispatch side-panel AI requests to API, Ollama,
-   browser-tab, or YouTube return handlers and shall return the result by the
-   extension runtime message channel.
+   When the side panel sends an API or Ollama request, the service worker shall
+   dispatch that request to the matching AI service.
+
+.. req:: REQ-L3-BG-RUNTIME-DISPATCH-002: Browser Tab Dispatch
+   :id: REQ-L3-BG-RUNTIME-DISPATCH-002
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-background-dispatchAiPrompt, IMPL-background-handleRuntimeMessage
+
+   When the side panel sends a browser-tab request, the service worker shall
+   dispatch it to the bound browser tab.
+
+.. req:: REQ-L3-BG-RUNTIME-DISPATCH-003: AI Result Return
+   :id: REQ-L3-BG-RUNTIME-DISPATCH-003
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-background-handleRuntimeMessage
+
+   When an AI service or tab injector produces a result, the service worker
+   shall return that result through the extension runtime message channel.
 
 .. req:: REQ-L3-BG-TAB-CONTROL-001: Bound Tab Control
    :id: REQ-L3-BG-TAB-CONTROL-001
@@ -279,8 +400,17 @@ Background Module
    :status: implemented
    :satisfied_by: IMPL-background-sendToBoundBrowserTab, IMPL-background-switchBackToYouTubeTab
 
-   The service worker shall activate a bound AI tab for prompt injection and
-   shall restore the bound YouTube tab when return-to-video is requested.
+   When prompt injection is requested, the service worker shall activate the
+   bound AI tab.
+
+.. req:: REQ-L3-BG-TAB-CONTROL-002: Restore YouTube Tab
+   :id: REQ-L3-BG-TAB-CONTROL-002
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-background-switchBackToYouTubeTab
+
+   When return-to-video is requested, the service worker shall activate the
+   bound YouTube tab.
 
 AI Source Module
 ----------------
@@ -291,9 +421,35 @@ AI Source Module
    :status: implemented
    :satisfied_by: IMPL-sidepanel-updateModeUI, IMPL-sidepanel-handleAiModeChange, IMPL-sidepanel-bindAiTab, IMPL-sidepanel-isAiWebTab, IMPL-sidepanel-connectAiTab, IMPL-sidepanel-createAndBindAiTab, IMPL-sidepanel-requestAiUrlPermission, IMPL-sidepanel-getApiProviderSettings, IMPL-sidepanel-updateApiProviderUI
 
-   The AI source module shall configure local, browser, and API-key modes;
-   persist provider/model/API settings; validate and connect supported AI tabs;
-   and open the configured HTTPS or loopback URL when needed.
+   When the user selects an AI mode, the AI source module shall configure the
+   corresponding local, browser, or API-key behavior.
+
+.. req:: REQ-L3-AI-SOURCE-CONFIG-002: Persist AI Settings
+   :id: REQ-L3-AI-SOURCE-CONFIG-002
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-getApiProviderSettings, IMPL-sidepanel-updateApiProviderUI
+
+   When provider, model, or API settings change, the AI source module shall
+   persist them in extension storage.
+
+.. req:: REQ-L3-AI-SOURCE-CONFIG-003: Connect Supported AI Tab
+   :id: REQ-L3-AI-SOURCE-CONFIG-003
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-bindAiTab, IMPL-sidepanel-isAiWebTab, IMPL-sidepanel-connectAiTab
+
+   When a supported browser AI tab is available, the AI source module shall
+   validate and bind that tab.
+
+.. req:: REQ-L3-AI-SOURCE-CONFIG-004: Open Configured AI URL
+   :id: REQ-L3-AI-SOURCE-CONFIG-004
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-requestAiUrlPermission, IMPL-sidepanel-createAndBindAiTab
+
+   When no supported AI tab is available, the AI source module shall open the
+   configured HTTPS or loopback URL.
 
 .. req:: REQ-L3-AI-SOURCE-STATUS-001: Source Status
    :id: REQ-L3-AI-SOURCE-STATUS-001
@@ -301,9 +457,26 @@ AI Source Module
    :status: implemented
    :satisfied_by: IMPL-sidepanel-getAiSourceIdentity, IMPL-sidepanel-setAiIndicator, IMPL-sidepanel-refreshAiIndicator, IMPL-sidepanel-handleAiStatusMessage
 
-   The AI source module shall expose red, yellow, and green status states for
-   disconnected, connected-without-conversation, and connected-with-conversation
-   sources.
+   When no AI source is available, the AI source module shall expose the
+   disconnected status.
+
+.. req:: REQ-L3-AI-SOURCE-STATUS-002: Connected Without Conversation
+   :id: REQ-L3-AI-SOURCE-STATUS-002
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-getAiSourceIdentity, IMPL-sidepanel-refreshAiIndicator
+
+   When an AI source is available without a conversation, the AI source module
+   shall expose the connected-without-conversation status.
+
+.. req:: REQ-L3-AI-SOURCE-STATUS-003: Connected With Conversation
+   :id: REQ-L3-AI-SOURCE-STATUS-003
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-sidepanel-getAiSourceIdentity, IMPL-sidepanel-refreshAiIndicator
+
+   When an AI source is available with a conversation, the AI source module
+   shall expose the connected-with-conversation status.
 
 Shared AI Service Modules
 -------------------------
@@ -315,9 +488,32 @@ Shared AI Service Modules
    :satisfied_by: IMPL-shared-runApiChat, IMPL-shared-requestOpenAiCompatible, IMPL-shared-requestAnthropic, IMPL-shared-requestGoogle
    :verified_by: TEST-extension-OpenAI_and_Grok_use_compatible_chat-completion_APIs, TEST-extension-Anthropic_sends_its_Messages_API_format_and_displays_returned_text, TEST-extension-Google_Gemini_sends_contents_and_displays_candidate_text
 
-   The API service shall construct and stream provider-specific OpenAI,
-   Anthropic, Google, and xAI Grok requests and shall return normalized text
-   to the chat module.
+   The API service shall construct and stream OpenAI-compatible requests.
+
+.. req:: REQ-L3-AI-API-PROVIDERS-002: Anthropic Requests
+   :id: REQ-L3-AI-API-PROVIDERS-002
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-shared-requestAnthropic
+
+   The API service shall construct and stream Anthropic Messages API requests.
+
+.. req:: REQ-L3-AI-API-PROVIDERS-003: Google Requests
+   :id: REQ-L3-AI-API-PROVIDERS-003
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-shared-requestGoogle
+
+   The API service shall construct and stream Google Gemini requests.
+
+.. req:: REQ-L3-AI-API-PROVIDERS-004: Normalize Provider Response
+   :id: REQ-L3-AI-API-PROVIDERS-004
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-shared-runApiChat
+
+   The API service shall return normalized response text to the side-panel chat
+   module.
 
 .. req:: REQ-L3-AI-OLLAMA-001: Local Ollama Requests
    :id: REQ-L3-AI-OLLAMA-001
@@ -325,9 +521,25 @@ Shared AI Service Modules
    :status: implemented
    :satisfied_by: IMPL-shared-runOllamaChat
 
-   The Ollama service shall send chat requests to the configured local model,
-   optionally enable thinking, stream or normalize the response, and surface
-   network or provider errors.
+   The Ollama service shall send chat requests to the configured local model.
+
+.. req:: REQ-L3-AI-OLLAMA-002: Ollama Thinking and Streaming
+   :id: REQ-L3-AI-OLLAMA-002
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-shared-runOllamaChat
+
+   The Ollama service shall stream responses and support the configured thinking
+   option.
+
+.. req:: REQ-L3-AI-OLLAMA-003: Ollama Errors
+   :id: REQ-L3-AI-OLLAMA-003
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-shared-runOllamaChat
+
+   When Ollama networking or provider processing fails, the Ollama service shall
+   return an actionable error to the chat module.
 
 .. req:: REQ-L3-AI-BROWSER-INJECTION-001: Browser Prompt Injection
    :id: REQ-L3-AI-BROWSER-INJECTION-001
@@ -335,8 +547,25 @@ Shared AI Service Modules
    :status: implemented
    :satisfied_by: IMPL-shared-injectPromptOnly
 
-   The tab injector shall place the generated prompt into a supported browser
-   AI page without submitting it and shall wait until the target is ready.
+   When a supported browser AI page is ready, the tab injector shall place the
+   generated prompt into its prompt editor.
+
+.. req:: REQ-L3-AI-BROWSER-INJECTION-002: Paste Without Submit
+   :id: REQ-L3-AI-BROWSER-INJECTION-002
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-shared-injectPromptOnly
+
+   The tab injector shall not submit or activate the prompt after inserting it.
+
+.. req:: REQ-L3-AI-BROWSER-INJECTION-003: Wait for Target
+   :id: REQ-L3-AI-BROWSER-INJECTION-003
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-shared-injectPromptOnly
+
+   When the target prompt editor is not yet ready, the tab injector shall wait
+   until it becomes ready or the injection attempt fails.
 
 Diagnostics Module
 ------------------
@@ -347,19 +576,35 @@ Diagnostics Module
    :status: implemented
    :satisfied_by: IMPL-shared-remoteLog, IMPL-sidepanel-refreshContextBox
 
-   The extension shall send diagnostic events to the backend only outside
-   production and shall exclude production logging, API secrets, request bodies,
-   and response bodies.
+   When non-production diagnostics are enabled, the extension shall send
+   diagnostic events to the backend.
+
+.. req:: REQ-L3-SP-DIAGNOSTICS-002: Disable Production Diagnostics
+   :id: REQ-L3-SP-DIAGNOSTICS-002
+   :priority: M
+   :status: implemented
+   :satisfied_by: IMPL-shared-remoteLog
+
+   When the extension runs in production, it shall not send diagnostic events.
+
+.. req:: REQ-L3-SP-DIAGNOSTICS-003: Redact Diagnostics
+   :id: REQ-L3-SP-DIAGNOSTICS-003
+   :priority: M
+   :status: implemented
+   :satisfied_by: IMPL-shared-remoteLog
+
+   The extension shall exclude API secrets, request bodies, and response bodies
+   from diagnostic events.
 
 Gap Summary
 -----------
 
 The current L3 decomposition identifies three open implementation gaps:
 
-* Watch Later UI and local persistence (REQ-CE-LIB-006 and REQ-CE-LIB-007).
-* Gemini-specific prompt formatting (REQ-CE-CHT-005).
-* Privacy-consented AI response submission to the backend (REQ-CE-CHT-009).
+* Watch Later toggle, persistence, and section behavior (REQ-CE-LIB-006,
+  REQ-CE-LIB-006A, REQ-CE-LIB-006B, and REQ-CE-LIB-007).
+* Gemini initial and follow-up prompt formatting (REQ-CE-CHT-005 and
+  REQ-CE-CHT-005A).
+* Privacy-consented AI response submission (REQ-CE-CHT-009).
 
-Additional cross-cutting gaps are the typo-free stable L1 preference ID,
-explicit user consent and privacy-policy behavior for response submission,
-and verification tests for every L1/L2/L3 requirement.
+Verification coverage remains open for each new L1/L2/L3 requirement.

@@ -117,9 +117,27 @@ Catalog Update API
    :satisfied_by: IMPL-backend-update_recommendations
    :verified_by: TEST-backend-update_requires_token_and_writes_catalog_files
 
-   Catalog updates shall require a configured server token and a matching
-   constant-time X-Admin-Token header, returning 503 or 401 for disabled or
-   unauthorized updates.
+   When catalog updates are disabled, the update endpoint shall reject the
+   request.
+
+.. req:: REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-002: Reject Unauthorized Update
+   :id: REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-002
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-backend-update_recommendations
+   :verified_by: TEST-backend-update_requires_token_and_writes_catalog_files
+
+   When the X-Admin-Token header does not match the configured server token,
+   the update endpoint shall reject the request with unauthorized status.
+
+.. req:: REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-003: Constant-time Token Match
+   :id: REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-003
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-backend-update_recommendations
+
+   The update endpoint shall compare the configured and supplied tokens using a
+   constant-time comparison.
 
 .. req:: REQ-L3-BS-UPDATE-VALIDATION-001: Update Validation
    :id: REQ-L3-BS-UPDATE-VALIDATION-001
@@ -128,8 +146,18 @@ Catalog Update API
    :satisfied_by: IMPL-backend-atomic_write_json, IMPL-backend-update_recommendations
    :verified_by: TEST-backend-update_requires_token_and_writes_catalog_files
 
-   Accepted updates shall prevent downgrades and changed content under an
-   existing version.
+   When an update version is lower than the current catalog version, the update
+   endpoint shall reject it.
+
+.. req:: REQ-L3-BS-UPDATE-VALIDATION-002: Existing Version Immutability
+   :id: REQ-L3-BS-UPDATE-VALIDATION-002
+   :priority: Must
+   :status: implemented
+   :satisfied_by: IMPL-backend-update_recommendations
+   :verified_by: TEST-backend-update_requires_token_and_writes_catalog_files
+
+   When an update reuses an existing version, the update endpoint shall reject
+   catalog content that differs from the stored snapshot.
 
 .. req:: REQ-L3-BS-UPDATE-ATOMIC-WRITE-001: Atomic Versioned Write
    :id: REQ-L3-BS-UPDATE-ATOMIC-WRITE-001
@@ -151,20 +179,69 @@ HTTP Diagnostics
    :satisfied_by: IMPL-backend-configure_http_logger, IMPL-backend-receive_log
    :verified_by: TEST-backend-http_access_log_records_metadata_without_query_or_body
 
-   The backend shall log request method, path, status, byte counts, and
-   duration without recording query strings or request/response bodies.
-   Logging shall be disabled in production.
+   When backend HTTP logging is enabled, the backend shall log request method,
+   path, status, byte counts, and duration.
+
+.. req:: REQ-L3-BS-HTTP-LOGGING-002: Redact HTTP Logging
+   :id: REQ-L3-BS-HTTP-LOGGING-002
+   :priority: M
+   :status: implemented
+   :satisfied_by: IMPL-backend-configure_http_logger
+   :verified_by: TEST-backend-http_access_log_records_metadata_without_query_or_body
+
+   The backend shall omit query strings and request and response bodies from
+   HTTP diagnostics.
+
+.. req:: REQ-L3-BS-HTTP-LOGGING-003: Disable Production Logging
+   :id: REQ-L3-BS-HTTP-LOGGING-003
+   :priority: M
+   :status: implemented
+   :satisfied_by: IMPL-backend-configure_http_logger
+
+   When the backend runs in production, it shall disable HTTP diagnostic logging.
 
 AI Response Storage
 -------------------
+
+.. req:: REQ-L3-BS-STORAGE-ENDPOINT-001: Response Submission Endpoint
+   :id: REQ-L3-BS-STORAGE-ENDPOINT-001
+   :priority: M
+   :status: open
+
+   The backend shall expose an authenticated or consent-gated HTTP endpoint that
+   accepts question, timestamp, AI response, consent, and privacy-policy fields.
 
 .. req:: REQ-L3-BS-STORAGE-FIELD-VALIDATION-001: Submission Field Validation
    :id: REQ-L3-BS-STORAGE-FIELD-VALIDATION-001
    :priority: M
    :status: open
 
-   The backend shall validate question text, video identity or timestamp,
-   response text, and privacy-policy version before acceptance.
+   The backend shall validate non-empty question text before accepting a
+   submission.
+
+.. req:: REQ-L3-BS-STORAGE-FIELD-VALIDATION-002: Video Field Validation
+   :id: REQ-L3-BS-STORAGE-FIELD-VALIDATION-002
+   :priority: M
+   :status: open
+
+   The backend shall validate the submitted video identity or timestamp before
+   accepting a submission.
+
+.. req:: REQ-L3-BS-STORAGE-FIELD-VALIDATION-003: Response Field Validation
+   :id: REQ-L3-BS-STORAGE-FIELD-VALIDATION-003
+   :priority: M
+   :status: open
+
+   The backend shall validate non-empty response text before accepting a
+   submission.
+
+.. req:: REQ-L3-BS-STORAGE-FIELD-VALIDATION-004: Privacy Policy Validation
+   :id: REQ-L3-BS-STORAGE-FIELD-VALIDATION-004
+   :priority: M
+   :status: open
+
+   The backend shall validate the submitted privacy-policy version before
+   accepting a submission.
 
 .. req:: REQ-L3-BS-STORAGE-CONSENT-CHECK-001: Submission Consent Check
    :id: REQ-L3-BS-STORAGE-CONSENT-CHECK-001
@@ -179,30 +256,32 @@ AI Response Storage
    :priority: M
    :status: open
 
-   The backend shall persist accepted submissions using only fields allowed by
-   the project privacy policy.
+   When a submission is accepted, the backend shall persist only fields allowed
+   by the project privacy policy.
 
 .. req:: REQ-L3-BS-STORAGE-RETENTION-001: Submission Retention
    :id: REQ-L3-BS-STORAGE-RETENTION-001
    :priority: M
    :status: open
 
-   The backend shall apply a defined retention period to accepted submissions.
+   When an accepted submission exceeds the configured retention period, the
+   backend shall remove it.
 
 .. req:: REQ-L3-BS-STORAGE-DELETION-001: Submission Deletion
    :id: REQ-L3-BS-STORAGE-DELETION-001
    :priority: M
    :status: open
 
-   The backend shall provide a testable deletion path for accepted submissions.
+   When a deletion request identifies an accepted submission, the backend shall
+   remove that submission and confirm the deletion.
 
 Gap Summary
 -----------
 
-The backend has two open L3 gaps associated with REQ-BS-STR-001:
+The backend has one open response-submission gap associated with REQ-BS-STR-001:
 
-* Submission endpoint and Pydantic contract (REQ-BS-STR-001).
-* Privacy-preserving storage, retention, deletion, and privacy-policy controls (REQ-BS-STR-001).
+* Submission endpoint, field and consent validation, privacy-safe persistence,
+  retention, and deletion (REQ-BS-STR-001 through REQ-BS-STR-003).
 
 The remaining identified gaps are not missing backend implementation; they
 require test coverage across the L1/L2 contracts and a correction of
