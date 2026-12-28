@@ -15,6 +15,18 @@ plantuml_output_format = "svg"
 
 import re
 import sphinx_needs.directives.needsequence as _needsequence
+from sphinx_needs.need_item import NeedLink
+
+_original_parse_need_address = NeedLink.parse_address
+
+
+def _parse_need_address_preserving_impl_paths(address, /, *, condition=None):
+    if address.startswith("IMPL-") and "/" in address:
+        return NeedLink(id=address, condition=condition)
+    return _original_parse_need_address(address, condition=condition)
+
+
+NeedLink.parse_address = staticmethod(_parse_need_address_preserving_impl_paths)
 
 _original_needsequence_get_message_needs = _needsequence.get_message_needs
 
@@ -131,7 +143,7 @@ needs_links = {
         "copy": False,
     },
 }
-needs_id_regex = r"^(REQ-[A-Z][A-Z0-9]*(?:-[A-Za-z][A-Za-z0-9]*)*-[0-9]{3}[A-Za-z]*|(IMPL|TEST)-[A-Za-z0-9_$_-]+)$"
+needs_id_regex = r"^(REQ-[A-Z][A-Z0-9]*(?:-[A-Za-z][A-Za-z0-9]*)*-[0-9]{3}[A-Za-z]*|IMPL-[A-Za-z0-9_$/.-]+|TEST-[A-Za-z0-9_$_-]+)$"
 suppress_warnings = ["misc.highlighting_failure"]
 
 

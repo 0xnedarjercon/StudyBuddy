@@ -8,7 +8,7 @@
 /**
  * Builds the initial request for a question and routes it to the selected AI provider.
  *
- * IMPL-sidepanel-askQuestion
+ * IMPL-extension/sidepanel/sidepanel-chat-submit.js/askQuestion
  * implements:REQ-L3-SP-QUESTION-VALIDATION-001
  * implements:REQ-L3-SP-PAUSE-SUBMISSION-001
  * implements:REQ-L3-SP-QUESTION-VALIDATION-001
@@ -170,7 +170,7 @@ document.getElementById("ask-btn").addEventListener("click", askQuestion);
 /**
  * Builds and routes a follow-up request, starting a new conversation if its context changed.
  *
- * IMPL-sidepanel-sendFollowUp
+ * IMPL-extension/sidepanel/sidepanel-chat-submit.js/sendFollowUp
  * implements:REQ-L3-SP-CHAT-RENDERING-001
  * implements:REQ-L3-SP-CONTEXT-PROMPT-001
  * implements:REQ-L3-SP-AI-PREFERENCE-PERSISTENCE-001
@@ -286,7 +286,7 @@ function handleQuickPromptClick(event) {
  *
  * Submits the follow-up message when the user presses Enter inside the follow-up input.
  *
- * IMPL-sidepanel-handleFollowupKeydown
+ * IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleFollowupKeydown
  * implements:REQ-L3-SP-ENTER-SUBMISSION-001
  *
  * Args:
@@ -307,7 +307,7 @@ function handleFollowupKeydown(event) {
 /**
  * Submits the main question when Enter is pressed; Shift+Enter inserts a newline.
  *
- * IMPL-sidepanel-handleQuestionKeydown
+ * IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuestionKeydown
  * implements:REQ-L3-SP-ENTER-SUBMISSION-001
  *
  * Args:

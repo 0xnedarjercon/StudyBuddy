@@ -223,7 +223,7 @@ ollamaModelInput.addEventListener("change", handleOllamaModelChange);
  *
  * Connects the active YouTube tab as the context source.
  *
- * IMPL-sidepanel-bindYouTubeTab
+ * IMPL-extension/sidepanel/sidepanel.js/bindYouTubeTab
  * implements:REQ-L3-YT-CAPTION-CAPTURE-001
  * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
  *
@@ -267,7 +267,7 @@ document
 /**
  * Checks whether a URL belongs to a supported browser-based AI destination.
  *
- * IMPL-sidepanel-isAiWebTab
+ * IMPL-extension/sidepanel/sidepanel.js/isAiWebTab
  * implements:REQ-L3-AI-SOURCE-CONFIG-003
  *
  * Args:
@@ -318,7 +318,7 @@ function isAiWebTab(tabUrl) {
 /**
  * Saves an AI tab as the configured source and updates its connection indicator.
  *
- * IMPL-sidepanel-connectAiTab
+ * IMPL-extension/sidepanel/sidepanel.js/connectAiTab
  * implements:REQ-L3-AI-SOURCE-CONFIG-003
  * implements:REQ-L3-AI-SOURCE-CONFIG-004
  *
@@ -348,7 +348,7 @@ async function connectAiTab(tab) {
 /**
  * Opens and connects a tab at the preferred AI URL after it finishes loading.
  *
- * IMPL-sidepanel-createAndBindAiTab
+ * IMPL-extension/sidepanel/sidepanel.js/createAndBindAiTab
  * implements:REQ-L3-AI-SOURCE-CONFIG-004
  *
  * Args:
@@ -373,7 +373,7 @@ async function createAndBindAiTab() {
 /**
  * Connects to the active AI tab or opens the preferred AI URL as a fallback.
  *
- * IMPL-sidepanel-bindAiTab
+ * IMPL-extension/sidepanel/sidepanel.js/bindAiTab
  * implements:REQ-L3-AI-SOURCE-CONFIG-003
  *
  * Args:

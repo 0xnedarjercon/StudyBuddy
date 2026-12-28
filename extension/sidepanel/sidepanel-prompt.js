@@ -1,7 +1,7 @@
 /**
  * Builds an AI prompt without repeating unchanged transcript context.
  *
- * IMPL-sidepanel-buildContextualAiPrompt
+ * IMPL-extension/sidepanel/sidepanel-prompt.js/buildContextualAiPrompt
  * implements:REQ-L3-SP-CONTEXT-PROMPT-001
  *
  * Args:
@@ -130,7 +130,7 @@ async function loadRecommendations() {
 /**
  * Waits for a browser tab to finish loading.
  *
- * IMPL-sidepanel-waitForTabLoad
+ * IMPL-extension/sidepanel/sidepanel-prompt.js/waitForTabLoad
  * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
  * implements:REQ-L3-AI-SOURCE-CONFIG-004
  *
@@ -177,7 +177,7 @@ async function waitForTabLoad(tabId) {
  *
  * Opens a recommended video and connects it as the YouTube context source.
  *
- * IMPL-sidepanel-openRecommendedVideo
+ * IMPL-extension/sidepanel/sidepanel-prompt.js/openRecommendedVideo
  * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
  * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
  *

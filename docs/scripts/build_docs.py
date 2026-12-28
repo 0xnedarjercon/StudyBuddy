@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def main():
 
-    """IMPL-build_docs-main
+    """IMPL-docs/scripts/build_docs.py/main
     implements:REQ-L3-DOC-BUILD-001
     """
 

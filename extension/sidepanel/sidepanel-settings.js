@@ -2,7 +2,7 @@
 /**
  * Opens the dedicated settings view in place of the main sidepanel.
  *
- * IMPL-sidepanel-handleSettingsButtonClick
+ * IMPL-extension/sidepanel/sidepanel-settings.js/handleSettingsButtonClick
  * implements:REQ-L3-SP-SETTINGS-VIEW-001
  *
  * Args:
@@ -22,7 +22,7 @@ function handleSettingsButtonClick() {
 /**
  * Closes Settings and restores the existing main sidepanel view.
  *
- * IMPL-sidepanel-handleSettingsCloseButtonClick
+ * IMPL-extension/sidepanel/sidepanel-settings.js/handleSettingsCloseButtonClick
  * implements:REQ-L3-SP-SETTINGS-VIEW-001
  *
  * Args:
@@ -43,7 +43,7 @@ settingsCloseButton.addEventListener("click", handleSettingsCloseButtonClick);
 /**
  * Applies the context visibility setting to its UI section.
  *
- * IMPL-sidepanel-setShowContext
+ * IMPL-extension/sidepanel/sidepanel-settings.js/setShowContext
  * implements:REQ-L3-SP-CONTEXT-VISIBILITY-001
  *
  * Args:
@@ -61,7 +61,7 @@ function setShowContext(isVisible) {
 /**
  * Persists the user's transcript context visibility preference.
  *
- * IMPL-sidepanel-handleShowContextChange
+ * IMPL-extension/sidepanel/sidepanel-settings.js/handleShowContextChange
  * implements:REQ-L3-SP-CONTEXT-VISIBILITY-001
  *
  * Args:
@@ -83,7 +83,7 @@ showContextCheckbox.addEventListener("change", handleShowContextChange);
 /**
  * Loads the saved AI preferences into the settings field and runtime state.
  *
- * IMPL-sidepanel-initializeAiPreferences
+ * IMPL-extension/sidepanel/sidepanel-settings.js/initializeAiPreferences
  * implements:REQ-L3-SP-AI-PREFERENCE-PERSISTENCE-001
  *
  * Args:
@@ -101,7 +101,7 @@ function initializeAiPreferences(preferences) {
 /**
  * Saves AI preferences for use when a new conversation starts.
  *
- * IMPL-sidepanel-handleAiPreferencesChange
+ * IMPL-extension/sidepanel/sidepanel-settings.js/handleAiPreferencesChange
  * implements:REQ-L3-SP-AI-PREFERENCE-PERSISTENCE-001
  *
  * Args:
@@ -127,7 +127,7 @@ aiPreferencesInput.addEventListener("change", handleAiPreferencesChange);
 /**
  * Validates and normalizes a secure AI website URL.
  *
- * IMPL-sidepanel-normalizeAiUrl
+ * IMPL-extension/sidepanel/sidepanel-settings.js/normalizeAiUrl
  * implements:REQ-L3-SP-AI-URL-PERSISTENCE-001
  *
  * Args:
@@ -158,7 +158,7 @@ function normalizeAiUrl(value) {
 /**
  * Loads the saved AI website URL into the settings field and runtime state.
  *
- * IMPL-sidepanel-initializeAiUrl
+ * IMPL-extension/sidepanel/sidepanel-settings.js/initializeAiUrl
  * implements:REQ-L3-SP-AI-URL-PERSISTENCE-001
  *
  * Args:
@@ -181,7 +181,7 @@ function initializeAiUrl(savedUrl) {
 /**
  * Persists the user's preferred AI website URL.
  *
- * IMPL-sidepanel-handleAiUrlChange
+ * IMPL-extension/sidepanel/sidepanel-settings.js/handleAiUrlChange
  * implements:REQ-L3-SP-AI-URL-PERSISTENCE-001
  *
  * Args:
@@ -206,7 +206,7 @@ async function handleAiUrlChange() {
 /**
  * Requests Chrome permission to access the configured AI website.
  *
- * IMPL-sidepanel-requestAiUrlPermission
+ * IMPL-extension/sidepanel/sidepanel-settings.js/requestAiUrlPermission
  * implements:REQ-L3-AI-SOURCE-CONFIG-003
  * implements:REQ-L3-AI-SOURCE-CONFIG-004
  *
@@ -239,7 +239,7 @@ aiUrlInput.addEventListener("change", handleAiUrlChange);
 /**
  * Opens the collapsible feature panels on sidepanel startup.
  *
- * IMPL-sidepanel-initializeCollapsiblePanels
+ * IMPL-extension/sidepanel/sidepanel-settings.js/initializeCollapsiblePanels
  * implements:REQ-L3-SP-LAYOUT-001
  * implements:REQ-L3-SP-LAYOUT-001
  *

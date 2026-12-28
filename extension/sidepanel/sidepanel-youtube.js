@@ -17,7 +17,7 @@ let contextRefreshFailureLogged = false;
  *
  * Updates the YouTube connection badge color and status label in the UI.
  *
- * IMPL-sidepanel-setYtIndicator
+ * IMPL-extension/sidepanel/sidepanel-youtube.js/setYtIndicator
  * implements:REQ-L3-AI-SOURCE-STATUS-001
  *
  * Args:
@@ -41,7 +41,7 @@ function setYtIndicator(state, message) {
  *
  * Saves the updated lookback slider value and triggers a forced context refresh.
  *
- * IMPL-sidepanel-updateLookbackSetting
+ * IMPL-extension/sidepanel/sidepanel-youtube.js/updateLookbackSetting
  * implements:REQ-L3-SP-LOOKBACK-PERSISTENCE-001
  *
  * Args:
@@ -63,7 +63,7 @@ function updateLookbackSetting() {
  *
  * Registers the lookback slider change handler.
  *
- * IMPL-sidepanel-initializeLookbackSetting
+ * IMPL-extension/sidepanel/sidepanel-youtube.js/initializeLookbackSetting
  * implements:REQ-L3-SP-LOOKBACK-PERSISTENCE-001
  *
  * Args:
@@ -122,7 +122,7 @@ async function sendMessageWithAutoInject(tabId, payload) {
  *
  * Refreshes the visible transcript context and connection indicator.
  *
- * IMPL-sidepanel-refreshContextBox
+ * IMPL-extension/sidepanel/sidepanel-youtube.js/refreshContextBox
  * implements:REQ-L3-YT-CAPTION-CAPTURE-002: Collect Context
  * implements:REQ-L3-SP-DIAGNOSTICS-001
  *

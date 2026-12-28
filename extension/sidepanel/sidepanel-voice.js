@@ -2,7 +2,7 @@
 /**
  * Returns the browser's supported speech recognition constructor.
  *
- * IMPL-sidepanel-getSpeechRecognitionConstructor
+ * IMPL-extension/sidepanel/sidepanel-voice.js/getSpeechRecognitionConstructor
  * implements:REQ-L3-SP-VOICE-INPUT-002
  *
  * Args:
@@ -19,7 +19,7 @@ function getSpeechRecognitionConstructor() {
 /**
  * Updates the selected voice button's recording state and accessible label.
  *
- * IMPL-sidepanel-setVoiceInputRecording
+ * IMPL-extension/sidepanel/sidepanel-voice.js/setVoiceInputRecording
  * implements:REQ-L3-SP-VOICE-INPUT-002
  *
  * Args:
@@ -42,7 +42,7 @@ function setVoiceInputRecording(recording, controls) {
 /**
  * Appends recognized speech to the selected prompt without replacing its text.
  *
- * IMPL-sidepanel-appendVoiceTranscript
+ * IMPL-extension/sidepanel/sidepanel-voice.js/appendVoiceTranscript
  * implements:REQ-L3-SP-VOICE-INPUT-002
  *
  * Args:
@@ -62,7 +62,7 @@ function appendVoiceTranscript(transcript, input) {
 /**
  * Maps the browser's speech recognition error code to user-facing text.
  *
- * IMPL-sidepanel-speechRecognitionErrorMessage
+ * IMPL-extension/sidepanel/sidepanel-voice.js/speechRecognitionErrorMessage
  * implements:REQ-L3-SP-VOICE-INPUT-002
  *
  * Args:
@@ -87,7 +87,7 @@ function speechRecognitionErrorMessage(errorCode) {
 /**
  * Starts speech recognition and appends its final transcript to the selected prompt.
  *
- * IMPL-sidepanel-startVoiceInput
+ * IMPL-extension/sidepanel/sidepanel-voice.js/startVoiceInput
  * implements:REQ-L3-SP-VOICE-INPUT-002
  *
  * Args:
@@ -170,7 +170,7 @@ function startVoiceInput(controls) {
 /**
  * Stops the active speech recognition session.
  *
- * IMPL-sidepanel-stopVoiceInput
+ * IMPL-extension/sidepanel/sidepanel-voice.js/stopVoiceInput
  * implements:REQ-L3-SP-VOICE-INPUT-002
  *
  * Args:
@@ -198,7 +198,7 @@ function stopVoiceInput() {
 /**
  * Starts or stops speech recognition for the button that was pressed.
  *
- * IMPL-sidepanel-handleVoiceInputClick
+ * IMPL-extension/sidepanel/sidepanel-voice.js/handleVoiceInputClick
  * implements:REQ-L3-SP-VOICE-INPUT-002
  *
  * Args:

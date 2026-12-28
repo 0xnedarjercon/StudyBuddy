@@ -15,7 +15,7 @@ Layout Module
    :id: REQ-L3-SP-LAYOUT-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-initializeCollapsiblePanels, IMPL-sidepanel-sidepanel-core
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-settings.js/initializeCollapsiblePanels, IMPL-extension/sidepanel/sidepanel-core.js
 
    The side panel shall render the settings control, video library, and AI
    source as independent sections or collapsible panels.
@@ -24,7 +24,7 @@ Layout Module
    :id: REQ-L3-SP-LAYOUT-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-initializeCollapsiblePanels
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-settings.js/initializeCollapsiblePanels
 
    When settings closes, the side panel shall restore the previous main view.
 
@@ -32,7 +32,7 @@ Layout Module
    :id: REQ-L3-SP-SETTINGS-VIEW-001
    :priority: M
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-handleSettingsButtonClick, IMPL-sidepanel-handleSettingsCloseButtonClick, IMPL-sidepanel-sidepanel-settings, IMPL-sidepanel-handleAiPreferencesChange, IMPL-sidepanel-handleAiUrlChange, IMPL-sidepanel-handleShowContextChange, IMPL-sidepanel-initializeAiPreferences, IMPL-sidepanel-initializeAiUrl, IMPL-sidepanel-initializeCollapsiblePanels, IMPL-sidepanel-normalizeAiUrl, IMPL-sidepanel-requestAiUrlPermission, IMPL-sidepanel-setShowContext
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-settings.js/handleSettingsButtonClick, IMPL-extension/sidepanel/sidepanel-settings.js/handleSettingsCloseButtonClick, IMPL-extension/sidepanel/sidepanel-settings.js, IMPL-extension/sidepanel/sidepanel-settings.js/handleAiPreferencesChange, IMPL-extension/sidepanel/sidepanel-settings.js/handleAiUrlChange, IMPL-extension/sidepanel/sidepanel-settings.js/handleShowContextChange, IMPL-extension/sidepanel/sidepanel-settings.js/initializeAiPreferences, IMPL-extension/sidepanel/sidepanel-settings.js/initializeAiUrl, IMPL-extension/sidepanel/sidepanel-settings.js/initializeCollapsiblePanels, IMPL-extension/sidepanel/sidepanel-settings.js/normalizeAiUrl, IMPL-extension/sidepanel/sidepanel-settings.js/requestAiUrlPermission, IMPL-extension/sidepanel/sidepanel-settings.js/setShowContext
 
    The side panel shall replace its main view with a settings view and restore
    the previous main view when settings closes.
@@ -44,7 +44,7 @@ Content Script Module
    :id: REQ-L3-YT-CAPTION-CAPTURE-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-content-getCleanContext, IMPL-content-handlePauseAndGetContext, IMPL-content-content, IMPL-sidepanel-bindAiTab, IMPL-sidepanel-bindYouTubeTab, IMPL-sidepanel-connectAiTab, IMPL-sidepanel-createAndBindAiTab, IMPL-sidepanel-isAiWebTab
+   :satisfied_by: IMPL-extension/content/content.js/getCleanContext, IMPL-extension/content/content.js/handlePauseAndGetContext, IMPL-extension/content/content.js, IMPL-extension/sidepanel/sidepanel.js/bindAiTab, IMPL-extension/sidepanel/sidepanel.js/bindYouTubeTab, IMPL-extension/sidepanel/sidepanel.js/connectAiTab, IMPL-extension/sidepanel/sidepanel.js/createAndBindAiTab, IMPL-extension/sidepanel/sidepanel.js/isAiWebTab
 
    While bound to a YouTube video, the content script shall collect caption
    segments.
@@ -53,7 +53,7 @@ Content Script Module
    :id: REQ-L3-YT-CAPTION-CAPTURE-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-content-getCleanContext, IMPL-content-content, IMPL-sidepanel-sidepanel-youtube, IMPL-content-getVideoId, IMPL-content-handlePauseAndGetContext, IMPL-content-handleResumeVideo, IMPL-content-pruneCaptionHistory, IMPL-content-resetIfVideoChanged, IMPL-sidepanel-refreshContextBox, IMPL-sidepanel-sendMessageWithAutoInject
+   :satisfied_by: IMPL-extension/content/content.js/getCleanContext, IMPL-extension/content/content.js, IMPL-extension/sidepanel/sidepanel-youtube.js, IMPL-extension/content/content.js/getVideoId, IMPL-extension/content/content.js/handlePauseAndGetContext, IMPL-extension/content/content.js/handleResumeVideo, IMPL-extension/content/content.js/pruneCaptionHistory, IMPL-extension/content/content.js/resetIfVideoChanged, IMPL-extension/sidepanel/sidepanel-youtube.js/refreshContextBox, IMPL-extension/sidepanel/sidepanel-youtube.js/sendMessageWithAutoInject
 
    When the side panel requests context, the content script shall return caption
    text within the configured lookback period.
@@ -62,7 +62,7 @@ Content Script Module
    :id: REQ-L3-YT-CAPTION-CONTROL-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-content-handlePauseAndGetContext
+   :satisfied_by: IMPL-extension/content/content.js/handlePauseAndGetContext
 
    When the side panel requests submission pause control, the content script
    shall pause or resume the bound YouTube player.
@@ -71,7 +71,7 @@ Content Script Module
    :id: REQ-L3-YT-CONTEXT-RETENTION-001
    :priority: M
    :status: implemented
-   :satisfied_by: IMPL-content-pruneCaptionHistory, IMPL-content-content, IMPL-content-getVideoId, IMPL-content-handlePauseAndGetContext, IMPL-content-handleResumeVideo, IMPL-content-resetIfVideoChanged
+   :satisfied_by: IMPL-extension/content/content.js/pruneCaptionHistory, IMPL-extension/content/content.js, IMPL-extension/content/content.js/getVideoId, IMPL-extension/content/content.js/handlePauseAndGetContext, IMPL-extension/content/content.js/handleResumeVideo, IMPL-extension/content/content.js/resetIfVideoChanged
 
    When a caption entry is older than five minutes, the YouTube content script
    shall discard that entry.
@@ -80,7 +80,7 @@ Content Script Module
    :id: REQ-L3-YT-CONTEXT-RETENTION-002
    :priority: M
    :status: implemented
-   :satisfied_by: IMPL-content-resetIfVideoChanged, IMPL-content-content, IMPL-content-handlePauseAndGetContext, IMPL-content-handleResumeVideo
+   :satisfied_by: IMPL-extension/content/content.js/resetIfVideoChanged, IMPL-extension/content/content.js, IMPL-extension/content/content.js/handlePauseAndGetContext, IMPL-extension/content/content.js/handleResumeVideo
 
    When the YouTube video ID changes, the content script shall clear stored
    caption state for the previous video.
@@ -92,7 +92,7 @@ Side Panel Module
    :id: REQ-L3-SP-CONTEXT-PROMPT-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-getCachedContextIdentity, IMPL-sidepanel-cacheContextIdentity, IMPL-sidepanel-buildContextualAiPrompt, IMPL-sidepanel-sidepanel-chat-submit, IMPL-sidepanel-askQuestion, IMPL-sidepanel-getDescendantPlaylistIds, IMPL-sidepanel-getPlaylistPath, IMPL-sidepanel-handleFollowupKeydown, IMPL-sidepanel-handleQuestionKeydown, IMPL-sidepanel-handleQuickPromptClick, IMPL-sidepanel-loadRecommendations, IMPL-sidepanel-openRecommendedVideo, IMPL-sidepanel-refreshContextBox, IMPL-sidepanel-renderPlaylistBreadcrumb, IMPL-sidepanel-renderPlaylistFolder, IMPL-sidepanel-renderRecommendationVideo, IMPL-sidepanel-renderRecommendations, IMPL-sidepanel-returnToYouTube, IMPL-sidepanel-sendFollowUp, IMPL-sidepanel-sendMessageWithAutoInject, IMPL-sidepanel-waitForTabLoad
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-recommendations.js/getCachedContextIdentity, IMPL-extension/sidepanel/sidepanel-recommendations.js/cacheContextIdentity, IMPL-extension/sidepanel/sidepanel-prompt.js/buildContextualAiPrompt, IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/sidepanel/sidepanel-chat-submit.js/askQuestion, IMPL-extension/sidepanel/sidepanel-recommendations.js/getDescendantPlaylistIds, IMPL-extension/sidepanel/sidepanel-recommendations.js/getPlaylistPath, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleFollowupKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuestionKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuickPromptClick, IMPL-extension/sidepanel/sidepanel-prompt.js/loadRecommendations, IMPL-extension/sidepanel/sidepanel-prompt.js/openRecommendedVideo, IMPL-extension/sidepanel/sidepanel-youtube.js/refreshContextBox, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderPlaylistBreadcrumb, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderPlaylistFolder, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderRecommendationVideo, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderRecommendations, IMPL-extension/sidepanel/sidepanel-chat-submit.js/returnToYouTube, IMPL-extension/sidepanel/sidepanel-chat-submit.js/sendFollowUp, IMPL-extension/sidepanel/sidepanel-youtube.js/sendMessageWithAutoInject, IMPL-extension/sidepanel/sidepanel-prompt.js/waitForTabLoad
    :verified_by: TEST-CE-CHT-002
 
    When a new conversation starts, the side panel shall construct a prompt
@@ -102,7 +102,7 @@ Side Panel Module
    :id: REQ-L3-SP-CONTEXT-PROMPT-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-getCachedContextIdentity, IMPL-sidepanel-cacheContextIdentity, IMPL-sidepanel-buildContextualAiPrompt
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-recommendations.js/getCachedContextIdentity, IMPL-extension/sidepanel/sidepanel-recommendations.js/cacheContextIdentity, IMPL-extension/sidepanel/sidepanel-prompt.js/buildContextualAiPrompt
 
    When a follow-up conversation starts, the side panel shall omit context that
    has not changed.
@@ -111,7 +111,7 @@ Side Panel Module
    :id: REQ-L3-SP-QUESTION-VALIDATION-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-askQuestion, IMPL-sidepanel-sidepanel-core, IMPL-sidepanel-sidepanel, IMPL-sidepanel-sidepanel-chat-submit, IMPL-shared-injectPromptOnly, IMPL-sidepanel-handleFollowupKeydown, IMPL-sidepanel-handleQuestionKeydown, IMPL-sidepanel-handleQuickPromptClick, IMPL-sidepanel-refreshContextBox, IMPL-sidepanel-returnToYouTube, IMPL-sidepanel-sendFollowUp, IMPL-sidepanel-sendMessageWithAutoInject
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat-submit.js/askQuestion, IMPL-extension/sidepanel/sidepanel-core.js, IMPL-extension/sidepanel/sidepanel.js, IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/shared/tab-injector.js/injectPromptOnly, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleFollowupKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuestionKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuickPromptClick, IMPL-extension/sidepanel/sidepanel-youtube.js/refreshContextBox, IMPL-extension/sidepanel/sidepanel-chat-submit.js/returnToYouTube, IMPL-extension/sidepanel/sidepanel-chat-submit.js/sendFollowUp, IMPL-extension/sidepanel/sidepanel-youtube.js/sendMessageWithAutoInject
 
    The side panel shall reject an empty question and focus the question input
    when submission is attempted without question text.
@@ -120,7 +120,7 @@ Side Panel Module
    :id: REQ-L3-SP-PAUSE-SUBMISSION-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-askQuestion, IMPL-sidepanel-sidepanel-chat-submit, IMPL-sidepanel-handleFollowupKeydown, IMPL-sidepanel-handleQuestionKeydown, IMPL-sidepanel-handleQuickPromptClick, IMPL-sidepanel-refreshContextBox, IMPL-sidepanel-returnToYouTube, IMPL-sidepanel-sendFollowUp, IMPL-sidepanel-sendMessageWithAutoInject
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat-submit.js/askQuestion, IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleFollowupKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuestionKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuickPromptClick, IMPL-extension/sidepanel/sidepanel-youtube.js/refreshContextBox, IMPL-extension/sidepanel/sidepanel-chat-submit.js/returnToYouTube, IMPL-extension/sidepanel/sidepanel-chat-submit.js/sendFollowUp, IMPL-extension/sidepanel/sidepanel-youtube.js/sendMessageWithAutoInject
 
    The side panel shall pause the bound YouTube tab when a non-empty question
    is submitted.
@@ -129,7 +129,7 @@ Side Panel Module
    :id: REQ-L3-SP-FOLLOW-UP-SUBMISSION-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-sendFollowUp
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat-submit.js/sendFollowUp
 
    The side panel shall submit a non-empty follow-up prompt to the active AI
    conversation.
@@ -138,7 +138,7 @@ Side Panel Module
    :id: REQ-L3-SP-ENTER-SUBMISSION-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-handleQuestionKeydown, IMPL-sidepanel-handleFollowupKeydown, IMPL-sidepanel-returnToYouTube
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuestionKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleFollowupKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/returnToYouTube
 
    When Enter is pressed with the question or follow-up prompt focused, the side
    panel shall submit that prompt.
@@ -147,7 +147,7 @@ Side Panel Module
    :id: REQ-L3-SP-ENTER-SUBMISSION-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-handleQuestionKeydown
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuestionKeydown
 
    When Shift+Enter is pressed in the multiline question prompt, the side panel
    shall insert a newline instead of submitting.
@@ -156,7 +156,7 @@ Side Panel Module
    :id: REQ-L3-SP-QUICK-PROMPT-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-handleQuickPromptClick, IMPL-sidepanel-sidepanel-chat-submit, IMPL-sidepanel-handleFollowupKeydown, IMPL-sidepanel-handleQuestionKeydown, IMPL-sidepanel-returnToYouTube
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuickPromptClick, IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleFollowupKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuestionKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/returnToYouTube
 
    The side panel shall contain four quick-prompt controls that submit their
    configured prompt text.
@@ -165,7 +165,7 @@ Side Panel Module
    :id: REQ-L3-SP-CHAT-RENDERING-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-appendUserBubble, IMPL-sidepanel-updateOrCreateAiBubble, IMPL-sidepanel-clearChatThread, IMPL-sidepanel-handleAiResultMessage, IMPL-sidepanel-sidepanel-chat-submit, IMPL-sidepanel-sidepanel-chat, IMPL-shared-requestAnthropic, IMPL-shared-requestGoogle, IMPL-shared-requestOpenAiCompatible, IMPL-shared-runApiChat, IMPL-shared-runOllamaChat, IMPL-sidepanel-handleFollowupKeydown, IMPL-sidepanel-handleQuestionKeydown, IMPL-sidepanel-handleQuickPromptClick, IMPL-sidepanel-refreshContextBox, IMPL-sidepanel-returnToYouTube, IMPL-sidepanel-sendFollowUp, IMPL-sidepanel-sendMessageWithAutoInject
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat.js/appendUserBubble, IMPL-extension/sidepanel/sidepanel-chat.js/updateOrCreateAiBubble, IMPL-extension/sidepanel/sidepanel-chat.js/clearChatThread, IMPL-extension/sidepanel/sidepanel-runtime.js/handleAiResultMessage, IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/sidepanel/sidepanel-chat.js, IMPL-extension/shared/api-service.js/requestAnthropic, IMPL-extension/shared/api-service.js/requestGoogle, IMPL-extension/shared/api-service.js/requestOpenAiCompatible, IMPL-extension/shared/api-service.js/runApiChat, IMPL-extension/shared/ollama-service.js/runOllamaChat, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleFollowupKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuestionKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuickPromptClick, IMPL-extension/sidepanel/sidepanel-youtube.js/refreshContextBox, IMPL-extension/sidepanel/sidepanel-chat-submit.js/returnToYouTube, IMPL-extension/sidepanel/sidepanel-chat-submit.js/sendFollowUp, IMPL-extension/sidepanel/sidepanel-youtube.js/sendMessageWithAutoInject
 
    The side panel chat module shall render user messages and streamed AI
    messages.
@@ -174,7 +174,7 @@ Side Panel Module
    :id: REQ-L3-SP-CHAT-RENDERING-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-clearChatThread
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat.js/clearChatThread
 
    When the bound video or AI context changes, the side panel shall clear the
    existing chat thread.
@@ -183,7 +183,7 @@ Side Panel Module
    :id: REQ-L3-SP-CHAT-RENDERING-003
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-handleAiResultMessage, IMPL-sidepanel-sidepanel-runtime, IMPL-sidepanel-sidepanel-chat, IMPL-shared-api-service, IMPL-shared-requestAnthropic, IMPL-shared-requestGoogle, IMPL-shared-requestOpenAiCompatible, IMPL-shared-runApiChat, IMPL-shared-runOllamaChat, IMPL-sidepanel-handleSidepanelRuntimeMessage, IMPL-sidepanel-updateOrCreateAiBubble
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-runtime.js/handleAiResultMessage, IMPL-extension/sidepanel/sidepanel-runtime.js, IMPL-extension/sidepanel/sidepanel-chat.js, IMPL-extension/shared/api-service.js, IMPL-extension/shared/api-service.js/requestAnthropic, IMPL-extension/shared/api-service.js/requestGoogle, IMPL-extension/shared/api-service.js/requestOpenAiCompatible, IMPL-extension/shared/api-service.js/runApiChat, IMPL-extension/shared/ollama-service.js/runOllamaChat, IMPL-extension/sidepanel/sidepanel-runtime.js/handleSidepanelRuntimeMessage, IMPL-extension/sidepanel/sidepanel-chat.js/updateOrCreateAiBubble
 
    When the provider sends a final response, the side panel shall display that
    response in the chat thread.
@@ -192,7 +192,7 @@ Side Panel Module
    :id: REQ-L3-SP-LOOKBACK-PERSISTENCE-001
    :priority: M
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-initializeLookbackSetting, IMPL-sidepanel-updateLookbackSetting, IMPL-sidepanel-sidepanel-youtube, IMPL-sidepanel-refreshContextBox, IMPL-sidepanel-sendMessageWithAutoInject
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-youtube.js/initializeLookbackSetting, IMPL-extension/sidepanel/sidepanel-youtube.js/updateLookbackSetting, IMPL-extension/sidepanel/sidepanel-youtube.js, IMPL-extension/sidepanel/sidepanel-youtube.js/refreshContextBox, IMPL-extension/sidepanel/sidepanel-youtube.js/sendMessageWithAutoInject
 
    The side panel shall persist the transcript lookback setting.
 
@@ -200,7 +200,7 @@ Side Panel Module
    :id: REQ-L3-SP-AI-PREFERENCE-PERSISTENCE-001
    :priority: M
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-initializeAiPreferences, IMPL-sidepanel-handleAiPreferencesChange, IMPL-sidepanel-sidepanel-chat-submit, IMPL-sidepanel-askQuestion, IMPL-sidepanel-handleAiUrlChange, IMPL-sidepanel-handleFollowupKeydown, IMPL-sidepanel-handleQuestionKeydown, IMPL-sidepanel-handleQuickPromptClick, IMPL-sidepanel-initializeAiUrl, IMPL-sidepanel-initializeCollapsiblePanels, IMPL-sidepanel-normalizeAiUrl, IMPL-sidepanel-requestAiUrlPermission, IMPL-sidepanel-returnToYouTube, IMPL-sidepanel-sendFollowUp
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-settings.js/initializeAiPreferences, IMPL-extension/sidepanel/sidepanel-settings.js/handleAiPreferencesChange, IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/sidepanel/sidepanel-chat-submit.js/askQuestion, IMPL-extension/sidepanel/sidepanel-settings.js/handleAiUrlChange, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleFollowupKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuestionKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuickPromptClick, IMPL-extension/sidepanel/sidepanel-settings.js/initializeAiUrl, IMPL-extension/sidepanel/sidepanel-settings.js/initializeCollapsiblePanels, IMPL-extension/sidepanel/sidepanel-settings.js/normalizeAiUrl, IMPL-extension/sidepanel/sidepanel-settings.js/requestAiUrlPermission, IMPL-extension/sidepanel/sidepanel-chat-submit.js/returnToYouTube, IMPL-extension/sidepanel/sidepanel-chat-submit.js/sendFollowUp
 
    The side panel shall persist AI preferences in extension storage.
 
@@ -208,7 +208,7 @@ Side Panel Module
    :id: REQ-L3-SP-AI-URL-PERSISTENCE-001
    :priority: M
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-initializeAiUrl, IMPL-sidepanel-handleAiUrlChange, IMPL-sidepanel-normalizeAiUrl, IMPL-sidepanel-initializeCollapsiblePanels, IMPL-sidepanel-requestAiUrlPermission
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-settings.js/initializeAiUrl, IMPL-extension/sidepanel/sidepanel-settings.js/handleAiUrlChange, IMPL-extension/sidepanel/sidepanel-settings.js/normalizeAiUrl, IMPL-extension/sidepanel/sidepanel-settings.js/initializeCollapsiblePanels, IMPL-extension/sidepanel/sidepanel-settings.js/requestAiUrlPermission
 
    The side panel shall persist and validate the preferred AI URL.
 
@@ -216,7 +216,7 @@ Side Panel Module
    :id: REQ-L3-SP-CONTEXT-VISIBILITY-001
    :priority: M
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-setShowContext, IMPL-sidepanel-handleShowContextChange, IMPL-sidepanel-handleAiPreferencesChange, IMPL-sidepanel-handleAiUrlChange, IMPL-sidepanel-initializeAiPreferences, IMPL-sidepanel-initializeAiUrl, IMPL-sidepanel-initializeCollapsiblePanels, IMPL-sidepanel-normalizeAiUrl, IMPL-sidepanel-requestAiUrlPermission
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-settings.js/setShowContext, IMPL-extension/sidepanel/sidepanel-settings.js/handleShowContextChange, IMPL-extension/sidepanel/sidepanel-settings.js/handleAiPreferencesChange, IMPL-extension/sidepanel/sidepanel-settings.js/handleAiUrlChange, IMPL-extension/sidepanel/sidepanel-settings.js/initializeAiPreferences, IMPL-extension/sidepanel/sidepanel-settings.js/initializeAiUrl, IMPL-extension/sidepanel/sidepanel-settings.js/initializeCollapsiblePanels, IMPL-extension/sidepanel/sidepanel-settings.js/normalizeAiUrl, IMPL-extension/sidepanel/sidepanel-settings.js/requestAiUrlPermission
 
    The side panel shall show or hide transcript context and persist that
    preference.
@@ -225,7 +225,7 @@ Side Panel Module
    :id: REQ-L3-SP-QUESTION-CLEAR-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-returnToYouTube
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat-submit.js/returnToYouTube
 
    The side panel shall clear the question prompt when returning to YouTube.
 
@@ -233,7 +233,7 @@ Side Panel Module
    :id: REQ-L3-SP-VOICE-INPUT-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-startVoiceInput, IMPL-sidepanel-stopVoiceInput, IMPL-sidepanel-appendVoiceTranscript, IMPL-sidepanel-speechRecognitionErrorMessage
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-voice.js/startVoiceInput, IMPL-extension/sidepanel/sidepanel-voice.js/stopVoiceInput, IMPL-extension/sidepanel/sidepanel-voice.js/appendVoiceTranscript, IMPL-extension/sidepanel/sidepanel-voice.js/speechRecognitionErrorMessage
 
    When voice input is activated, the side panel shall capture speech using
    browser speech recognition.
@@ -242,7 +242,7 @@ Side Panel Module
    :id: REQ-L3-SP-VOICE-INPUT-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-startVoiceInput, IMPL-sidepanel-stopVoiceInput, IMPL-sidepanel-appendVoiceTranscript, IMPL-sidepanel-getSpeechRecognitionConstructor, IMPL-sidepanel-handleVoiceInputClick, IMPL-sidepanel-setVoiceInputRecording, IMPL-sidepanel-speechRecognitionErrorMessage
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-voice.js/startVoiceInput, IMPL-extension/sidepanel/sidepanel-voice.js/stopVoiceInput, IMPL-extension/sidepanel/sidepanel-voice.js/appendVoiceTranscript, IMPL-extension/sidepanel/sidepanel-voice.js/getSpeechRecognitionConstructor, IMPL-extension/sidepanel/sidepanel-voice.js/handleVoiceInputClick, IMPL-extension/sidepanel/sidepanel-voice.js/setVoiceInputRecording, IMPL-extension/sidepanel/sidepanel-voice.js/speechRecognitionErrorMessage
 
    The side panel shall support voice input for both the initial question and
    follow-up prompt fields.
@@ -251,7 +251,7 @@ Side Panel Module
    :id: REQ-L3-SP-VOICE-INPUT-003
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-speechRecognitionErrorMessage
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-voice.js/speechRecognitionErrorMessage
 
    When voice recognition fails or is unsupported, the side panel shall expose
    a visible error state.
@@ -260,7 +260,7 @@ Side Panel Module
    :id: REQ-L3-SP-CATALOG-INITIALIZATION-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-normalizeRecommendationCatalog, IMPL-sidepanel-loadRecommendations, IMPL-sidepanel-sidepanel, IMPL-sidepanel-applyRecommendationUpdates, IMPL-sidepanel-cacheContextIdentity, IMPL-sidepanel-getCachedContextIdentity, IMPL-sidepanel-getDescendantPlaylistIds, IMPL-sidepanel-getPlaylistPath, IMPL-sidepanel-mergeRecommendationCatalogs, IMPL-sidepanel-openRecommendedVideo, IMPL-sidepanel-renderPlaylistBreadcrumb, IMPL-sidepanel-renderPlaylistFolder, IMPL-sidepanel-renderRecommendationVideo, IMPL-sidepanel-renderRecommendations, IMPL-sidepanel-waitForTabLoad
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-recommendations.js/normalizeRecommendationCatalog, IMPL-extension/sidepanel/sidepanel-prompt.js/loadRecommendations, IMPL-extension/sidepanel/sidepanel.js, IMPL-extension/sidepanel/sidepanel-recommendations.js/applyRecommendationUpdates, IMPL-extension/sidepanel/sidepanel-recommendations.js/cacheContextIdentity, IMPL-extension/sidepanel/sidepanel-recommendations.js/getCachedContextIdentity, IMPL-extension/sidepanel/sidepanel-recommendations.js/getDescendantPlaylistIds, IMPL-extension/sidepanel/sidepanel-recommendations.js/getPlaylistPath, IMPL-extension/sidepanel/sidepanel-recommendations.js/mergeRecommendationCatalogs, IMPL-extension/sidepanel/sidepanel-prompt.js/openRecommendedVideo, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderPlaylistBreadcrumb, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderPlaylistFolder, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderRecommendationVideo, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderRecommendations, IMPL-extension/sidepanel/sidepanel-prompt.js/waitForTabLoad
 
    When the side panel initializes, the recommendation module shall load the
    built-in and locally stored catalogs.
@@ -269,7 +269,7 @@ Side Panel Module
    :id: REQ-L3-SP-CATALOG-INITIALIZATION-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-loadRecommendations, IMPL-sidepanel-openRecommendedVideo, IMPL-sidepanel-waitForTabLoad
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-prompt.js/loadRecommendations, IMPL-extension/sidepanel/sidepanel-prompt.js/openRecommendedVideo, IMPL-extension/sidepanel/sidepanel-prompt.js/waitForTabLoad
 
    When the side panel initializes, the recommendation module shall request
    catalog updates from the backend.
@@ -278,7 +278,7 @@ Side Panel Module
    :id: REQ-L3-SP-CATALOG-DELTA-MERGE-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-mergeRecommendationCatalogs, IMPL-sidepanel-applyRecommendationUpdates, IMPL-sidepanel-cacheContextIdentity, IMPL-sidepanel-getCachedContextIdentity, IMPL-sidepanel-getDescendantPlaylistIds, IMPL-sidepanel-getPlaylistPath, IMPL-sidepanel-renderPlaylistBreadcrumb, IMPL-sidepanel-renderPlaylistFolder, IMPL-sidepanel-renderRecommendationVideo, IMPL-sidepanel-renderRecommendations
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-recommendations.js/mergeRecommendationCatalogs, IMPL-extension/sidepanel/sidepanel-recommendations.js/applyRecommendationUpdates, IMPL-extension/sidepanel/sidepanel-recommendations.js/cacheContextIdentity, IMPL-extension/sidepanel/sidepanel-recommendations.js/getCachedContextIdentity, IMPL-extension/sidepanel/sidepanel-recommendations.js/getDescendantPlaylistIds, IMPL-extension/sidepanel/sidepanel-recommendations.js/getPlaylistPath, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderPlaylistBreadcrumb, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderPlaylistFolder, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderRecommendationVideo, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderRecommendations
 
    When the backend returns a full catalog, the recommendation module shall
    replace the local displayed catalog with that catalog.
@@ -287,7 +287,7 @@ Side Panel Module
    :id: REQ-L3-SP-CATALOG-DELTA-MERGE-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-mergeRecommendationCatalogs, IMPL-sidepanel-applyRecommendationUpdates
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-recommendations.js/mergeRecommendationCatalogs, IMPL-extension/sidepanel/sidepanel-recommendations.js/applyRecommendationUpdates
 
    When the backend returns catalog updates, the recommendation module shall
    apply playlist and video upserts and deletions.
@@ -296,7 +296,7 @@ Side Panel Module
    :id: REQ-L3-SP-CATALOG-HIERARCHY-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-getPlaylistPath, IMPL-sidepanel-getDescendantPlaylistIds, IMPL-sidepanel-renderPlaylistBreadcrumb, IMPL-sidepanel-renderPlaylistFolder, IMPL-sidepanel-renderRecommendationVideo, IMPL-sidepanel-bindAiTab, IMPL-sidepanel-bindYouTubeTab, IMPL-sidepanel-connectAiTab, IMPL-sidepanel-createAndBindAiTab, IMPL-sidepanel-handleAiModeChange, IMPL-sidepanel-handleApiKeyInput, IMPL-sidepanel-handleApiModelInput, IMPL-sidepanel-handleOllamaModelChange, IMPL-sidepanel-handleShowApiKeyToggle, IMPL-sidepanel-isAiWebTab, IMPL-sidepanel-openRecommendedVideo, IMPL-sidepanel-refreshContextBox, IMPL-sidepanel-renderRecommendations, IMPL-sidepanel-sendMessageWithAutoInject, IMPL-sidepanel-waitForTabLoad
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-recommendations.js/getPlaylistPath, IMPL-extension/sidepanel/sidepanel-recommendations.js/getDescendantPlaylistIds, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderPlaylistBreadcrumb, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderPlaylistFolder, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderRecommendationVideo, IMPL-extension/sidepanel/sidepanel.js/bindAiTab, IMPL-extension/sidepanel/sidepanel.js/bindYouTubeTab, IMPL-extension/sidepanel/sidepanel.js/connectAiTab, IMPL-extension/sidepanel/sidepanel.js/createAndBindAiTab, IMPL-extension/sidepanel/sidepanel.js/handleAiModeChange, IMPL-extension/sidepanel/sidepanel.js/handleApiKeyInput, IMPL-extension/sidepanel/sidepanel.js/handleApiModelInput, IMPL-extension/sidepanel/sidepanel.js/handleOllamaModelChange, IMPL-extension/sidepanel/sidepanel.js/handleShowApiKeyToggle, IMPL-extension/sidepanel/sidepanel.js/isAiWebTab, IMPL-extension/sidepanel/sidepanel-prompt.js/openRecommendedVideo, IMPL-extension/sidepanel/sidepanel-youtube.js/refreshContextBox, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderRecommendations, IMPL-extension/sidepanel/sidepanel-youtube.js/sendMessageWithAutoInject, IMPL-extension/sidepanel/sidepanel-prompt.js/waitForTabLoad
 
    The recommendation module shall render categorized hierarchy navigation.
 
@@ -304,7 +304,7 @@ Side Panel Module
    :id: REQ-L3-SP-CATALOG-SEARCH-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-renderRecommendations
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-recommendations.js/renderRecommendations
 
    The recommendation module shall filter displayed videos using search text.
 
@@ -371,7 +371,7 @@ Background Module
    :id: REQ-L3-BG-RUNTIME-DISPATCH-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-background-dispatchAiPrompt, IMPL-background-handleRuntimeMessage, IMPL-background-background, IMPL-sidepanel-sidepanel-chat-submit, IMPL-sidepanel-sidepanel-chat, IMPL-shared-api-service, IMPL-sidepanel-appendUserBubble, IMPL-sidepanel-askQuestion, IMPL-sidepanel-bindAiTab, IMPL-sidepanel-bindYouTubeTab, IMPL-sidepanel-clearChatThread, IMPL-sidepanel-connectAiTab, IMPL-sidepanel-createAndBindAiTab, IMPL-sidepanel-handleAiModeChange, IMPL-sidepanel-handleApiKeyInput, IMPL-sidepanel-handleApiModelInput, IMPL-sidepanel-handleFollowupKeydown, IMPL-sidepanel-handleOllamaModelChange, IMPL-sidepanel-handleQuestionKeydown, IMPL-sidepanel-handleQuickPromptClick, IMPL-sidepanel-handleShowApiKeyToggle, IMPL-sidepanel-handleSidepanelRuntimeMessage, IMPL-sidepanel-isAiWebTab, IMPL-sidepanel-refreshContextBox, IMPL-sidepanel-returnToYouTube, IMPL-sidepanel-sendFollowUp, IMPL-sidepanel-sendMessageWithAutoInject, IMPL-sidepanel-updateOrCreateAiBubble
+   :satisfied_by: IMPL-extension/background/background.js/dispatchAiPrompt, IMPL-extension/background/background.js/handleRuntimeMessage, IMPL-extension/background/background.js, IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/sidepanel/sidepanel-chat.js, IMPL-extension/shared/api-service.js, IMPL-extension/sidepanel/sidepanel-chat.js/appendUserBubble, IMPL-extension/sidepanel/sidepanel-chat-submit.js/askQuestion, IMPL-extension/sidepanel/sidepanel.js/bindAiTab, IMPL-extension/sidepanel/sidepanel.js/bindYouTubeTab, IMPL-extension/sidepanel/sidepanel-chat.js/clearChatThread, IMPL-extension/sidepanel/sidepanel.js/connectAiTab, IMPL-extension/sidepanel/sidepanel.js/createAndBindAiTab, IMPL-extension/sidepanel/sidepanel.js/handleAiModeChange, IMPL-extension/sidepanel/sidepanel.js/handleApiKeyInput, IMPL-extension/sidepanel/sidepanel.js/handleApiModelInput, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleFollowupKeydown, IMPL-extension/sidepanel/sidepanel.js/handleOllamaModelChange, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuestionKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuickPromptClick, IMPL-extension/sidepanel/sidepanel.js/handleShowApiKeyToggle, IMPL-extension/sidepanel/sidepanel-runtime.js/handleSidepanelRuntimeMessage, IMPL-extension/sidepanel/sidepanel.js/isAiWebTab, IMPL-extension/sidepanel/sidepanel-youtube.js/refreshContextBox, IMPL-extension/sidepanel/sidepanel-chat-submit.js/returnToYouTube, IMPL-extension/sidepanel/sidepanel-chat-submit.js/sendFollowUp, IMPL-extension/sidepanel/sidepanel-youtube.js/sendMessageWithAutoInject, IMPL-extension/sidepanel/sidepanel-chat.js/updateOrCreateAiBubble
 
    When the side panel sends an API or Ollama request, the service worker shall
    dispatch that request to the matching AI service.
@@ -380,7 +380,7 @@ Background Module
    :id: REQ-L3-BG-RUNTIME-DISPATCH-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-background-dispatchAiPrompt, IMPL-background-handleRuntimeMessage
+   :satisfied_by: IMPL-extension/background/background.js/dispatchAiPrompt, IMPL-extension/background/background.js/handleRuntimeMessage
 
    When the side panel sends a browser-tab request, the service worker shall
    dispatch it to the bound browser tab.
@@ -389,7 +389,7 @@ Background Module
    :id: REQ-L3-BG-RUNTIME-DISPATCH-003
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-background-handleRuntimeMessage
+   :satisfied_by: IMPL-extension/background/background.js/handleRuntimeMessage
 
    When an AI service or tab injector produces a result, the service worker
    shall return that result through the extension runtime message channel.
@@ -398,7 +398,7 @@ Background Module
    :id: REQ-L3-BG-TAB-CONTROL-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-background-sendToBoundBrowserTab, IMPL-background-switchBackToYouTubeTab
+   :satisfied_by: IMPL-extension/background/background.js/sendToBoundBrowserTab, IMPL-extension/background/background.js/switchBackToYouTubeTab
 
    When prompt injection is requested, the service worker shall activate the
    bound AI tab.
@@ -407,7 +407,7 @@ Background Module
    :id: REQ-L3-BG-TAB-CONTROL-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-background-switchBackToYouTubeTab, IMPL-background-background, IMPL-background-dispatchAiPrompt, IMPL-background-handleRuntimeMessage, IMPL-content-handleResumeVideo, IMPL-sidepanel-handleSidepanelRuntimeMessage, IMPL-sidepanel-refreshContextBox, IMPL-sidepanel-returnToYouTube, IMPL-sidepanel-sendMessageWithAutoInject
+   :satisfied_by: IMPL-extension/background/background.js/switchBackToYouTubeTab, IMPL-extension/background/background.js, IMPL-extension/background/background.js/dispatchAiPrompt, IMPL-extension/background/background.js/handleRuntimeMessage, IMPL-extension/content/content.js/handleResumeVideo, IMPL-extension/sidepanel/sidepanel-runtime.js/handleSidepanelRuntimeMessage, IMPL-extension/sidepanel/sidepanel-youtube.js/refreshContextBox, IMPL-extension/sidepanel/sidepanel-chat-submit.js/returnToYouTube, IMPL-extension/sidepanel/sidepanel-youtube.js/sendMessageWithAutoInject
 
    When return-to-video is requested, the service worker shall activate the
    bound YouTube tab.
@@ -419,7 +419,7 @@ AI Source Module
    :id: REQ-L3-AI-SOURCE-CONFIG-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-updateModeUI, IMPL-sidepanel-handleAiModeChange, IMPL-sidepanel-bindAiTab, IMPL-sidepanel-isAiWebTab, IMPL-sidepanel-connectAiTab, IMPL-sidepanel-createAndBindAiTab, IMPL-sidepanel-requestAiUrlPermission, IMPL-sidepanel-getApiProviderSettings, IMPL-sidepanel-updateApiProviderUI, IMPL-sidepanel-sidepanel, IMPL-sidepanel-sidepanel-ai-source, IMPL-sidepanel-bindYouTubeTab, IMPL-sidepanel-handleApiKeyInput, IMPL-sidepanel-handleApiModelInput, IMPL-sidepanel-handleOllamaModelChange, IMPL-sidepanel-handleShowApiKeyToggle
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel.js/updateModeUI, IMPL-extension/sidepanel/sidepanel.js/handleAiModeChange, IMPL-extension/sidepanel/sidepanel.js/bindAiTab, IMPL-extension/sidepanel/sidepanel.js/isAiWebTab, IMPL-extension/sidepanel/sidepanel.js/connectAiTab, IMPL-extension/sidepanel/sidepanel.js/createAndBindAiTab, IMPL-extension/sidepanel/sidepanel-settings.js/requestAiUrlPermission, IMPL-extension/sidepanel/sidepanel-ai-source.js/getApiProviderSettings, IMPL-extension/sidepanel/sidepanel-ai-source.js/updateApiProviderUI, IMPL-extension/sidepanel/sidepanel.js, IMPL-extension/sidepanel/sidepanel-ai-source.js, IMPL-extension/sidepanel/sidepanel.js/bindYouTubeTab, IMPL-extension/sidepanel/sidepanel.js/handleApiKeyInput, IMPL-extension/sidepanel/sidepanel.js/handleApiModelInput, IMPL-extension/sidepanel/sidepanel.js/handleOllamaModelChange, IMPL-extension/sidepanel/sidepanel.js/handleShowApiKeyToggle
 
    When the user selects an AI mode, the AI source module shall configure the
    corresponding local, browser, or API-key behavior.
@@ -428,7 +428,7 @@ AI Source Module
    :id: REQ-L3-AI-SOURCE-CONFIG-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-getApiProviderSettings, IMPL-sidepanel-updateApiProviderUI, IMPL-sidepanel-sidepanel, IMPL-sidepanel-sidepanel-ai-source, IMPL-sidepanel-bindAiTab, IMPL-sidepanel-bindYouTubeTab, IMPL-sidepanel-connectAiTab, IMPL-sidepanel-createAndBindAiTab, IMPL-sidepanel-getAiSourceIdentity, IMPL-sidepanel-handleApiKeyInput, IMPL-sidepanel-handleApiModelInput, IMPL-sidepanel-handleOllamaModelChange, IMPL-sidepanel-handleShowApiKeyToggle, IMPL-sidepanel-isAiWebTab, IMPL-sidepanel-refreshAiIndicator, IMPL-sidepanel-setAiIndicator
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-ai-source.js/getApiProviderSettings, IMPL-extension/sidepanel/sidepanel-ai-source.js/updateApiProviderUI, IMPL-extension/sidepanel/sidepanel.js, IMPL-extension/sidepanel/sidepanel-ai-source.js, IMPL-extension/sidepanel/sidepanel.js/bindAiTab, IMPL-extension/sidepanel/sidepanel.js/bindYouTubeTab, IMPL-extension/sidepanel/sidepanel.js/connectAiTab, IMPL-extension/sidepanel/sidepanel.js/createAndBindAiTab, IMPL-extension/sidepanel/sidepanel-ai-source.js/getAiSourceIdentity, IMPL-extension/sidepanel/sidepanel.js/handleApiKeyInput, IMPL-extension/sidepanel/sidepanel.js/handleApiModelInput, IMPL-extension/sidepanel/sidepanel.js/handleOllamaModelChange, IMPL-extension/sidepanel/sidepanel.js/handleShowApiKeyToggle, IMPL-extension/sidepanel/sidepanel.js/isAiWebTab, IMPL-extension/sidepanel/sidepanel-ai-source.js/refreshAiIndicator, IMPL-extension/sidepanel/sidepanel-ai-source.js/setAiIndicator
 
    When provider, model, or API settings change, the AI source module shall
    persist them in extension storage.
@@ -437,7 +437,7 @@ AI Source Module
    :id: REQ-L3-AI-SOURCE-CONFIG-003
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-bindAiTab, IMPL-sidepanel-isAiWebTab, IMPL-sidepanel-connectAiTab, IMPL-sidepanel-sidepanel, IMPL-sidepanel-sidepanel-ai-source, IMPL-sidepanel-createAndBindAiTab, IMPL-sidepanel-initializeCollapsiblePanels, IMPL-sidepanel-requestAiUrlPermission
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel.js/bindAiTab, IMPL-extension/sidepanel/sidepanel.js/isAiWebTab, IMPL-extension/sidepanel/sidepanel.js/connectAiTab, IMPL-extension/sidepanel/sidepanel.js, IMPL-extension/sidepanel/sidepanel-ai-source.js, IMPL-extension/sidepanel/sidepanel.js/createAndBindAiTab, IMPL-extension/sidepanel/sidepanel-settings.js/initializeCollapsiblePanels, IMPL-extension/sidepanel/sidepanel-settings.js/requestAiUrlPermission
 
    When a supported browser AI tab is available, the AI source module shall
    validate and bind that tab.
@@ -446,7 +446,7 @@ AI Source Module
    :id: REQ-L3-AI-SOURCE-CONFIG-004
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-requestAiUrlPermission, IMPL-sidepanel-createAndBindAiTab, IMPL-sidepanel-sidepanel-chat-submit, IMPL-sidepanel-askQuestion, IMPL-sidepanel-bindAiTab, IMPL-sidepanel-connectAiTab, IMPL-sidepanel-handleFollowupKeydown, IMPL-sidepanel-handleQuestionKeydown, IMPL-sidepanel-handleQuickPromptClick, IMPL-sidepanel-initializeCollapsiblePanels, IMPL-sidepanel-openRecommendedVideo, IMPL-sidepanel-returnToYouTube, IMPL-sidepanel-sendFollowUp, IMPL-sidepanel-waitForTabLoad
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-settings.js/requestAiUrlPermission, IMPL-extension/sidepanel/sidepanel.js/createAndBindAiTab, IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/sidepanel/sidepanel-chat-submit.js/askQuestion, IMPL-extension/sidepanel/sidepanel.js/bindAiTab, IMPL-extension/sidepanel/sidepanel.js/connectAiTab, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleFollowupKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuestionKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuickPromptClick, IMPL-extension/sidepanel/sidepanel-settings.js/initializeCollapsiblePanels, IMPL-extension/sidepanel/sidepanel-prompt.js/openRecommendedVideo, IMPL-extension/sidepanel/sidepanel-chat-submit.js/returnToYouTube, IMPL-extension/sidepanel/sidepanel-chat-submit.js/sendFollowUp, IMPL-extension/sidepanel/sidepanel-prompt.js/waitForTabLoad
 
    When no supported AI tab is available, the AI source module shall open the
    configured HTTPS or loopback URL.
@@ -455,7 +455,7 @@ AI Source Module
    :id: REQ-L3-AI-SOURCE-STATUS-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-getAiSourceIdentity, IMPL-sidepanel-setAiIndicator, IMPL-sidepanel-refreshAiIndicator, IMPL-sidepanel-handleAiStatusMessage, IMPL-sidepanel-sidepanel-runtime, IMPL-sidepanel-sidepanel-core, IMPL-sidepanel-sidepanel-youtube, IMPL-sidepanel-handleAiResultMessage, IMPL-sidepanel-handleSidepanelRuntimeMessage, IMPL-sidepanel-initializeLookbackSetting, IMPL-sidepanel-refreshContextBox, IMPL-sidepanel-sendMessageWithAutoInject, IMPL-sidepanel-setYtIndicator, IMPL-sidepanel-updateLookbackSetting
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-ai-source.js/getAiSourceIdentity, IMPL-extension/sidepanel/sidepanel-ai-source.js/setAiIndicator, IMPL-extension/sidepanel/sidepanel-ai-source.js/refreshAiIndicator, IMPL-extension/sidepanel/sidepanel-runtime.js/handleAiStatusMessage, IMPL-extension/sidepanel/sidepanel-runtime.js, IMPL-extension/sidepanel/sidepanel-core.js, IMPL-extension/sidepanel/sidepanel-youtube.js, IMPL-extension/sidepanel/sidepanel-runtime.js/handleAiResultMessage, IMPL-extension/sidepanel/sidepanel-runtime.js/handleSidepanelRuntimeMessage, IMPL-extension/sidepanel/sidepanel-youtube.js/initializeLookbackSetting, IMPL-extension/sidepanel/sidepanel-youtube.js/refreshContextBox, IMPL-extension/sidepanel/sidepanel-youtube.js/sendMessageWithAutoInject, IMPL-extension/sidepanel/sidepanel-youtube.js/setYtIndicator, IMPL-extension/sidepanel/sidepanel-youtube.js/updateLookbackSetting
 
    When no AI source is available, the AI source module shall expose the
    disconnected status.
@@ -464,7 +464,7 @@ AI Source Module
    :id: REQ-L3-AI-SOURCE-STATUS-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-getAiSourceIdentity, IMPL-sidepanel-refreshAiIndicator
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-ai-source.js/getAiSourceIdentity, IMPL-extension/sidepanel/sidepanel-ai-source.js/refreshAiIndicator
 
    When an AI source is available without a conversation, the AI source module
    shall expose the connected-without-conversation status.
@@ -473,7 +473,7 @@ AI Source Module
    :id: REQ-L3-AI-SOURCE-STATUS-003
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-sidepanel-getAiSourceIdentity, IMPL-sidepanel-refreshAiIndicator
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-ai-source.js/getAiSourceIdentity, IMPL-extension/sidepanel/sidepanel-ai-source.js/refreshAiIndicator
 
    When an AI source is available with a conversation, the AI source module
    shall expose the connected-with-conversation status.
@@ -485,7 +485,7 @@ Shared AI Service Modules
    :id: REQ-L3-AI-API-PROVIDERS-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-shared-runApiChat, IMPL-shared-requestOpenAiCompatible, IMPL-shared-requestAnthropic, IMPL-shared-requestGoogle
+   :satisfied_by: IMPL-extension/shared/api-service.js/runApiChat, IMPL-extension/shared/api-service.js/requestOpenAiCompatible, IMPL-extension/shared/api-service.js/requestAnthropic, IMPL-extension/shared/api-service.js/requestGoogle
    :verified_by: TEST-extension-OpenAI_and_Grok_use_compatible_chat-completion_APIs, TEST-extension-Anthropic_sends_its_Messages_API_format_and_displays_returned_text, TEST-extension-Google_Gemini_sends_contents_and_displays_candidate_text
 
    The API service shall construct and stream OpenAI-compatible requests.
@@ -494,7 +494,7 @@ Shared AI Service Modules
    :id: REQ-L3-AI-API-PROVIDERS-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-shared-requestAnthropic
+   :satisfied_by: IMPL-extension/shared/api-service.js/requestAnthropic
 
    The API service shall construct and stream Anthropic Messages API requests.
 
@@ -502,7 +502,7 @@ Shared AI Service Modules
    :id: REQ-L3-AI-API-PROVIDERS-003
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-shared-requestGoogle
+   :satisfied_by: IMPL-extension/shared/api-service.js/requestGoogle
 
    The API service shall construct and stream Google Gemini requests.
 
@@ -510,7 +510,7 @@ Shared AI Service Modules
    :id: REQ-L3-AI-API-PROVIDERS-004
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-shared-runApiChat
+   :satisfied_by: IMPL-extension/shared/api-service.js/runApiChat
 
    The API service shall return normalized response text to the side-panel chat
    module.
@@ -519,7 +519,7 @@ Shared AI Service Modules
    :id: REQ-L3-AI-OLLAMA-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-shared-runOllamaChat
+   :satisfied_by: IMPL-extension/shared/ollama-service.js/runOllamaChat
 
    The Ollama service shall send chat requests to the configured local model.
 
@@ -527,7 +527,7 @@ Shared AI Service Modules
    :id: REQ-L3-AI-OLLAMA-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-shared-runOllamaChat
+   :satisfied_by: IMPL-extension/shared/ollama-service.js/runOllamaChat
 
    The Ollama service shall stream responses and support the configured thinking
    option.
@@ -536,7 +536,7 @@ Shared AI Service Modules
    :id: REQ-L3-AI-OLLAMA-003
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-shared-runOllamaChat
+   :satisfied_by: IMPL-extension/shared/ollama-service.js/runOllamaChat
 
    When Ollama networking or provider processing fails, the Ollama service shall
    return an actionable error to the chat module.
@@ -545,7 +545,7 @@ Shared AI Service Modules
    :id: REQ-L3-AI-BROWSER-INJECTION-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-shared-injectPromptOnly, IMPL-background-background, IMPL-background-dispatchAiPrompt, IMPL-background-handleRuntimeMessage, IMPL-background-sendToBoundBrowserTab, IMPL-background-switchBackToYouTubeTab
+   :satisfied_by: IMPL-extension/shared/tab-injector.js/injectPromptOnly, IMPL-extension/background/background.js, IMPL-extension/background/background.js/dispatchAiPrompt, IMPL-extension/background/background.js/handleRuntimeMessage, IMPL-extension/background/background.js/sendToBoundBrowserTab, IMPL-extension/background/background.js/switchBackToYouTubeTab
 
    When a supported browser AI page is ready, the tab injector shall place the
    generated prompt into its prompt editor.
@@ -554,7 +554,7 @@ Shared AI Service Modules
    :id: REQ-L3-AI-BROWSER-INJECTION-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-shared-injectPromptOnly
+   :satisfied_by: IMPL-extension/shared/tab-injector.js/injectPromptOnly
 
    The tab injector shall not submit or activate the prompt after inserting it.
 
@@ -562,7 +562,7 @@ Shared AI Service Modules
    :id: REQ-L3-AI-BROWSER-INJECTION-003
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-shared-injectPromptOnly
+   :satisfied_by: IMPL-extension/shared/tab-injector.js/injectPromptOnly
 
    When the target prompt editor is not yet ready, the tab injector shall wait
    until it becomes ready or the injection attempt fails.
@@ -574,7 +574,7 @@ Diagnostics Module
    :id: REQ-L3-SP-DIAGNOSTICS-001
    :priority: M
    :status: implemented
-   :satisfied_by: IMPL-shared-remoteLog, IMPL-sidepanel-refreshContextBox
+   :satisfied_by: IMPL-extension/shared/utils.js/remoteLog, IMPL-extension/sidepanel/sidepanel-youtube.js/refreshContextBox
 
    When non-production diagnostics are enabled, the extension shall send
    diagnostic events to the backend.
@@ -583,7 +583,7 @@ Diagnostics Module
    :id: REQ-L3-SP-DIAGNOSTICS-002
    :priority: M
    :status: implemented
-   :satisfied_by: IMPL-shared-remoteLog
+   :satisfied_by: IMPL-extension/shared/utils.js/remoteLog
 
    When the extension runs in production, it shall not send diagnostic events.
 
@@ -591,7 +591,7 @@ Diagnostics Module
    :id: REQ-L3-SP-DIAGNOSTICS-003
    :priority: M
    :status: implemented
-   :satisfied_by: IMPL-shared-remoteLog
+   :satisfied_by: IMPL-extension/shared/utils.js/remoteLog
 
    The extension shall exclude API secrets, request bodies, and response bodies
    from diagnostic events.
@@ -603,7 +603,7 @@ Project Documentation Module
    :id: REQ-L3-DOC-BUILD-001
    :priority: M
    :status: implemented
-   :satisfied_by: IMPL-build_docs-main
+   :satisfied_by: IMPL-docs/scripts/build_docs.py/main
 
    The documentation build script shall invoke Sphinx with the selected builder,
    configuration, and output directory.

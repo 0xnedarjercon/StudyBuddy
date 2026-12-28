@@ -7,7 +7,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SOURCE_DIRS = [PROJECT_ROOT / "extension", PROJECT_ROOT / "backend"]
 DOCS_DIR = PROJECT_ROOT / "docs"
 OUTPUT_FILE = DOCS_DIR / "06_implementations.rst"
-IGNORE_FUNCS =['main']
+IGNORE_FUNCS = []
 # Folders to skip during recursive traversal
 IGNORE_DIRS = {
     ".git",
@@ -69,6 +69,18 @@ def file_has_module_implementation(file_path: Path, function_names: list[str]) -
 
     if file_path.suffix.lower() == ".py":
         tree = ast.parse(source)
+        if not function_names:
+            return any(
+                not (
+                    isinstance(node, (ast.Import, ast.ImportFrom))
+                    or (
+                        isinstance(node, ast.Expr)
+                        and isinstance(node.value, ast.Constant)
+                        and isinstance(node.value.value, str)
+                    )
+                )
+                for node in tree.body
+            )
         excluded = (
             ast.Import,
             ast.ImportFrom,
@@ -168,8 +180,6 @@ def synchronize_l3_implementation_links(docs_dir: Path, source_dirs: list[Path])
                 continue
 
             source = file_path.read_text(encoding="utf-8", errors="ignore")
-            folder_slug = file_path.parent.name
-
             if file_path.suffix.lower() == ".py":
                 tree = ast.parse(source)
                 for node in tree.body:
@@ -179,7 +189,7 @@ def synchronize_l3_implementation_links(docs_dir: Path, source_dirs: list[Path])
                         docstring = ast.get_docstring(node, clean=False) or ""
                         for req_id in get_requirement_markers(docstring):
                             if req_id.startswith("REQ-L3-"):
-                                links[req_id].add(f"IMPL-{folder_slug}-{node.name}")
+                                links[req_id].add(get_impl_id(file_path, node.name))
 
             else:
                 for func_name in extract_js_functions(source):
@@ -200,13 +210,13 @@ def synchronize_l3_implementation_links(docs_dir: Path, source_dirs: list[Path])
                         continue
                     for req_id in get_requirement_markers(match.group(0)):
                         if req_id.startswith("REQ-L3-"):
-                            links[req_id].add(f"IMPL-{folder_slug}-{func_name}")
+                            links[req_id].add(get_impl_id(file_path, func_name))
 
                 function_names = extract_js_functions(source)
                 if file_has_module_implementation(file_path, function_names):
                     top_markers = get_top_requirement_markers(source)
                     if top_markers:
-                        module_id = f"IMPL-{folder_slug}-{file_path.stem}"
+                        module_id = get_impl_id(file_path)
                         for req_id in top_markers:
                             if req_id.startswith("REQ-L3-"):
                                 links[req_id].add(module_id)
@@ -277,30 +287,75 @@ def group_files_by_folder(source_dirs: list[Path]) -> dict[Path, list[Path]]:
     return grouped
 
 
-def sanitize_slug(text: str) -> str:
-    return re.sub(r"[^A-Za-z0-9_-]", "-", text)
+def get_impl_id(file_path: Path, function_name: str | None = None) -> str:
+    relative_path = file_path.resolve().relative_to(PROJECT_ROOT).as_posix()
+    implementation_id = f"IMPL-{relative_path}"
+    if function_name:
+        implementation_id += f"/{function_name}"
+    return implementation_id
 
 
-def get_folder_slug(folder: Path, root: Path, used_slugs: set[str]) -> str:
-    base_name = folder.resolve().name or "root"
-    slug = sanitize_slug(base_name)
+def migrate_legacy_impl_ids(source_dirs: list[Path], docs_dir: Path) -> None:
+    """Rewrite legacy folder-slug IDs to repository-relative implementation IDs."""
+    replacements: dict[str, str] = {}
+    for source_dir in source_dirs:
+        for file_path in sorted(source_dir.rglob("*")):
+            if not file_path.is_file() or file_path.suffix.lower() not in SUPPORTED_EXTS:
+                continue
+            if any(part in IGNORE_DIRS for part in file_path.parts):
+                continue
 
-    if slug in used_slugs and folder != root:
-        try:
-            rel_parts = folder.relative_to(root).parts
-            slug = "-".join(sanitize_slug(p) for p in rel_parts)
-        except ValueError:
-            slug = "-".join(sanitize_slug(p) for p in folder.parts[-2:])
+            folder_slug = file_path.parent.name
+            for function_name in extract_from_file(file_path):
+                replacements[f"IMPL-{folder_slug}-{function_name}"] = get_impl_id(
+                    file_path, function_name
+                )
+            if file_has_module_implementation(
+                file_path, extract_from_file(file_path)
+            ):
+                replacements[f"IMPL-{folder_slug}-{file_path.stem}"] = get_impl_id(
+                    file_path
+                )
 
-    used_slugs.add(slug)
-    return slug
+    build_docs = PROJECT_ROOT / "docs" / "scripts" / "build_docs.py"
+    if build_docs.is_file():
+        replacements["IMPL-build_docs-main"] = get_impl_id(build_docs, "main")
+
+    files_to_update: set[Path] = set()
+    for source_dir in source_dirs:
+        files_to_update.update(
+            path
+            for path in source_dir.rglob("*")
+            if path.is_file() and path.suffix.lower() in SUPPORTED_EXTS
+        )
+    files_to_update.update(docs_dir.rglob("*.rst"))
+    if build_docs.is_file():
+        files_to_update.add(build_docs)
+
+    for file_path in sorted(files_to_update):
+        if file_path == build_docs:
+            pass
+        elif file_path.is_relative_to(PROJECT_ROOT / "docs") and file_path.suffix == ".rst":
+            pass
+        elif any(part in IGNORE_DIRS for part in file_path.parts):
+            continue
+        source = file_path.read_text(encoding="utf-8", errors="ignore")
+        updated = source
+        for old_id, new_id in sorted(
+            replacements.items(), key=lambda item: len(item[0]), reverse=True
+        ):
+            updated = updated.replace(old_id, new_id)
+        if updated != source:
+            file_path.write_text(updated, encoding="utf-8")
 
 
 def parse_existing_impl_ids(out_file: Path) -> set[str]:
     if not out_file.exists():
         return set()
     text = out_file.read_text(encoding="utf-8", errors="ignore")
-    return set(re.findall(r"^\s*:id:\s*(IMPL-[A-Za-z0-9_$-]+)\s*$", text, re.MULTILINE))
+    return set(
+        re.findall(r"^\s*:id:\s*(IMPL-[A-Za-z0-9_$./-]+)\s*$", text, re.MULTILINE)
+    )
 
 
 def parse_satisfaction_links(docs_dir: Path, exclude_file: Path) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
@@ -399,11 +454,11 @@ def main() -> None:
     out_file.parent.mkdir(parents=True, exist_ok=True)
 
     previous_ids = parse_existing_impl_ids(out_file)
+    migrate_legacy_impl_ids(SOURCE_DIRS, docs_dir)
     synchronize_l3_implementation_links(docs_dir, SOURCE_DIRS)
     linked_map, invalid_level_links = parse_satisfaction_links(docs_dir, out_file)
     invalid_source_markers = parse_source_requirement_markers(SOURCE_DIRS)
     grouped = group_files_by_folder(SOURCE_DIRS)
-    used_slugs: set[str] = set()
     current_ids: list[str] = []
     missing_function_markers: dict[str, list[str]] = {}
     missing_module_markers: dict[str, list[str]] = {}
@@ -437,19 +492,19 @@ def main() -> None:
                 seen_in_folder[func_name] = file_path
                 folder_funcs.append(func_name)
 
-        if not folder_funcs:
+        if not folder_funcs and not folder_modules:
             continue
 
-        folder_slug = get_folder_slug(folder, root, used_slugs)
         for func_name in folder_funcs:
-            current_ids.append(f"IMPL-{folder_slug}-{func_name}")
+            current_ids.append(get_impl_id(seen_in_folder[func_name], func_name))
         for module_name in sorted(set(folder_modules)):
-            current_ids.append(f"IMPL-{folder_slug}-{module_name}")
+            module_file = next(file_path for file_path in files if file_path.stem == module_name)
+            current_ids.append(get_impl_id(module_file))
 
     # Include the repository-level documentation builder as a project implementation.
     build_docs = root / "docs" / "scripts" / "build_docs.py"
     if build_docs.is_file():
-        current_ids.append("IMPL-build_docs-main")
+        current_ids.append(get_impl_id(build_docs, "main"))
 
     all_blocks = ["Implementations\n==============="] + format_impl_blocks(current_ids)
     out_file.write_text("\n\n".join(all_blocks) + "\n", encoding="utf-8")
