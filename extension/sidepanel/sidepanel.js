@@ -225,7 +225,7 @@ ollamaModelInput.addEventListener("change", handleOllamaModelChange);
  * Connects the active YouTube tab as the context source.
  *
  * IMPL-extension/sidepanel/sidepanel.js/bindYouTubeTab
- * implements:REQ-L3-YT-CAPTION-CAPTURE-001
+ * implements:REQ-L3-SP-YOUTUBE-TAB-BINDING-001
  *
  * Args:
  *   None.

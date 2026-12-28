@@ -21,6 +21,7 @@ implements:REQ-L3-SP-QUESTION-CLEAR-001
 implements:REQ-L3-SP-VOICE-INPUT-001
 implements:REQ-L3-SP-VOICE-INPUT-002
 implements:REQ-L3-SP-VOICE-INPUT-003
+implements:REQ-L3-SP-RECOMMENDED-VIDEO-OPEN-001
 implements:REQ-L3-SP-CATALOG-INITIALIZATION-001
 implements:REQ-L3-SP-CATALOG-INITIALIZATION-002
 implements:REQ-L3-SP-CATALOG-DELTA-MERGE-002
@@ -33,8 +34,6 @@ implements:REQ-L3-AI-SOURCE-CONFIG-004
 implements:REQ-L3-AI-SOURCE-STATUS-001
 implements:REQ-L3-AI-SOURCE-STATUS-002
 implements:REQ-L3-AI-SOURCE-STATUS-003
-implements:REQ-L3-YT-CAPTION-CAPTURE-002
-implements:REQ-L3-YT-CAPTION-CONTROL-001
 */
 body { font-family: system-ui, sans-serif; padding: 12px; display: flex; flex-direction: column; gap: 8px; height: 97vh; box-sizing: border-box; margin: 0; }
 #main-view { display: flex; flex: 1; flex-direction: column; gap: 8px; min-height: 0; }

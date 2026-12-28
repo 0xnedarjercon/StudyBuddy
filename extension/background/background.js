@@ -19,6 +19,7 @@ chrome.sidePanel
 /**
  *
  * implements:REQ-L3-AI-BROWSER-INJECTION-001
+ * implements:REQ-L3-BG-RUNTIME-DISPATCH-002
  * implements:REQ-L3-BG-TAB-CONTROL-001
  */
 function sendToBoundBrowserTab(promptText) {

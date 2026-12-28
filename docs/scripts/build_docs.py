@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# implements:REQ-L3-DOC-BUILD-001
 """Build the StudyBuddy Sphinx documentation."""
 
 import argparse

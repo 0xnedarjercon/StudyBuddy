@@ -9,3 +9,4 @@ vendor/
 .agent_cache/
 .aider*
 opencode.json
+tests/__pycache__/

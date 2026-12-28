@@ -1,6 +1,4 @@
 // implements:REQ-L3-AI-SOURCE-CONFIG-004
-// implements:REQ-L3-BG-RUNTIME-DISPATCH-001
-// implements:REQ-L3-SP-CHAT-RENDERING-001
 // implements:REQ-L3-SP-CONTEXT-PROMPT-001
 // implements:REQ-L3-SP-CONTEXT-PROMPT-002
 // implements:REQ-L3-SP-ENTER-SUBMISSION-001
@@ -10,7 +8,6 @@
 // implements:REQ-L3-SP-QUESTION-CLEAR-001
 // implements:REQ-L3-SP-QUESTION-VALIDATION-001
 // implements:REQ-L3-SP-QUICK-PROMPT-001
-// implements:REQ-L3-YT-CAPTION-CONTROL-001
 /**
  * Builds the initial request for a question and routes it to the selected AI provider.
  *
@@ -20,8 +17,6 @@
  * implements:REQ-L3-SP-ENTER-SUBMISSION-001
  * implements:REQ-L3-SP-QUICK-PROMPT-001
  * implements:REQ-L3-SP-CONTEXT-PROMPT-001
- * implements:REQ-L3-BG-RUNTIME-DISPATCH-001
- * implements:REQ-L3-SP-CHAT-RENDERING-001
  * implements:REQ-L3-AI-SOURCE-CONFIG-004
  *
  * Args:
@@ -178,11 +173,9 @@ document.getElementById("ask-btn").addEventListener("click", askQuestion);
  * Builds and routes a follow-up request, starting a new conversation if its context changed.
  *
  * IMPL-extension/sidepanel/sidepanel-chat-submit.js/sendFollowUp
- * implements:REQ-L3-SP-CHAT-RENDERING-001
  * implements:REQ-L3-SP-CONTEXT-PROMPT-002
  * implements:REQ-L3-SP-FOLLOW-UP-SUBMISSION-001
  * implements:REQ-L3-SP-ENTER-SUBMISSION-001
- * implements:REQ-L3-BG-RUNTIME-DISPATCH-001
  *
  * Args:
  *   suggestedPrompt (string): Optional prompt supplied by a suggested action.
@@ -349,7 +342,6 @@ questionInput.addEventListener("keydown", handleQuestionKeydown);
 /**
  *
  * implements:REQ-L3-SP-QUESTION-CLEAR-001
- * implements:REQ-L3-YT-CAPTION-CONTROL-001
  */
 async function returnToYouTube() {
   const { ytTabId } = await chrome.storage.local.get(["ytTabId"]);

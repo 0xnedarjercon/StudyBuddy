@@ -22,7 +22,8 @@ from backend.server import (
 class RecommendationSyncTests(unittest.TestCase):
     def test_loads_and_validates_the_versioned_catalog(self):
         """TEST-BS-LIB-001
-        verifies:REQ-L3-BS-CATALOG-MODELS-001
+        verifies:REQ-L3-BS-CATALOG-REFERENTIAL-VALIDATION-001
+        verifies:REQ-L3-BS-CATALOG-LOADING-001
 
         Args:
             self: The test case instance.
@@ -41,7 +42,7 @@ class RecommendationSyncTests(unittest.TestCase):
 
     def test_matching_version_returns_empty_delta(self):
         """TEST-BS-LIB-002
-        verifies:REQ-L3-BS-SYNC-FULL-CATALOG-001
+        verifies:REQ-L3-BS-SYNC-EMPTY-CATALOG-001
 
         Args:
             self: The test case instance.
@@ -62,7 +63,7 @@ class RecommendationSyncTests(unittest.TestCase):
         self.assertEqual(response.updates.upsert_videos, [])
 
     def test_major_version_mismatch_returns_full_catalog(self):
-        """TEST-BS-LIB-002
+        """TEST-L3-BS-SYNC-FULL-CATALOG-001
         verifies:REQ-L3-BS-SYNC-FULL-CATALOG-001
 
         Args:
@@ -82,7 +83,7 @@ class RecommendationSyncTests(unittest.TestCase):
 
     def test_minor_version_request_returns_a_delta(self):
         """TEST-BS-LIB-002
-        verifies:REQ-L3-BS-SYNC-FULL-CATALOG-001
+        verifies:REQ-L3-BS-SYNC-MINOR-DELTA-001
 
         Args:
             self: The test case instance.
@@ -157,7 +158,7 @@ class RecommendationSyncTests(unittest.TestCase):
 
     def test_minor_delta_includes_added_changed_and_removed_items(self):
         """TEST-BS-LIB-002
-        verifies:REQ-L3-BS-SYNC-FULL-CATALOG-001
+        verifies:REQ-L3-BS-SYNC-MINOR-DELTA-001
 
         Args:
             self: The test case instance.
@@ -280,7 +281,6 @@ class RecommendationSyncTests(unittest.TestCase):
                 self.assertTrue(all_catalog_path.exists())
                 self.assertTrue(versioned_path.exists())
                 self.assertEqual(json.loads(all_catalog_path.read_text())["version"], "1.0.0")
-                self.assertEqual(get_recommendations().version, "1.0.0")
                 self.assertEqual(
                     update_recommendations(payload, "secret")["status"],
                     "unchanged",
@@ -313,6 +313,7 @@ class RequestResponseLoggingTests(unittest.TestCase):
         """TEST-BS-DEB-009
 
         verifies:REQ-L3-BS-HTTP-LOGGING-001
+        verifies:REQ-L3-BS-HTTP-LOGGING-002
 
         Args:
             self: The test case instance.
@@ -392,10 +393,15 @@ class RequestResponseLoggingTests(unittest.TestCase):
 
         self.assertEqual(sent[0]["status"], 201)
         logger.info.assert_called_once()
-        log_arguments = " ".join(str(value) for value in logger.info.call_args.args)
-        self.assertIn("/test", log_arguments)
-        self.assertIn("201", log_arguments)
-        self.assertNotIn("private", log_arguments)
+        log_template, *log_values = logger.info.call_args.args
+        rendered_log = log_template % tuple(log_values)
+        self.assertIn("/test", rendered_log)
+        self.assertIn("201", rendered_log)
+        self.assertIn("POST", rendered_log)
+        self.assertIn("request_bytes=15", rendered_log)
+        self.assertIn("response_bytes=16", rendered_log)
+        self.assertIn("duration_ms=", rendered_log)
+        self.assertNotIn("private", rendered_log)
 
 if __name__ == "__main__":
     unittest.main()

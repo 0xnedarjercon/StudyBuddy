@@ -72,6 +72,7 @@ function pruneCaptionHistory() {
 /**
  *
  * implements:REQ-L3-YT-CAPTION-CAPTURE-002
+ * implements:REQ-L3-YT-CAPTION-CAPTURE-001
  * implements:REQ-L3-YT-CONTEXT-RETENTION-002
  */
 function getVideoId() {
@@ -81,6 +82,7 @@ function getVideoId() {
 /**
  *
  * implements:REQ-L3-YT-CONTEXT-RETENTION-002
+ * implements:REQ-L3-YT-CAPTION-CAPTURE-001
  */
 function resetIfVideoChanged() {
   const state = window._ytStudyCompanionState;

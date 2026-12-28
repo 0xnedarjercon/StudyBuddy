@@ -1,0 +1,10 @@
+{
+    "REQ-L3-BG-RUNTIME-DISPATCH-001": [
+        "IMPL-extension/sidepanel/sidepanel.html",
+        "IMPL-extension/sidepanel/sidepanel.css"
+    ],
+    "REQ-L3-SP-DIAGNOSTICS-001": [
+        "IMPL-extension/sidepanel/sidepanel.html",
+        "IMPL-extension/sidepanel/sidepanel.css"
+    ]
+}

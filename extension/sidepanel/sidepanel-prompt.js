@@ -133,6 +133,7 @@ async function loadRecommendations() {
  *
  * IMPL-extension/sidepanel/sidepanel-prompt.js/waitForTabLoad
  * implements:REQ-L3-AI-SOURCE-CONFIG-004
+ * implements:REQ-L3-SP-RECOMMENDED-VIDEO-OPEN-001
  *
  * Args:
  *   tabId (number): ID of the tab to wait for.
@@ -178,8 +179,7 @@ async function waitForTabLoad(tabId) {
  * Opens a recommended video and connects it as the YouTube context source.
  *
  * IMPL-extension/sidepanel/sidepanel-prompt.js/openRecommendedVideo
- * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
- * implements:REQ-L3-YT-CAPTION-CAPTURE-001
+ * implements:REQ-L3-SP-RECOMMENDED-VIDEO-OPEN-001
  *
  * Args:
  *   video (object): Recommended video to open.

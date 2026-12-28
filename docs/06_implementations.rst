@@ -348,3 +348,6 @@ Implementations
 
 .. impl:: IMPL-docs/scripts/build_docs.py/main
    :id: IMPL-docs/scripts/build_docs.py/main
+
+.. impl:: IMPL-docs/scripts/build_docs.py
+   :id: IMPL-docs/scripts/build_docs.py

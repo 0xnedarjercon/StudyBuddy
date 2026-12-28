@@ -429,7 +429,7 @@ Chat Requirements
    :priority: Must
    :status: implemented
    :satisfied_by: REQ-L3-SP-CONTEXT-PROMPT-001
-   :verified_by: TEST-CE-CHT-002
+   :verified_by: TEST-extension-L3_context_prompt_initial_and_followup_format
 
    For a new conversation, the CE shall include AI preferences, video metadata,
    current transcript context, and the question in the AI request.
@@ -439,7 +439,7 @@ Chat Requirements
    :priority: Must
    :status: implemented
    :satisfied_by: REQ-L3-SP-CONTEXT-PROMPT-001
-   :verified_by: TEST-CE-CHT-002
+   :verified_by: TEST-extension-L3_context_prompt_initial_and_followup_format, TEST-extension-initial_prompts_include_context_and_follow-ups_omit_unchanged_context
 
    For a follow-up request, the CE shall omit transcript and video information
    that has not changed.

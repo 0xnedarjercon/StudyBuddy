@@ -15,6 +15,7 @@ Configuration and Data Models
    :id: REQ-L3-BS-CATALOG-MODELS-001
    :priority: Must
    :status: implemented
+   :verified_by: TEST-backend-catalog_models_validate_catalog_and_sync_shapes
    :satisfied_by: IMPL-backend/server.py
 
    The backend recommendation module shall provide Pydantic models for
@@ -28,6 +29,7 @@ Catalog Parsing and Validation
    :id: REQ-L3-BS-CATALOG-TREE-NORMALIZATION-001
    :priority: Must
    :status: implemented
+   :verified_by: TEST-backend-tree_normalization_flattens_nodes_and_rejects_bad_children
    :satisfied_by: IMPL-backend/server.py/flatten_recommendation_tree
 
    The catalog module shall convert hierarchical recommendation JSON into
@@ -39,7 +41,7 @@ Catalog Parsing and Validation
    :priority: Must
    :status: implemented
    :satisfied_by: IMPL-backend/server.py/find_recommendation_version_file, IMPL-backend/server.py/parse_recommendation_version, IMPL-backend/server.py/version_from_recommendation_path
-   :verified_by: TEST-backend-matching_version_returns_empty_delta, TEST-backend-major_version_mismatch_returns_full_catalog
+   :verified_by: TEST-backend-version_parser_accepts_supported_forms_and_resolves_snapshot_names, TEST-backend-version_lookup_requires_an_exact_snapshot
 
    The catalog module shall accept MAJOR.MINOR or MAJOR.MINOR.PATCH versions,
    derive versions from versioned filenames, and locate exact stored snapshots.
@@ -48,8 +50,8 @@ Catalog Parsing and Validation
    :id: REQ-L3-BS-CATALOG-LOADING-001
    :priority: Must
    :status: open
-   :satisfied_by: IMPL-backend/recommendations/00_00_recommendations.json, IMPL-backend/server.py/load_current_recommendation_catalog, IMPL-backend/server.py/read_recommendation_file
    :verified_by: TEST-backend-loads_and_validates_the_versioned_catalog
+   :satisfied_by: IMPL-backend/recommendations/00_00_recommendations.json, IMPL-backend/server.py/load_current_recommendation_catalog, IMPL-backend/server.py/parse_recommendation_version, IMPL-backend/server.py/read_recommendation_file, IMPL-backend/server.py/version_from_recommendation_path
 
    The loader shall read the current all-recommendations file or fall back to
    the latest valid versioned snapshot and shall return actionable HTTP errors
@@ -59,8 +61,8 @@ Catalog Parsing and Validation
    :id: REQ-L3-BS-CATALOG-REFERENTIAL-VALIDATION-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py/validate_recommendation_catalog
-   :verified_by: TEST-backend-loads_and_validates_the_versioned_catalog
+   :satisfied_by: IMPL-backend/server.py/flatten_recommendation_tree, IMPL-backend/server.py/validate_recommendation_catalog
+   :verified_by: TEST-backend-catalog_validation_rejects_invalid_references_and_urls, TEST-backend-loads_and_validates_the_versioned_catalog
 
    The validator shall reject unknown or cyclic playlist parents, unknown
    playlist memberships, and non-YouTube URLs.
@@ -72,8 +74,8 @@ Synchronization API
    :id: REQ-L3-BS-SYNC-FULL-CATALOG-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/as_sync_response, IMPL-backend/server.py/get_recommendations
-   :verified_by: TEST-backend-matching_version_returns_empty_delta, TEST-backend-major_version_mismatch_returns_full_catalog
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/as_sync_response, IMPL-backend/server.py/flatten_recommendation_tree, IMPL-backend/server.py/get_recommendations, IMPL-backend/server.py/load_current_recommendation_catalog, IMPL-backend/server.py/parse_recommendation_version, IMPL-backend/server.py/read_recommendation_file, IMPL-backend/server.py/validate_recommendation_catalog, IMPL-backend/server.py/version_from_recommendation_path
+   :verified_by: TEST-backend-missing_version_returns_full_catalog, TEST-backend-major_version_mismatch_returns_full_catalog
 
    The synchronization endpoint shall return the full catalog for a missing
    requested version or a major-version mismatch.
@@ -82,7 +84,7 @@ Synchronization API
    :id: REQ-L3-BS-SYNC-EMPTY-CATALOG-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/as_sync_response, IMPL-backend/server.py/get_recommendations
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/as_sync_response, IMPL-backend/server.py/flatten_recommendation_tree, IMPL-backend/server.py/get_recommendations, IMPL-backend/server.py/load_current_recommendation_catalog, IMPL-backend/server.py/parse_recommendation_version, IMPL-backend/server.py/read_recommendation_file, IMPL-backend/server.py/validate_recommendation_catalog, IMPL-backend/server.py/version_from_recommendation_path
    :verified_by: TEST-backend-matching_version_returns_empty_delta
 
    The synchronization endpoint shall return an empty update set when the
@@ -92,7 +94,7 @@ Synchronization API
    :id: REQ-L3-BS-SYNC-MINOR-DELTA-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/as_sync_response, IMPL-backend/server.py/get_recommendations, IMPL-backend/server.py/recommendation_catalog_delta
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/as_sync_response, IMPL-backend/server.py/find_recommendation_version_file, IMPL-backend/server.py/flatten_recommendation_tree, IMPL-backend/server.py/get_recommendations, IMPL-backend/server.py/load_current_recommendation_catalog, IMPL-backend/server.py/parse_recommendation_version, IMPL-backend/server.py/read_recommendation_file, IMPL-backend/server.py/recommendation_catalog_delta, IMPL-backend/server.py/validate_recommendation_catalog, IMPL-backend/server.py/version_from_recommendation_path
    :verified_by: TEST-backend-minor_version_request_returns_a_delta, TEST-backend-minor_delta_includes_added_changed_and_removed_items
 
    For compatible minor or patch versions, the synchronization endpoint shall
@@ -103,7 +105,8 @@ Synchronization API
    :id: REQ-L3-BS-SYNC-SNAPSHOT-FALLBACK-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/get_recommendations
+   :verified_by: TEST-backend-missing_requested_snapshot_returns_full_catalog, TEST-backend-invalid_snapshot_returns_full_catalog
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/as_sync_response, IMPL-backend/server.py/find_recommendation_version_file, IMPL-backend/server.py/flatten_recommendation_tree, IMPL-backend/server.py/get_recommendations, IMPL-backend/server.py/load_current_recommendation_catalog, IMPL-backend/server.py/parse_recommendation_version, IMPL-backend/server.py/read_recommendation_file, IMPL-backend/server.py/validate_recommendation_catalog, IMPL-backend/server.py/version_from_recommendation_path
 
    The synchronization endpoint shall return the full catalog when the exact
    requested snapshot is unavailable or cannot be validated.
@@ -116,7 +119,7 @@ Catalog Update API
    :priority: Must
    :status: implemented
    :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/update_recommendations
-   :verified_by: TEST-backend-update_requires_token_and_writes_catalog_files
+   :verified_by: TEST-backend-update_endpoint_rejects_when_updates_are_disabled
 
    When catalog updates are disabled, the update endpoint shall reject the
    request.
@@ -126,7 +129,7 @@ Catalog Update API
    :priority: Must
    :status: implemented
    :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/update_recommendations
-   :verified_by: TEST-backend-update_requires_token_and_writes_catalog_files
+   :verified_by: TEST-backend-update_endpoint_rejects_an_invalid_admin_token
 
    When the X-Admin-Token header does not match the configured server token,
    the update endpoint shall reject the request with unauthorized status.
@@ -135,6 +138,7 @@ Catalog Update API
    :id: REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-003
    :priority: Must
    :status: implemented
+   :verified_by: TEST-backend-update_endpoint_uses_constant_time_token_comparison
    :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/update_recommendations
 
    The update endpoint shall compare the configured and supplied tokens using a
@@ -144,8 +148,8 @@ Catalog Update API
    :id: REQ-L3-BS-UPDATE-VALIDATION-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/update_recommendations
-   :verified_by: TEST-backend-update_requires_token_and_writes_catalog_files
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/flatten_recommendation_tree, IMPL-backend/server.py/load_current_recommendation_catalog, IMPL-backend/server.py/parse_recommendation_version, IMPL-backend/server.py/read_recommendation_file, IMPL-backend/server.py/update_recommendations, IMPL-backend/server.py/validate_recommendation_catalog
+   :verified_by: TEST-backend-update_endpoint_rejects_a_version_downgrade
 
    When an update version is lower than the current catalog version, the update
    endpoint shall reject it.
@@ -154,8 +158,8 @@ Catalog Update API
    :id: REQ-L3-BS-UPDATE-VALIDATION-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/update_recommendations
-   :verified_by: TEST-backend-update_requires_token_and_writes_catalog_files
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/flatten_recommendation_tree, IMPL-backend/server.py/load_current_recommendation_catalog, IMPL-backend/server.py/parse_recommendation_version, IMPL-backend/server.py/read_recommendation_file, IMPL-backend/server.py/update_recommendations, IMPL-backend/server.py/validate_recommendation_catalog
+   :verified_by: TEST-backend-update_endpoint_preserves_content_for_an_existing_version
 
    When an update reuses an existing version, the update endpoint shall reject
    catalog content that differs from the stored snapshot.
@@ -164,14 +168,24 @@ Catalog Update API
    :id: REQ-L3-BS-UPDATE-ATOMIC-WRITE-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/atomic_write_json, IMPL-backend/server.py/update_recommendations
-   :verified_by: TEST-backend-update_requires_token_and_writes_catalog_files
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/atomic_write_json, IMPL-backend/server.py/flatten_recommendation_tree, IMPL-backend/server.py/load_current_recommendation_catalog, IMPL-backend/server.py/parse_recommendation_version, IMPL-backend/server.py/read_recommendation_file, IMPL-backend/server.py/update_recommendations, IMPL-backend/server.py/validate_recommendation_catalog
+   :verified_by: TEST-backend-atomic_json_write_replaces_the_target_with_complete_json, TEST-backend-update_requires_token_and_writes_catalog_files
 
    The update module shall atomically write the current catalog and the
    versioned snapshot.
 
 HTTP Diagnostics
 ----------------
+
+.. req:: REQ-L3-BS-DIAGNOSTICS-RECEIVE-001: Diagnostic Event Receipt
+   :id: REQ-L3-BS-DIAGNOSTICS-RECEIVE-001
+   :priority: Must
+   :status: implemented
+   :verified_by: TEST-backend-log_endpoint_appends_structured_diagnostic_event
+   :satisfied_by: IMPL-backend/server.py/receive_log
+
+   When a diagnostic event is submitted to the backend, the backend shall
+   append its source, message, and data to the diagnostics log.
 
 .. req:: REQ-L3-BS-HTTP-LOGGING-001: Privacy-Safe HTTP Logging
    :id: REQ-L3-BS-HTTP-LOGGING-001

@@ -8,17 +8,23 @@ const sidepanelSource = fs.readFileSync(
   path.join(__dirname, "../sidepanel/sidepanel-prompt.js"),
   "utf8",
 );
+const sidepanelPath = path.join(__dirname, "../sidepanel/sidepanel-prompt.js");
 const promptBuilderSource = sidepanelSource.match(
   /^function buildContextualAiPrompt\(prompt\) \{[\s\S]*?^\}/m,
 );
 assert.ok(promptBuilderSource, "Contextual prompt builder must be present.");
 
 const sandbox = {};
-vm.runInNewContext(promptBuilderSource[0], sandbox);
+vm.runInNewContext(promptBuilderSource[0], sandbox, {
+  filename: `${sidepanelPath}?function-under-test=buildContextualAiPrompt`,
+});
 
+/**
+ * verifies:REQ-L3-SP-CONTEXT-PROMPT-001
+ * verifies:REQ-L3-SP-CONTEXT-PROMPT-002
+ */
 test("initial_prompts_include_context_and_follow-ups_omit_unchanged_context", /**
  * TEST-CE-CHT-002
- * verifies:REQ-L3-SP-CONTEXT-PROMPT-001
  *
  * Args:
  *   None.

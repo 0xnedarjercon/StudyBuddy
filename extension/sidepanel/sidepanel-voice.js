@@ -7,6 +7,7 @@
  * IMPL-extension/sidepanel/sidepanel-voice.js/getSpeechRecognitionConstructor
  * implements:REQ-L3-SP-VOICE-INPUT-001
  * implements:REQ-L3-SP-VOICE-INPUT-002
+ * implements:REQ-L3-SP-VOICE-INPUT-003
  *
  * Args:
  *   None.

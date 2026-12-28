@@ -4,12 +4,9 @@ const path = require("node:path");
 const test = require("node:test");
 const vm = require("node:vm");
 
-const serviceSource = fs.readFileSync(
-  path.join(__dirname, "../shared/api-service.js"),
-  "utf8",
-);
+const servicePath = path.join(__dirname, "../shared/api-service.js");
+const serviceSource = fs.readFileSync(servicePath, "utf8");
 
-/** verifies:REQ-L3-BG-RUNTIME-DISPATCH-001 */
 /**  */
 function createService(responseFactory) {
   const calls = [];
@@ -17,43 +14,46 @@ function createService(responseFactory) {
   const storage = {};
   const chrome = {
     runtime: {
-      sendMessage: /** verifies:REQ-L3-BG-RUNTIME-DISPATCH-001 */ (message) =>
-        messages.push(message),
+      sendMessage: (message) => messages.push(message),
     },
     storage: {
       local: {
-        get: /** verifies:REQ-L3-BG-RUNTIME-DISPATCH-001 */ async (key) => ({
+        get: async (key) => ({
           [key]: storage[key],
         }),
-        set: /** verifies:REQ-L3-BG-RUNTIME-DISPATCH-001 */ async (values) =>
-          Object.assign(storage, values),
+        set: async (values) => Object.assign(storage, values),
       },
     },
   };
   const sandbox = {
     chrome,
-    fetch: /** verifies:REQ-L3-BG-RUNTIME-DISPATCH-001 */ async (...args) => {
+    fetch: async (...args) => {
       calls.push(args);
       return responseFactory(...args);
     },
     TextDecoder,
     Uint8Array,
   };
-  vm.runInNewContext(serviceSource, sandbox);
+  vm.runInNewContext(serviceSource, sandbox, { filename: servicePath });
   return { runApiChat: sandbox.runApiChat, calls, messages };
 }
 
-/** verifies:REQ-L3-BG-RUNTIME-DISPATCH-001 */
 /**  */
 function successfulJsonResponse(payload) {
   return {
     ok: true,
-    json: /** verifies:REQ-L3-BG-RUNTIME-DISPATCH-001 */ async () => payload,
+    json: async () => payload,
   };
 }
 
+/**
+ * verifies:REQ-L3-AI-API-PROVIDERS-001
+ * verifies:REQ-L3-AI-API-PROVIDERS-004
+ * verifies:REQ-L3-BG-RUNTIME-DISPATCH-003
+ * verifies:REQ-L3-SP-CHAT-RENDERING-001
+ * verifies:REQ-L3-SP-CHAT-RENDERING-003
+ */
 test("OpenAI_and_Grok_use_compatible_chat-completion_APIs", /**
- * verifies:REQ-L3-BG-RUNTIME-DISPATCH-001
  *
  * Args:
  *   None.
@@ -73,11 +73,11 @@ test("OpenAI_and_Grok_use_compatible_chat-completion_APIs", /**
     );
     let read = false;
     const service = createService(
-      /** verifies:REQ-L3-BG-RUNTIME-DISPATCH-001 */ () => ({
+      () => ({
         ok: true,
         body: {
-          getReader: /** verifies:REQ-L3-BG-RUNTIME-DISPATCH-001 */ () => ({
-            read: /** verifies:REQ-L3-BG-RUNTIME-DISPATCH-001 */ async () => {
+          getReader: () => ({
+            read: async () => {
               if (read) return { done: true, value: new Uint8Array() };
               read = true;
               return { done: false, value: stream };
@@ -105,8 +105,7 @@ test("OpenAI_and_Grok_use_compatible_chat-completion_APIs", /**
     assert.equal(
       service.messages
         .filter(
-          /** verifies:REQ-L3-BG-RUNTIME-DISPATCH-001 */ (message) =>
-            message.type === "AI_RESULT",
+          (message) => message.type === "AI_RESULT",
         )
         .at(-1).answer,
       "Answer",
@@ -114,9 +113,13 @@ test("OpenAI_and_Grok_use_compatible_chat-completion_APIs", /**
   }
 });
 
+/**
+ * verifies:REQ-L3-AI-API-PROVIDERS-004
+ * verifies:REQ-L3-SP-CHAT-RENDERING-001
+ * verifies:REQ-L3-SP-CHAT-RENDERING-003
+ */
 test("Anthropic_sends_its_Messages_API_format_and_displays_returned_text", /**
  * TEST-CE-CHT-001
- * verifies:REQ-L3-BG-RUNTIME-DISPATCH-001
  *
  * Args:
  *   None.
@@ -128,8 +131,7 @@ test("Anthropic_sends_its_Messages_API_format_and_displays_returned_text", /**
  *   AssertionError: If the Anthropic request or response handling fails.
  */ async () => {
   const service = createService(
-    /** verifies:REQ-L3-BG-RUNTIME-DISPATCH-001 */ () =>
-      successfulJsonResponse({
+    () => successfulJsonResponse({
         content: [{ type: "text", text: "Claude answer" }],
       }),
   );
@@ -151,17 +153,20 @@ test("Anthropic_sends_its_Messages_API_format_and_displays_returned_text", /**
   assert.equal(
     service.messages
       .filter(
-        /** verifies:REQ-L3-BG-RUNTIME-DISPATCH-001 */ (message) =>
-          message.type === "AI_RESULT",
+        (message) => message.type === "AI_RESULT",
       )
       .at(-1).answer,
     "Claude answer",
   );
 });
 
+/**
+ * verifies:REQ-L3-AI-API-PROVIDERS-004
+ * verifies:REQ-L3-SP-CHAT-RENDERING-001
+ * verifies:REQ-L3-SP-CHAT-RENDERING-003
+ */
 test("Google_Gemini_sends_contents_and_displays_candidate_text", /**
  * TEST-CE-CHT-001
- * verifies:REQ-L3-BG-RUNTIME-DISPATCH-001
  *
  * Args:
  *   None.
@@ -173,8 +178,7 @@ test("Google_Gemini_sends_contents_and_displays_candidate_text", /**
  *   AssertionError: If the Gemini request or response handling fails.
  */ async () => {
   const service = createService(
-    /** verifies:REQ-L3-BG-RUNTIME-DISPATCH-001 */ () =>
-      successfulJsonResponse({
+    () => successfulJsonResponse({
         candidates: [{ content: { parts: [{ text: "Gemini answer" }] } }],
       }),
   );
@@ -198,8 +202,7 @@ test("Google_Gemini_sends_contents_and_displays_candidate_text", /**
   assert.equal(
     service.messages
       .filter(
-        /** verifies:REQ-L3-BG-RUNTIME-DISPATCH-001 */ (message) =>
-          message.type === "AI_RESULT",
+        (message) => message.type === "AI_RESULT",
       )
       .at(-1).answer,
     "Gemini answer",

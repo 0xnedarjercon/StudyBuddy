@@ -1,4 +1,5 @@
 // implements:REQ-L3-AI-SOURCE-CONFIG-001
+// implements:REQ-L3-AI-SOURCE-STATUS-001
 const API_PROVIDERS = {
   openai: {
     name: "OpenAI",

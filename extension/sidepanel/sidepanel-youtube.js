@@ -1,7 +1,4 @@
-// implements:REQ-L3-YT-CAPTION-CAPTURE-002
 // implements:REQ-L3-SP-LOOKBACK-PERSISTENCE-001
-// implements:REQ-L3-SP-CONTEXT-PROMPT-001
-// implements:REQ-L3-SP-DIAGNOSTICS-001
 const boundYtLabel = document.getElementById("bind-yt-btn");
 const ytStatusText = document.getElementById("yt-status-text");
 const slider = document.getElementById("lookback-slider");
@@ -19,7 +16,8 @@ let contextRefreshFailureLogged = false;
  * Updates the YouTube connection badge color and status label in the UI.
  *
  * IMPL-extension/sidepanel/sidepanel-youtube.js/setYtIndicator
- * implements:REQ-L3-YT-CAPTION-CAPTURE-002
+ * implements:REQ-L3-SP-LOOKBACK-PERSISTENCE-001
+ * implements:REQ-L3-SP-RECOMMENDED-VIDEO-OPEN-001
  *
  * Args:
  *   state (string): Indicator state, either red, yellow, or green.
@@ -84,12 +82,11 @@ contextBox.addEventListener("input", () => {
 });
 /**
  *
- * implements:REQ-L3-YT-CAPTION-CAPTURE-001
- * implements:REQ-L3-YT-CAPTION-CAPTURE-002
- * implements:REQ-L3-YT-CAPTION-CONTROL-001
+ * implements:REQ-L3-SP-YOUTUBE-TAB-BINDING-001
  * implements:REQ-L3-SP-CONTEXT-PROMPT-001
  * implements:REQ-L3-SP-CONTEXT-PROMPT-002
  * implements:REQ-L3-SP-PAUSE-SUBMISSION-001
+ * implements:REQ-L3-SP-RECOMMENDED-VIDEO-OPEN-001
  */
 async function sendMessageWithAutoInject(tabId, payload) {
   return new Promise((resolve) => {
@@ -120,9 +117,8 @@ async function sendMessageWithAutoInject(tabId, payload) {
  * Refreshes the visible transcript context and connection indicator.
  *
  * IMPL-extension/sidepanel/sidepanel-youtube.js/refreshContextBox
- * implements:REQ-L3-YT-CAPTION-CAPTURE-002: Collect Context
- * implements:REQ-L3-SP-CONTEXT-PROMPT-001
- * implements:REQ-L3-SP-DIAGNOSTICS-001
+ * implements:REQ-L3-SP-LOOKBACK-PERSISTENCE-001
+ * implements:REQ-L3-SP-RECOMMENDED-VIDEO-OPEN-001
  *
  * Args:
  *   force (boolean): Whether to overwrite user-edited context.

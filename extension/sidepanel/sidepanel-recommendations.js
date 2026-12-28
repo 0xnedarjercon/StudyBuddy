@@ -314,8 +314,6 @@ function renderRecommendationVideo(video, searching) {
  *
  * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
  * implements:REQ-L3-SP-CATALOG-SEARCH-001
- * implements:REQ-L3-SP-CATALOG-INITIALIZATION-001
- * implements:REQ-L3-SP-CATALOG-DELTA-MERGE-002
  */
 function renderRecommendations() {
   const search = recommendationSearchInput.value.trim().toLowerCase();

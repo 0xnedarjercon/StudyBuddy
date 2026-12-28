@@ -29,15 +29,23 @@ IGNORE_DIRS = {
 SUPPORTED_EXTS = {".py", ".js", ".mjs", ".cjs", ".ts"}
 
 
-def extract_python_functions(source: str) -> list[str]:
+def extract_top_level_python_functions(
+    source: str,
+) -> list[ast.FunctionDef | ast.AsyncFunctionDef]:
     tree = ast.parse(source)
-    names = []
-    # Iterate only over top-level module nodes (ignores nested functions inside other functions/classes)
-    for node in tree.body:
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            if not node.name.startswith("_") and node.name not in IGNORE_FUNCS:
-                names.append(node.name)
-    return names
+    return [
+        node
+        for node in tree.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    ]
+
+
+def extract_python_functions(source: str) -> list[str]:
+    return [
+        node.name
+        for node in extract_top_level_python_functions(source)
+        if not node.name.startswith("_") and node.name not in IGNORE_FUNCS
+    ]
 
 
 def extract_js_functions(source: str) -> list[str]:
@@ -231,14 +239,12 @@ def find_missing_function_markers(file_path: Path) -> list[str]:
     missing: list[str] = []
 
     if file_path.suffix.lower() == ".py":
-        tree = ast.parse(source)
-        for node in tree.body:
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                if node.name.startswith("_") or node.name in IGNORE_FUNCS:
-                    continue
-                docstring = ast.get_docstring(node, clean=False) or ""
-                if not re.search(r"implements\s*:\s*REQ-", docstring):
-                    missing.append(node.name)
+        for node in extract_top_level_python_functions(source):
+            if node.name.startswith("_") or node.name in IGNORE_FUNCS:
+                continue
+            docstring = ast.get_docstring(node, clean=False) or ""
+            if not re.search(r"implements\s*:\s*REQ-", docstring):
+                missing.append(node.name)
         return missing
 
     for func_name in extract_js_functions(source):
@@ -267,15 +273,13 @@ def synchronize_l3_implementation_links(docs_dir: Path, source_dirs: list[Path])
                         links[req_id].add(module_id)
 
             if file_path.suffix.lower() == ".py":
-                tree = ast.parse(source)
-                for node in tree.body:
-                    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                        if node.name.startswith("_") or node.name in IGNORE_FUNCS:
-                            continue
-                        docstring = ast.get_docstring(node, clean=False) or ""
-                        for req_id in get_requirement_markers(docstring):
-                            if req_id.startswith("REQ-L3-"):
-                                links[req_id].add(get_impl_id(file_path, node.name))
+                for node in extract_top_level_python_functions(source):
+                    if node.name.startswith("_") or node.name in IGNORE_FUNCS:
+                        continue
+                    docstring = ast.get_docstring(node, clean=False) or ""
+                    for req_id in get_requirement_markers(docstring):
+                        if req_id.startswith("REQ-L3-"):
+                            links[req_id].add(get_impl_id(file_path, node.name))
 
             else:
                 for func_name in extract_js_functions(source):
@@ -570,6 +574,15 @@ def main() -> None:
     build_docs = root / "docs" / "scripts" / "build_docs.py"
     if build_docs.is_file():
         current_ids.append(get_impl_id(build_docs, "main"))
+        build_docs_functions = extract_from_file(build_docs)
+        if file_has_module_implementation(build_docs, build_docs_functions):
+            current_ids.append(get_impl_id(build_docs))
+            if not get_top_requirement_markers(
+                build_docs.read_text(encoding="utf-8", errors="ignore")
+            ):
+                missing_module_markers[str(build_docs.relative_to(root))] = [
+                    build_docs.stem
+                ]
 
     all_blocks = ["Implementations\n==============="] + format_impl_blocks(current_ids)
     out_file.write_text("\n\n".join(all_blocks) + "\n", encoding="utf-8")
