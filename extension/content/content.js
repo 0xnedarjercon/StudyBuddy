@@ -1,5 +1,6 @@
 // implements:REQ-L3-YT-CAPTION-CAPTURE-001
 // implements:REQ-L3-YT-CAPTION-CAPTURE-002
+// implements:REQ-L3-YT-CAPTION-CONTROL-001
 // implements:REQ-L3-YT-CONTEXT-RETENTION-001
 // implements:REQ-L3-YT-CONTEXT-RETENTION-002
 window._ytStudyCompanionState ??= {
@@ -71,6 +72,7 @@ function pruneCaptionHistory() {
 /**
  *
  * implements:REQ-L3-YT-CAPTION-CAPTURE-002
+ * implements:REQ-L3-YT-CONTEXT-RETENTION-002
  */
 function getVideoId() {
   return new URLSearchParams(window.location.search).get("v");
@@ -100,6 +102,7 @@ function resetIfVideoChanged() {
  * Pauses the active YouTube video and returns the recent transcript context.
  *
  * implements:REQ-L3-YT-CAPTION-CAPTURE-002
+ * implements:REQ-L3-YT-CAPTION-CONTROL-001
  */
 function handlePauseAndGetContext(lookbackSeconds, sendResponse) {
   const video = document.querySelector("video");
@@ -114,7 +117,7 @@ function handlePauseAndGetContext(lookbackSeconds, sendResponse) {
  *
  * Resumes playback on the active YouTube video element.
  *
- * implements:REQ-L3-BG-TAB-CONTROL-002
+ * implements:REQ-L3-YT-CAPTION-CONTROL-001
  */
 function handleResumeVideo(sendResponse) {
   const video = document.querySelector("video");

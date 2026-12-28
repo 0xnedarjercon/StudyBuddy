@@ -2,10 +2,18 @@ import io
 import hmac
 import json
 # implements:REQ-L3-BS-HTTP-LOGGING-001
+# implements:REQ-L3-BS-HTTP-LOGGING-002
 # implements:REQ-L3-BS-CATALOG-MODELS-001
 # implements:REQ-L3-BS-SYNC-FULL-CATALOG-001
+# implements:REQ-L3-BS-SYNC-EMPTY-CATALOG-001
+# implements:REQ-L3-BS-SYNC-MINOR-DELTA-001
+# implements:REQ-L3-BS-SYNC-SNAPSHOT-FALLBACK-001
 # implements:REQ-L3-BS-UPDATE-ATOMIC-WRITE-001
-# implements:REQ-L3-BS-STORAGE-ENDPOINT-001
+# implements:REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-001
+# implements:REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-002
+# implements:REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-003
+# implements:REQ-L3-BS-UPDATE-VALIDATION-001
+# implements:REQ-L3-BS-UPDATE-VALIDATION-002
 import logging
 import os
 import re
@@ -44,6 +52,7 @@ def configure_http_logger():
     """
 
     implements:REQ-L3-BS-HTTP-LOGGING-001
+    implements:REQ-L3-BS-HTTP-LOGGING-002
 
     """
     LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -75,7 +84,9 @@ class RequestResponseLoggingMiddleware:
     async def __call__(self, scope, receive, send):
 
         """
-        implements:REQ-L3-BS-CATALOG-MODELS-001
+
+        implements:REQ-L3-BS-HTTP-LOGGING-001
+        implements:REQ-L3-BS-HTTP-LOGGING-002
         Args:
             None.
         Returns:
@@ -97,6 +108,7 @@ class RequestResponseLoggingMiddleware:
             """
 
     implements:REQ-L3-BS-HTTP-LOGGING-001
+    implements:REQ-L3-BS-HTTP-LOGGING-002
     """
             nonlocal request_size
             message = await receive()
@@ -108,6 +120,7 @@ class RequestResponseLoggingMiddleware:
             """
 
     implements:REQ-L3-BS-HTTP-LOGGING-001
+    implements:REQ-L3-BS-HTTP-LOGGING-002
     """
             nonlocal response_size, status_code
             if message["type"] == "http.response.start":
@@ -151,7 +164,7 @@ app.add_middleware(RequestResponseLoggingMiddleware)
 async def receive_log(request: Request):
     """
 
-    implements:REQ-L3-BS-HTTP-LOGGING-001
+    implements:REQ-L3-SP-DIAGNOSTICS-001
     """
     raw_body = (await request.body()).decode("utf-8", errors="replace")
 
@@ -248,7 +261,7 @@ class RecommendationUpdatePayload(BaseModel):
 def flatten_recommendation_tree(catalog):
     """
 
-    implements:REQ-L3-BS-CATALOG-MODELS-001
+    implements:REQ-L3-BS-CATALOG-TREE-NORMALIZATION-001
     """
     if "recommendations" not in catalog:
         return catalog
@@ -316,7 +329,7 @@ def flatten_recommendation_tree(catalog):
 def parse_recommendation_version(version):
     """
 
-    implements:REQ-L3-BS-CATALOG-MODELS-001
+    implements:REQ-L3-BS-CATALOG-VERSION-PARSING-001
 
     """
     match = VERSION_PATTERN.fullmatch(version)
@@ -327,7 +340,7 @@ def parse_recommendation_version(version):
 def version_from_recommendation_path(path):
     """
 
-    implements:REQ-L3-BS-CATALOG-MODELS-001
+    implements:REQ-L3-BS-CATALOG-VERSION-PARSING-001
     """
     match = re.match(r"^(\d+)_(\d+)(?:_(\d+))?_recommendations$", path.stem)
     if not match:
@@ -337,7 +350,7 @@ def version_from_recommendation_path(path):
 def find_recommendation_version_file(version):
     """
 
-    implements:REQ-L3-BS-CATALOG-MODELS-001
+    implements:REQ-L3-BS-CATALOG-VERSION-PARSING-001
 
     """
     requested = parse_recommendation_version(version)
@@ -357,7 +370,7 @@ def find_recommendation_version_file(version):
 def read_recommendation_file(path, fallback_version=None):
     """
 
-    implements:REQ-L3-BS-CATALOG-MODELS-001
+    implements:REQ-L3-BS-CATALOG-LOADING-001
 
     """
     try:
@@ -378,7 +391,7 @@ def read_recommendation_file(path, fallback_version=None):
 def validate_recommendation_catalog(catalog):
     """
 
-    implements:REQ-L3-BS-CATALOG-MODELS-001
+    implements:REQ-L3-BS-CATALOG-REFERENTIAL-VALIDATION-001
     """
     if not isinstance(catalog, dict):
         raise ValueError("Recommendation catalog must contain an object.")
@@ -431,7 +444,7 @@ def validate_recommendation_catalog(catalog):
 def load_current_recommendation_catalog():
     """
 
-    implements:REQ-L3-BS-CATALOG-MODELS-001
+    implements:REQ-L3-BS-CATALOG-LOADING-001
     """
     if ALL_RECOMMENDATIONS_PATH.exists():
         return read_recommendation_file(ALL_RECOMMENDATIONS_PATH)
@@ -465,8 +478,7 @@ def load_current_recommendation_catalog():
 def recommendation_catalog_delta(previous, current):
     """
 
-    implements:REQ-L3-BS-SYNC-FULL-CATALOG-001
-    implements:REQ-L3-BS-STORAGE-ENDPOINT-001
+    implements:REQ-L3-BS-SYNC-MINOR-DELTA-001
 
     """
     previous_playlists = {item.id: item for item in previous.playlists}
@@ -497,6 +509,8 @@ def as_sync_response(version, full, catalog=None, updates=None):
     """
 
     implements:REQ-L3-BS-SYNC-FULL-CATALOG-001
+    implements:REQ-L3-BS-SYNC-EMPTY-CATALOG-001
+    implements:REQ-L3-BS-SYNC-MINOR-DELTA-001
 
     """
     return RecommendationSyncResponse(
@@ -514,6 +528,9 @@ def get_recommendations(version: str | None = None):
     """
 
     implements:REQ-L3-BS-SYNC-FULL-CATALOG-001
+    implements:REQ-L3-BS-SYNC-EMPTY-CATALOG-001
+    implements:REQ-L3-BS-SYNC-MINOR-DELTA-001
+    implements:REQ-L3-BS-SYNC-SNAPSHOT-FALLBACK-001
 
     """
     current_version, current_tree = load_current_recommendation_catalog()
@@ -592,6 +609,11 @@ def update_recommendations(
 ):
     """
     implements:REQ-L3-BS-UPDATE-ATOMIC-WRITE-001
+    implements:REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-001
+    implements:REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-002
+    implements:REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-003
+    implements:REQ-L3-BS-UPDATE-VALIDATION-001
+    implements:REQ-L3-BS-UPDATE-VALIDATION-002
     """
     configured_token = os.environ.get("RECOMMENDATIONS_ADMIN_TOKEN")
     if not configured_token:

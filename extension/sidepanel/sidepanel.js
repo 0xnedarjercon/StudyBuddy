@@ -1,13 +1,16 @@
 // implements:REQ-L3-AI-SOURCE-CONFIG-001
 // implements:REQ-L3-AI-SOURCE-CONFIG-003
 // implements:REQ-L3-AI-SOURCE-CONFIG-002
-// implements:REQ-L3-AI-SOURCE-CONFIG-001
-// implements:REQ-L3-SP-QUESTION-VALIDATION-001
 // implements:REQ-L3-SP-CATALOG-INITIALIZATION-001
+// implements:REQ-L3-SP-CATALOG-HIERARCHY-001
+// implements:REQ-L3-SP-CATALOG-SEARCH-001
+// implements:REQ-L3-SP-CONTEXT-VISIBILITY-001
+// implements:REQ-L3-SP-VOICE-INPUT-001
+// implements:REQ-L3-SP-VOICE-INPUT-002
+// implements:REQ-L3-SP-VOICE-INPUT-003
+// implements:REQ-L3-AI-SOURCE-STATUS-001
 /**
  *
- * implements:REQ-L3-AI-SOURCE-CONFIG-001
- * implements:REQ-L3-AI-SOURCE-CONFIG-001
  * implements:REQ-L3-AI-SOURCE-CONFIG-001
  */
 function updateModeUI(mode) {
@@ -44,9 +47,7 @@ chrome.storage.local.get(
     "aiPreferences",
     "aiUrl",
   ],
-  /**
-   * implements:REQ-L3-BG-RUNTIME-DISPATCH-001
-   */ (data) => {
+  (data) => {
     if (data.ytTabId) {
       boundYtTabId = data.ytTabId;
       cachedVideoTitle = data.ytTabTitle || "YouTube Video";
@@ -225,7 +226,6 @@ ollamaModelInput.addEventListener("change", handleOllamaModelChange);
  *
  * IMPL-extension/sidepanel/sidepanel.js/bindYouTubeTab
  * implements:REQ-L3-YT-CAPTION-CAPTURE-001
- * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
  *
  * Args:
  *   None.
@@ -320,7 +320,6 @@ function isAiWebTab(tabUrl) {
  *
  * IMPL-extension/sidepanel/sidepanel.js/connectAiTab
  * implements:REQ-L3-AI-SOURCE-CONFIG-003
- * implements:REQ-L3-AI-SOURCE-CONFIG-004
  *
  * Args:
  *   tab (object): Connected browser tab.
@@ -375,6 +374,7 @@ async function createAndBindAiTab() {
  *
  * IMPL-extension/sidepanel/sidepanel.js/bindAiTab
  * implements:REQ-L3-AI-SOURCE-CONFIG-003
+ * implements:REQ-L3-AI-SOURCE-CONFIG-004
  *
  * Args:
  *   None.

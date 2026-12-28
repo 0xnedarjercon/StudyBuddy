@@ -46,6 +46,15 @@ Implementations
 .. impl:: IMPL-backend/server.py
    :id: IMPL-backend/server.py
 
+.. impl:: IMPL-backend/recommendations/00_00_recommendations.json
+   :id: IMPL-backend/recommendations/00_00_recommendations.json
+
+.. impl:: IMPL-extension/manifest.json
+   :id: IMPL-extension/manifest.json
+
+.. impl:: IMPL-extension/assets/icon.png
+   :id: IMPL-extension/assets/icon.png
+
 .. impl:: IMPL-extension/background/background.js/sendToBoundBrowserTab
    :id: IMPL-extension/background/background.js/sendToBoundBrowserTab
 
@@ -105,6 +114,15 @@ Implementations
 
 .. impl:: IMPL-extension/shared/api-service.js
    :id: IMPL-extension/shared/api-service.js
+
+.. impl:: IMPL-extension/sidepanel/recommendations.json
+   :id: IMPL-extension/sidepanel/recommendations.json
+
+.. impl:: IMPL-extension/sidepanel/sidepanel.css
+   :id: IMPL-extension/sidepanel/sidepanel.css
+
+.. impl:: IMPL-extension/sidepanel/sidepanel.html
+   :id: IMPL-extension/sidepanel/sidepanel.html
 
 .. impl:: IMPL-extension/sidepanel/sidepanel-ai-source.js/getApiProviderSettings
    :id: IMPL-extension/sidepanel/sidepanel-ai-source.js/getApiProviderSettings
@@ -304,17 +322,14 @@ Implementations
 .. impl:: IMPL-extension/sidepanel/sidepanel.js/bindAiTab
    :id: IMPL-extension/sidepanel/sidepanel.js/bindAiTab
 
-.. impl:: IMPL-extension/sidepanel/sidepanel.js
-   :id: IMPL-extension/sidepanel/sidepanel.js
-
 .. impl:: IMPL-extension/sidepanel/sidepanel-ai-source.js
    :id: IMPL-extension/sidepanel/sidepanel-ai-source.js
 
-.. impl:: IMPL-extension/sidepanel/sidepanel-chat.js
-   :id: IMPL-extension/sidepanel/sidepanel-chat.js
-
 .. impl:: IMPL-extension/sidepanel/sidepanel-chat-submit.js
    :id: IMPL-extension/sidepanel/sidepanel-chat-submit.js
+
+.. impl:: IMPL-extension/sidepanel/sidepanel-chat.js
+   :id: IMPL-extension/sidepanel/sidepanel-chat.js
 
 .. impl:: IMPL-extension/sidepanel/sidepanel-core.js
    :id: IMPL-extension/sidepanel/sidepanel-core.js
@@ -327,6 +342,9 @@ Implementations
 
 .. impl:: IMPL-extension/sidepanel/sidepanel-youtube.js
    :id: IMPL-extension/sidepanel/sidepanel-youtube.js
+
+.. impl:: IMPL-extension/sidepanel/sidepanel.js
+   :id: IMPL-extension/sidepanel/sidepanel.js
 
 .. impl:: IMPL-docs/scripts/build_docs.py/main
    :id: IMPL-docs/scripts/build_docs.py/main

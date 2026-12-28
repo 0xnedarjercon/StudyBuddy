@@ -53,8 +53,8 @@ function handleAiResultMessage(msg) {
 /**
  *
  * Routes incoming runtime messages from the AI worker to the sidepanel UI handlers.
- * implements: REQ-L3-BG-TAB-CONTROL-002
- * implements: REQ-L3-BG-RUNTIME-DISPATCH-001
+ * implements: REQ-L3-AI-SOURCE-STATUS-001
+ * implements: REQ-L3-SP-CHAT-RENDERING-003
  * @param {Object} msg - Incoming extension runtime message.
  */
 function handleSidepanelRuntimeMessage(msg) {

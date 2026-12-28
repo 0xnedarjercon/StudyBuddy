@@ -1,4 +1,9 @@
+// implements:REQ-L3-SP-LAYOUT-001
+// implements:REQ-L3-SP-LAYOUT-002
 // implements:REQ-L3-SP-SETTINGS-VIEW-001
+// implements:REQ-L3-SP-CONTEXT-VISIBILITY-001
+// implements:REQ-L3-SP-AI-PREFERENCE-PERSISTENCE-001
+// implements:REQ-L3-SP-AI-URL-PERSISTENCE-001
 /**
  * Opens the dedicated settings view in place of the main sidepanel.
  *
@@ -24,6 +29,7 @@ function handleSettingsButtonClick() {
  *
  * IMPL-extension/sidepanel/sidepanel-settings.js/handleSettingsCloseButtonClick
  * implements:REQ-L3-SP-SETTINGS-VIEW-001
+ * implements:REQ-L3-SP-LAYOUT-002
  *
  * Args:
  *   None.
@@ -240,7 +246,6 @@ aiUrlInput.addEventListener("change", handleAiUrlChange);
  * Opens the collapsible feature panels on sidepanel startup.
  *
  * IMPL-extension/sidepanel/sidepanel-settings.js/initializeCollapsiblePanels
- * implements:REQ-L3-SP-LAYOUT-001
  * implements:REQ-L3-SP-LAYOUT-001
  *
  * Args:

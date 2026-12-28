@@ -1,5 +1,4 @@
-// implements:REQ-L3-BG-RUNTIME-DISPATCH-001
-// implements:REQ-L3-SP-CHAT-RENDERING-003
+// implements:REQ-L3-AI-API-PROVIDERS-001
 const API_PROVIDER_CONFIG = {
   openai: {
     name: "OpenAI",
@@ -31,6 +30,9 @@ const STUDY_ASSISTANT_INSTRUCTION =
  *
  * implements:REQ-L3-SP-CHAT-RENDERING-001
  * implements:REQ-L3-SP-CHAT-RENDERING-003
+ * implements:REQ-L3-AI-API-PROVIDERS-001
+ * implements:REQ-L3-AI-API-PROVIDERS-004
+ * implements:REQ-L3-BG-RUNTIME-DISPATCH-003
  */
 async function runApiChat(
   providerId,
@@ -104,8 +106,10 @@ async function runApiChat(
 }
 
 /**
+ * implements:REQ-L3-AI-API-PROVIDERS-001
+ * implements:REQ-L3-AI-API-PROVIDERS-004
+ * implements:REQ-L3-BG-RUNTIME-DISPATCH-003
  * implements:REQ-L3-SP-CHAT-RENDERING-001
- * implements:REQ-L3-SP-CHAT-RENDERING-003
  */
 async function requestOpenAiCompatible(
   provider,
@@ -169,7 +173,8 @@ async function requestOpenAiCompatible(
 }
 
 /**
- * implements:REQ-L3-SP-CHAT-RENDERING-001
+ * implements:REQ-L3-AI-API-PROVIDERS-002
+ * implements:REQ-L3-AI-API-PROVIDERS-004
  * implements:REQ-L3-SP-CHAT-RENDERING-003
  */
 async function requestAnthropic(apiKey, model, messages) {
@@ -201,7 +206,8 @@ async function requestAnthropic(apiKey, model, messages) {
 }
 
 /**
- * implements:REQ-L3-SP-CHAT-RENDERING-001
+ * implements:REQ-L3-AI-API-PROVIDERS-003
+ * implements:REQ-L3-AI-API-PROVIDERS-004
  * implements:REQ-L3-SP-CHAT-RENDERING-003
  */
 async function requestGoogle(apiKey, model, messages) {

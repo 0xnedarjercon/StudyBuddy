@@ -5,8 +5,8 @@ Purpose
 -------
 
 This document decomposes the backend-server L2 requirements into code-module
-contracts. It identifies implemented behavior and records the storage and
-privacy work that remains open.
+contracts. It identifies implemented behavior and records implementation
+gaps that remain open.
 
 Configuration and Data Models
 -----------------------------
@@ -15,7 +15,7 @@ Configuration and Data Models
    :id: REQ-L3-BS-CATALOG-MODELS-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/find_recommendation_version_file, IMPL-backend/server.py/flatten_recommendation_tree, IMPL-backend/server.py/load_current_recommendation_catalog, IMPL-backend/server.py/parse_recommendation_version, IMPL-backend/server.py/read_recommendation_file, IMPL-backend/server.py/validate_recommendation_catalog, IMPL-backend/server.py/version_from_recommendation_path
+   :satisfied_by: IMPL-backend/server.py
 
    The backend recommendation module shall provide Pydantic models for
    playlists, videos, flattened catalogs, catalog updates, synchronization
@@ -38,7 +38,7 @@ Catalog Parsing and Validation
    :id: REQ-L3-BS-CATALOG-VERSION-PARSING-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py/parse_recommendation_version, IMPL-backend/server.py/version_from_recommendation_path, IMPL-backend/server.py/find_recommendation_version_file
+   :satisfied_by: IMPL-backend/server.py/find_recommendation_version_file, IMPL-backend/server.py/parse_recommendation_version, IMPL-backend/server.py/version_from_recommendation_path
    :verified_by: TEST-backend-matching_version_returns_empty_delta, TEST-backend-major_version_mismatch_returns_full_catalog
 
    The catalog module shall accept MAJOR.MINOR or MAJOR.MINOR.PATCH versions,
@@ -47,8 +47,8 @@ Catalog Parsing and Validation
 .. req:: REQ-L3-BS-CATALOG-LOADING-001: Catalog Loading
    :id: REQ-L3-BS-CATALOG-LOADING-001
    :priority: Must
-   :status: implemented
-   :satisfied_by: IMPL-backend/server.py/read_recommendation_file, IMPL-backend/server.py/load_current_recommendation_catalog
+   :status: open
+   :satisfied_by: IMPL-backend/recommendations/00_00_recommendations.json, IMPL-backend/server.py/load_current_recommendation_catalog, IMPL-backend/server.py/read_recommendation_file
    :verified_by: TEST-backend-loads_and_validates_the_versioned_catalog
 
    The loader shall read the current all-recommendations file or fall back to
@@ -72,7 +72,7 @@ Synchronization API
    :id: REQ-L3-BS-SYNC-FULL-CATALOG-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py/as_sync_response, IMPL-backend/server.py/get_recommendations, IMPL-backend/server.py, IMPL-backend/server.py/recommendation_catalog_delta
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/as_sync_response, IMPL-backend/server.py/get_recommendations
    :verified_by: TEST-backend-matching_version_returns_empty_delta, TEST-backend-major_version_mismatch_returns_full_catalog
 
    The synchronization endpoint shall return the full catalog for a missing
@@ -82,7 +82,7 @@ Synchronization API
    :id: REQ-L3-BS-SYNC-EMPTY-CATALOG-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py/get_recommendations
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/as_sync_response, IMPL-backend/server.py/get_recommendations
    :verified_by: TEST-backend-matching_version_returns_empty_delta
 
    The synchronization endpoint shall return an empty update set when the
@@ -92,7 +92,7 @@ Synchronization API
    :id: REQ-L3-BS-SYNC-MINOR-DELTA-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py/recommendation_catalog_delta, IMPL-backend/server.py/get_recommendations
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/as_sync_response, IMPL-backend/server.py/get_recommendations, IMPL-backend/server.py/recommendation_catalog_delta
    :verified_by: TEST-backend-minor_version_request_returns_a_delta, TEST-backend-minor_delta_includes_added_changed_and_removed_items
 
    For compatible minor or patch versions, the synchronization endpoint shall
@@ -103,7 +103,7 @@ Synchronization API
    :id: REQ-L3-BS-SYNC-SNAPSHOT-FALLBACK-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py/get_recommendations
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/get_recommendations
 
    The synchronization endpoint shall return the full catalog when the exact
    requested snapshot is unavailable or cannot be validated.
@@ -115,7 +115,7 @@ Catalog Update API
    :id: REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py/update_recommendations
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/update_recommendations
    :verified_by: TEST-backend-update_requires_token_and_writes_catalog_files
 
    When catalog updates are disabled, the update endpoint shall reject the
@@ -125,7 +125,7 @@ Catalog Update API
    :id: REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py/update_recommendations
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/update_recommendations
    :verified_by: TEST-backend-update_requires_token_and_writes_catalog_files
 
    When the X-Admin-Token header does not match the configured server token,
@@ -135,7 +135,7 @@ Catalog Update API
    :id: REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-003
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py/update_recommendations
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/update_recommendations
 
    The update endpoint shall compare the configured and supplied tokens using a
    constant-time comparison.
@@ -144,7 +144,7 @@ Catalog Update API
    :id: REQ-L3-BS-UPDATE-VALIDATION-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py/atomic_write_json, IMPL-backend/server.py/update_recommendations
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/update_recommendations
    :verified_by: TEST-backend-update_requires_token_and_writes_catalog_files
 
    When an update version is lower than the current catalog version, the update
@@ -154,7 +154,7 @@ Catalog Update API
    :id: REQ-L3-BS-UPDATE-VALIDATION-002
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py/update_recommendations
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/update_recommendations
    :verified_by: TEST-backend-update_requires_token_and_writes_catalog_files
 
    When an update reuses an existing version, the update endpoint shall reject
@@ -164,7 +164,7 @@ Catalog Update API
    :id: REQ-L3-BS-UPDATE-ATOMIC-WRITE-001
    :priority: Must
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py/atomic_write_json, IMPL-backend/server.py, IMPL-backend/server.py/update_recommendations
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/atomic_write_json, IMPL-backend/server.py/update_recommendations
    :verified_by: TEST-backend-update_requires_token_and_writes_catalog_files
 
    The update module shall atomically write the current catalog and the
@@ -177,7 +177,7 @@ HTTP Diagnostics
    :id: REQ-L3-BS-HTTP-LOGGING-001
    :priority: M
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py/configure_http_logger, IMPL-backend/server.py/receive_log, IMPL-extension/background/background.js, IMPL-backend/server.py, IMPL-extension/background/background.js/handleRuntimeMessage, IMPL-extension/shared/utils.js/remoteLog
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/configure_http_logger
    :verified_by: TEST-backend-http_access_log_records_metadata_without_query_or_body
 
    When backend HTTP logging is enabled, the backend shall log request method,
@@ -187,8 +187,8 @@ HTTP Diagnostics
    :id: REQ-L3-BS-HTTP-LOGGING-002
    :priority: M
    :status: implemented
-   :satisfied_by: IMPL-backend/server.py/configure_http_logger
    :verified_by: TEST-backend-http_access_log_records_metadata_without_query_or_body
+   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/configure_http_logger
 
    The backend shall omit query strings and request and response bodies from
    HTTP diagnostics.
@@ -196,8 +196,7 @@ HTTP Diagnostics
 .. req:: REQ-L3-BS-HTTP-LOGGING-003: Disable Production Logging
    :id: REQ-L3-BS-HTTP-LOGGING-003
    :priority: M
-   :status: implemented
-   :satisfied_by: IMPL-backend/server.py/configure_http_logger
+   :status: open
 
    When the backend runs in production, it shall disable HTTP diagnostic logging.
 
@@ -208,7 +207,6 @@ AI Response Storage
    :id: REQ-L3-BS-STORAGE-ENDPOINT-001
    :priority: M
    :status: open
-   :satisfied_by: IMPL-backend/server.py, IMPL-backend/server.py/recommendation_catalog_delta
 
    The backend shall expose an authenticated or consent-gated HTTP endpoint that
    accepts question, timestamp, AI response, consent, and privacy-policy fields.
@@ -280,11 +278,15 @@ AI Response Storage
 Gap Summary
 -----------
 
-The backend has one open response-submission gap associated with REQ-L2-BS-STR-001:
+The backend has open gaps in catalog fallback, production logging, and response
+submission:
 
+* A corrupt or unreadable current catalog does not fall back to the latest
+  valid versioned snapshot (REQ-L3-BS-CATALOG-LOADING-001).
+* HTTP diagnostic logging is not disabled in production
+  (REQ-L3-BS-HTTP-LOGGING-003).
 * Submission endpoint, field and consent validation, privacy-safe persistence,
   retention, and deletion (REQ-L2-BS-STR-001 through REQ-L2-BS-STR-003).
 
-The remaining identified gaps are not missing backend implementation; they
-require test coverage across the L1/L2 contracts and a correction of
-production logging configuration.
+The open backend requirements need verification coverage across their L1 and
+L2 contracts.

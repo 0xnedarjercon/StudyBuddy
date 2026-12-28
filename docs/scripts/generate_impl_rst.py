@@ -1,6 +1,7 @@
 import ast
 import re
 from collections import defaultdict
+from collections.abc import Iterator
 from pathlib import Path
 # Repository-relative source and output paths
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -20,6 +21,8 @@ IGNORE_DIRS = {
     "build",
     ".tox",
     "_build",
+    ".pytest_cache",
+    ".cache",
     "docs",'popups','tests','logs', 'katex'
 }
 
@@ -55,6 +58,41 @@ def extract_js_functions(source: str) -> list[str]:
             if name not in IGNORE_FUNCS:
                 found.append(name)
     return found
+
+
+def get_js_function_requirement_markers(source: str, function_name: str) -> list[str]:
+    escaped_name = re.escape(function_name)
+    declaration_patterns = (
+        rf"^(?:export\s+)?(?:default\s+)?(?:async\s+)?function\s*\*?\s*{escaped_name}\s*\(",
+        rf"^(?:export\s+)?(?:const|let|var)\s+{escaped_name}\s*=",
+    )
+    declaration = next(
+        (
+            match
+            for pattern in declaration_patterns
+            for match in re.finditer(pattern, source, re.MULTILINE)
+        ),
+        None,
+    )
+    if declaration is None:
+        return []
+
+    preceding_source = source[: declaration.start()]
+    block_comments = list(re.finditer(r"/\*[\s\S]*?\*/", preceding_source))
+    if block_comments:
+        comment = block_comments[-1]
+        if not preceding_source[comment.end() :].strip():
+            return get_requirement_markers(comment.group())
+
+    preceding_lines = preceding_source.splitlines()
+    line_index = len(preceding_lines) - 1
+    while line_index >= 0 and not preceding_lines[line_index].strip():
+        line_index -= 1
+    line_comments: list[str] = []
+    while line_index >= 0 and preceding_lines[line_index].lstrip().startswith("//"):
+        line_comments.append(preceding_lines[line_index])
+        line_index -= 1
+    return get_requirement_markers("\n".join(reversed(line_comments)))
 
 
 def extract_from_file(file_path: Path) -> list[str]:
@@ -119,12 +157,32 @@ def get_requirement_markers(source: str) -> list[str]:
 def get_top_requirement_markers(source: str) -> list[str]:
     lines = source.splitlines()
     top_lines: list[str] = []
-    for line in lines[:20]:
+    comment_end: str | None = None
+    for line in lines:
         stripped = line.strip()
+        if comment_end:
+            top_lines.append(line)
+            if comment_end in stripped:
+                comment_end = None
+            continue
         if not stripped:
             top_lines.append(line)
             continue
-        if stripped.startswith("//") or stripped.startswith("#") or stripped.startswith("/*") or stripped.startswith("*"):
+        if stripped.startswith("/*"):
+            top_lines.append(line)
+            if "*/" not in stripped:
+                comment_end = "*/"
+            continue
+        if stripped.startswith("<!--"):
+            top_lines.append(line)
+            if "-->" not in stripped:
+                comment_end = "-->"
+            continue
+        if (
+            stripped.startswith("//")
+            or stripped.startswith("#")
+            or stripped.startswith("*")
+        ):
             top_lines.append(line)
             continue
         if re.match(r"^(import|from)\s+", stripped):
@@ -132,6 +190,40 @@ def get_top_requirement_markers(source: str) -> list[str]:
             continue
         break
     return get_requirement_markers("\n".join(top_lines))
+
+
+def get_asset_requirement_markers(file_path: Path, source: str | None = None) -> list[str]:
+    sidecar_path = file_path.with_suffix(file_path.suffix + ".req")
+    if sidecar_path.is_file():
+        return get_requirement_markers(sidecar_path.read_text(encoding="utf-8"))
+    if source is None:
+        return []
+    return get_top_requirement_markers(source)
+
+
+def iter_implementation_files(source_dirs: list[Path]) -> Iterator[Path]:
+    for source_dir in source_dirs:
+        if not source_dir.exists():
+            raise FileNotFoundError(f"Source directory not found: {source_dir}")
+        for file_path in sorted(source_dir.rglob("*")):
+            if not file_path.is_file():
+                continue
+            if any(part in IGNORE_DIRS for part in file_path.parts):
+                continue
+            if file_path.suffix == ".req" and file_path.with_suffix("").is_file():
+                continue
+            yield file_path
+
+
+def read_text_file(file_path: Path) -> str | None:
+    try:
+        return file_path.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        return None
+
+
+def is_code_file(file_path: Path) -> bool:
+    return file_path.suffix.lower() in SUPPORTED_EXTS
 
 
 def find_missing_function_markers(file_path: Path) -> list[str]:
@@ -150,36 +242,30 @@ def find_missing_function_markers(file_path: Path) -> list[str]:
         return missing
 
     for func_name in extract_js_functions(source):
-        pattern = (
-            r"(?:/\*\*?[\s\S]*?\*/\s*|//[^\n]*(?:\n//[^\n]*)*\n\s*)"
-            r"(?:export\s+)?(?:default\s+)?(?:async\s+)?function\s*\*?\s*"
-            rf"{re.escape(func_name)}\s*\("
-        )
-        match = re.search(pattern, source)
-        if not match or not re.search(r"implements\s*:\s*REQ-", match.group(0)):
-            pattern = (
-                r"(?:/\*\*?[\s\S]*?\*/\s*|//[^\n]*(?:\n//[^\n]*)*\n\s*)"
-                r"(?:export\s+)?(?:const|let|var)\s+"
-                rf"{re.escape(func_name)}\s*="
-            )
-            match = re.search(pattern, source)
-        if not match or not re.search(r"implements\s*:\s*REQ-", match.group(0)):
+        if not get_js_function_requirement_markers(source, func_name):
             missing.append(func_name)
     return missing
 
 
 def synchronize_l3_implementation_links(docs_dir: Path, source_dirs: list[Path]) -> None:
-    """Add source implementation IDs to the L3 requirements they implement."""
+    """Synchronize source markers with L3 requirement implementation links."""
     links: dict[str, set[str]] = defaultdict(set)
 
-    for source_dir in source_dirs:
-        for file_path in sorted(source_dir.rglob("*")):
-            if not file_path.is_file() or file_path.suffix.lower() not in SUPPORTED_EXTS:
-                continue
-            if any(part in IGNORE_DIRS for part in file_path.parts):
-                continue
+    implementation_files = list(iter_implementation_files(source_dirs))
+    build_docs = PROJECT_ROOT / "docs" / "scripts" / "build_docs.py"
+    if build_docs.is_file():
+        implementation_files.append(build_docs)
 
-            source = file_path.read_text(encoding="utf-8", errors="ignore")
+    for file_path in implementation_files:
+        source = read_text_file(file_path)
+        if is_code_file(file_path) and source is not None:
+            function_names = extract_from_file(file_path)
+            if file_has_module_implementation(file_path, function_names):
+                module_id = get_impl_id(file_path)
+                for req_id in get_top_requirement_markers(source):
+                    if req_id.startswith("REQ-L3-"):
+                        links[req_id].add(module_id)
+
             if file_path.suffix.lower() == ".py":
                 tree = ast.parse(source)
                 for node in tree.body:
@@ -193,33 +279,16 @@ def synchronize_l3_implementation_links(docs_dir: Path, source_dirs: list[Path])
 
             else:
                 for func_name in extract_js_functions(source):
-                    pattern = (
-                        r"(?:/\*\*[\s\S]*?\*/\s*|//[^\n]*(?:\n//[^\n]*)*\n\s*)"
-                        r"(?:export\s+)?(?:default\s+)?(?:async\s+)?function\s*\*?\s*"
-                        rf"{re.escape(func_name)}\s*\("
-                    )
-                    match = re.search(pattern, source)
-                    if not match:
-                        pattern = (
-                            r"(?:/\*\*[\s\S]*?\*/\s*|//[^\n]*(?:\n//[^\n]*)*\n\s*)"
-                            r"(?:export\s+)?(?:const|let|var)\s+"
-                            rf"{re.escape(func_name)}\s*="
-                        )
-                        match = re.search(pattern, source)
-                    if not match:
-                        continue
-                    for req_id in get_requirement_markers(match.group(0)):
+                    for req_id in get_js_function_requirement_markers(
+                        source, func_name
+                    ):
                         if req_id.startswith("REQ-L3-"):
                             links[req_id].add(get_impl_id(file_path, func_name))
 
-                function_names = extract_js_functions(source)
-                if file_has_module_implementation(file_path, function_names):
-                    top_markers = get_top_requirement_markers(source)
-                    if top_markers:
-                        module_id = get_impl_id(file_path)
-                        for req_id in top_markers:
-                            if req_id.startswith("REQ-L3-"):
-                                links[req_id].add(module_id)
+        else:
+            for req_id in get_asset_requirement_markers(file_path, source):
+                if req_id.startswith("REQ-L3-"):
+                    links[req_id].add(get_impl_id(file_path))
 
     for rst_file in (
         docs_dir / "04_L3_REQ_ChromeExtension.rst",
@@ -249,18 +318,18 @@ def synchronize_l3_implementation_links(docs_dir: Path, source_dirs: list[Path])
                     break
                 j += 1
 
-            impl_ids = links.get(req_id, set())
+            impl_ids = sorted(links.get(req_id, set()))
             if impl_ids:
+                satisfaction = "   :satisfied_by: " + ", ".join(impl_ids)
                 if satisfied_index is not None:
-                    existing = lines[satisfied_index][len("   :satisfied_by:"):].strip()
-                    items = [item.strip() for item in existing.split(",") if item.strip()]
-                    for impl_id in sorted(impl_ids):
-                        if impl_id not in items:
-                            items.append(impl_id)
-                    lines[satisfied_index] = "   :satisfied_by: " + ", ".join(items)
+                    lines[satisfied_index] = satisfaction
                 else:
-                    lines.insert(insert_index, "   :satisfied_by: " + ", ".join(sorted(impl_ids)))
+                    lines.insert(insert_index, satisfaction)
                     i = insert_index
+            elif satisfied_index is not None:
+                del lines[satisfied_index]
+                if satisfied_index < i:
+                    i -= 1
             i += 1
 
         rst_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -268,22 +337,8 @@ def synchronize_l3_implementation_links(docs_dir: Path, source_dirs: list[Path])
 
 def group_files_by_folder(source_dirs: list[Path]) -> dict[Path, list[Path]]:
     grouped: dict[Path, list[Path]] = defaultdict(list)
-    seen_files: set[Path] = set()
-
-    for src_dir in source_dirs:
-        resolved_dir = src_dir.resolve()
-        if not resolved_dir.exists():
-            raise FileNotFoundError(f"Source directory not found: {resolved_dir}")
-
-        for path in sorted(resolved_dir.rglob("*")):
-            if path in seen_files:
-                continue
-            if any(part in IGNORE_DIRS for part in path.parts):
-                continue
-            if path.is_file() and path.suffix.lower() in SUPPORTED_EXTS:
-                seen_files.add(path)
-                grouped[path.parent].append(path)
-
+    for path in iter_implementation_files(source_dirs):
+        grouped[path.parent].append(path)
     return grouped
 
 
@@ -430,16 +485,20 @@ def parse_source_requirement_markers(source_dirs: list[Path]) -> dict[str, list[
     invalid_markers: dict[str, list[str]] = defaultdict(list)
     l3_ids = parse_l3_requirement_ids(DOCS_DIR)
 
-    for source_dir in SOURCE_DIRS:
-        for file_path in sorted(source_dir.rglob("*")):
-            if not file_path.is_file() or file_path.suffix.lower() not in SUPPORTED_EXTS:
-                continue
-            if any(part in IGNORE_DIRS for part in file_path.parts):
-                continue
-            source = file_path.read_text(encoding="utf-8", errors="ignore")
-            for requirement_id in get_requirement_markers(source):
-                if requirement_id not in l3_ids:
-                    invalid_markers[str(file_path.relative_to(PROJECT_ROOT))].append(requirement_id)
+    implementation_files = list(iter_implementation_files(source_dirs))
+    build_docs = PROJECT_ROOT / "docs" / "scripts" / "build_docs.py"
+    if build_docs.is_file():
+        implementation_files.append(build_docs)
+
+    for file_path in implementation_files:
+        source = read_text_file(file_path)
+        if is_code_file(file_path):
+            requirement_ids = get_requirement_markers(source or "")
+        else:
+            requirement_ids = get_asset_requirement_markers(file_path, source)
+        for requirement_id in requirement_ids:
+            if requirement_id not in l3_ids:
+                invalid_markers[str(file_path.relative_to(PROJECT_ROOT))].append(requirement_id)
     return invalid_markers
 
 
@@ -462,20 +521,27 @@ def main() -> None:
     current_ids: list[str] = []
     missing_function_markers: dict[str, list[str]] = {}
     missing_module_markers: dict[str, list[str]] = {}
+    missing_asset_markers: list[str] = []
 
     for folder, files in sorted(grouped.items()):
         seen_in_folder: dict[str, Path] = {}
         folder_funcs: list[str] = []
-        folder_modules: list[str] = []
+        folder_modules: list[Path] = []
 
         for file_path in sorted(files):
+            if not is_code_file(file_path):
+                current_ids.append(get_impl_id(file_path))
+                if not get_asset_requirement_markers(file_path, read_text_file(file_path)):
+                    missing_asset_markers.append(str(file_path.relative_to(root)))
+                continue
+
             function_names = extract_from_file(file_path)
             missing = find_missing_function_markers(file_path)
             if missing:
                 missing_function_markers[str(file_path.relative_to(root))] = missing
 
             if file_has_module_implementation(file_path, function_names):
-                folder_modules.append(file_path.stem)
+                folder_modules.append(file_path)
                 source = file_path.read_text(encoding="utf-8", errors="ignore")
                 if not get_top_requirement_markers(source):
                     missing_module_markers[str(file_path.relative_to(root))] = [
@@ -497,8 +563,7 @@ def main() -> None:
 
         for func_name in folder_funcs:
             current_ids.append(get_impl_id(seen_in_folder[func_name], func_name))
-        for module_name in sorted(set(folder_modules)):
-            module_file = next(file_path for file_path in files if file_path.stem == module_name)
+        for module_file in sorted(set(folder_modules)):
             current_ids.append(get_impl_id(module_file))
 
     # Include the repository-level documentation builder as a project implementation.
@@ -556,6 +621,11 @@ def main() -> None:
         print("\n=== MISSING FUNCTION IMPLEMENTATION MARKERS ===")
         for file_name, function_names in sorted(missing_function_markers.items()):
             print(f"  ! {file_name}: {', '.join(sorted(set(function_names)))}")
+
+    if missing_asset_markers:
+        print("\n=== MISSING ASSET IMPLEMENTATION MARKERS ===")
+        for file_name in sorted(missing_asset_markers):
+            print(f"  ! {file_name}: add an implements:REQ-L3-* comment or adjacent .req sidecar")
 
 
 if __name__ == "__main__":

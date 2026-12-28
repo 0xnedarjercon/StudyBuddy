@@ -1,20 +1,27 @@
-// implements:REQ-L3-SP-QUESTION-VALIDATION-001
-// implements:REQ-L3-SP-PAUSE-SUBMISSION-001
-// implements:REQ-L3-SP-QUESTION-VALIDATION-001
-// implements:REQ-L3-SP-CONTEXT-PROMPT-001
+// implements:REQ-L3-AI-SOURCE-CONFIG-004
 // implements:REQ-L3-BG-RUNTIME-DISPATCH-001
 // implements:REQ-L3-SP-CHAT-RENDERING-001
+// implements:REQ-L3-SP-CONTEXT-PROMPT-001
+// implements:REQ-L3-SP-CONTEXT-PROMPT-002
+// implements:REQ-L3-SP-ENTER-SUBMISSION-001
+// implements:REQ-L3-SP-ENTER-SUBMISSION-002
+// implements:REQ-L3-SP-FOLLOW-UP-SUBMISSION-001
+// implements:REQ-L3-SP-PAUSE-SUBMISSION-001
+// implements:REQ-L3-SP-QUESTION-CLEAR-001
+// implements:REQ-L3-SP-QUESTION-VALIDATION-001
 // implements:REQ-L3-SP-QUICK-PROMPT-001
+// implements:REQ-L3-YT-CAPTION-CONTROL-001
 /**
  * Builds the initial request for a question and routes it to the selected AI provider.
  *
  * IMPL-extension/sidepanel/sidepanel-chat-submit.js/askQuestion
  * implements:REQ-L3-SP-QUESTION-VALIDATION-001
  * implements:REQ-L3-SP-PAUSE-SUBMISSION-001
- * implements:REQ-L3-SP-QUESTION-VALIDATION-001
+ * implements:REQ-L3-SP-ENTER-SUBMISSION-001
+ * implements:REQ-L3-SP-QUICK-PROMPT-001
  * implements:REQ-L3-SP-CONTEXT-PROMPT-001
  * implements:REQ-L3-BG-RUNTIME-DISPATCH-001
- * implements:REQ-L3-SP-AI-PREFERENCE-PERSISTENCE-001
+ * implements:REQ-L3-SP-CHAT-RENDERING-001
  * implements:REQ-L3-AI-SOURCE-CONFIG-004
  *
  * Args:
@@ -172,8 +179,10 @@ document.getElementById("ask-btn").addEventListener("click", askQuestion);
  *
  * IMPL-extension/sidepanel/sidepanel-chat-submit.js/sendFollowUp
  * implements:REQ-L3-SP-CHAT-RENDERING-001
- * implements:REQ-L3-SP-CONTEXT-PROMPT-001
- * implements:REQ-L3-SP-AI-PREFERENCE-PERSISTENCE-001
+ * implements:REQ-L3-SP-CONTEXT-PROMPT-002
+ * implements:REQ-L3-SP-FOLLOW-UP-SUBMISSION-001
+ * implements:REQ-L3-SP-ENTER-SUBMISSION-001
+ * implements:REQ-L3-BG-RUNTIME-DISPATCH-001
  *
  * Args:
  *   suggestedPrompt (string): Optional prompt supplied by a suggested action.
@@ -309,6 +318,7 @@ function handleFollowupKeydown(event) {
  *
  * IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuestionKeydown
  * implements:REQ-L3-SP-ENTER-SUBMISSION-001
+ * implements:REQ-L3-SP-ENTER-SUBMISSION-002
  *
  * Args:
  *   event (KeyboardEvent): Keydown event from `questionInput`.
@@ -338,7 +348,8 @@ questionInput.addEventListener("keydown", handleQuestionKeydown);
 
 /**
  *
- * implements:REQ-L3-BG-TAB-CONTROL-002
+ * implements:REQ-L3-SP-QUESTION-CLEAR-001
+ * implements:REQ-L3-YT-CAPTION-CONTROL-001
  */
 async function returnToYouTube() {
   const { ytTabId } = await chrome.storage.local.get(["ytTabId"]);

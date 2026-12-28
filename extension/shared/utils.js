@@ -3,7 +3,6 @@
  * Sends diagnostic information to the local logging service.
  *
  * IMPL-extension/shared/utils.js/remoteLog
- * implements:REQ-L3-BS-HTTP-LOGGING-001
  * implements:REQ-L3-SP-DIAGNOSTICS-001
  *
  * Args:

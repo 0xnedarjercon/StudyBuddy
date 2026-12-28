@@ -1,4 +1,5 @@
 // implements:REQ-L3-SP-CHAT-RENDERING-001
+// implements:REQ-L3-SP-CHAT-RENDERING-002
 // implements:REQ-L3-SP-CHAT-RENDERING-003
 const chatThread = document.getElementById("chat-thread");
 const followupSection = document.getElementById("followup-section");
@@ -6,7 +7,7 @@ let currentAiBubble = null;
 
 /**
  *
- * implements:REQ-L3-BG-RUNTIME-DISPATCH-001
+ * implements:REQ-L3-SP-CHAT-RENDERING-002
  */
 function clearChatThread() {
   chatThread.innerHTML = "";
