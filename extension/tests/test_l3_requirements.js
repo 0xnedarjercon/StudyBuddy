@@ -188,9 +188,13 @@ function createChatSubmitSandbox({
             storageWrites.push(values);
             Object.assign(storage, values);
           },
+          remove: async (keys) => {
+            for (const key of keys) delete storage[key];
+          },
         },
       },
       tabs: {
+        get: async (tabId) => ({ id: tabId }),
         sendMessage: (tabId, message, callback) => {
           tabMessages.push({ tabId, message });
           callback(
@@ -217,6 +221,7 @@ function createChatSubmitSandbox({
       querySelectorAll: () => quickPromptButtons,
     },
     getApiProviderSettings: () => ({ model: "gpt-test", name: "OpenAI" }),
+    remoteLog() {},
     appendUserBubble: (text) => userBubbles.push(text),
     clearChatThread() {},
     setAiIndicator() {},
@@ -984,6 +989,25 @@ test("L3_question_submission_pauses_video_and_dispatches_ai_prompt", async () =>
   assert.equal(submission.storage.aiContextVideoId, "video-1");
 });
 
+test("L3_question_submission_treats_closed_youtube_tab_as_unbound", async () => {
+  const submission = createChatSubmitSandbox({
+    question: "Explain gravity",
+  });
+  submission.sandbox.chrome.tabs.get = async () => {
+    throw new Error("No tab with id");
+  };
+
+  await submission.sandbox.askQuestion();
+
+  assert.equal(submission.sandbox.boundYtTabId, null);
+  assert.equal(submission.storage.ytTabId, undefined);
+  assert.equal(
+    submission.sandbox.statusEl.textContent,
+    "Connect a YouTube tab first.",
+  );
+  assert.equal(submission.tabMessages.length, 0);
+});
+
 /**
  * verifies:REQ-L3-AI-SOURCE-CONFIG-004
  * verifies:REQ-L3-SP-CONTEXT-PROMPT-001
@@ -1014,6 +1038,39 @@ test("L3_tab_question_opens_configured_ai_url_when_no_ai_tab_is_bound", async ()
   assert.equal(submission.sentMessages[0].provider, "ChatGPT");
   assert.equal(submission.sentMessages[0].type, "OPEN_AI_WITH_PROMPT");
   assert.match(submission.sentMessages[0].prompt, /I am watching YT Video/);
+});
+
+test("L3_tab_question_rebinds_when_the_previously_bound_ai_tab_is_closed", async () => {
+  const submission = createChatSubmitSandbox({
+    question: "Explain gravity",
+  });
+  submission.sandbox.aiModeSelect.value = "tab";
+  submission.sandbox.boundAiLabel.dataset.tabId = "42";
+  submission.sandbox.boundAiLabel.dataset.tabTitle = "Old AI tab";
+  submission.storage.aiTabId = 42;
+  submission.storage.aiTabTitle = "Old AI tab";
+  let permissionRequests = 0;
+  let tabCreations = 0;
+  submission.sandbox.chrome.tabs.get = async (tabId) => {
+    if (tabId === 42) throw new Error("No tab with id");
+    return { id: tabId };
+  };
+  submission.sandbox.requestAiUrlPermission = async () => {
+    permissionRequests++;
+    return true;
+  };
+  submission.sandbox.createAndBindAiTab = async () => {
+    tabCreations++;
+    return { id: 43, title: "Replacement AI tab" };
+  };
+
+  await submission.sandbox.askQuestion();
+
+  assert.equal(permissionRequests, 1);
+  assert.equal(tabCreations, 1);
+  assert.equal(submission.storage.aiTabId, undefined);
+  assert.equal(submission.sandbox.boundAiLabel.dataset.tabId, undefined);
+  assert.equal(submission.sentMessages[0].provider, "Replacement AI tab");
 });
 
 /**

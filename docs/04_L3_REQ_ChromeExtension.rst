@@ -366,7 +366,7 @@ Side Panel Module
    :status: open
 
    The side panel shall provide a star control that toggles Watch Later state
-   for one suggested video.
+   for one suggested video when clicked by the user.
 
 .. req:: REQ-L3-SP-WATCH-LATER-PERSISTENCE-001: Watch Later Persistence
    :id: REQ-L3-SP-WATCH-LATER-PERSISTENCE-001
@@ -382,7 +382,7 @@ Side Panel Module
    :status: open
 
    The side panel shall display marked videos in a dedicated Watch Later
-   section.
+   section in the `recommended videos` section.
 
 .. req:: REQ-L3-SP-GEMINI-INITIAL-PROMPT-001: Gemini Initial Prompt Format
    :id: REQ-L3-SP-GEMINI-INITIAL-PROMPT-001

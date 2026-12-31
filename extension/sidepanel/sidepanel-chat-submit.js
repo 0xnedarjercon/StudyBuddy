@@ -33,25 +33,49 @@ async function askQuestion() {
       "Finishing voice input. Click Pause Video & Ask AI again after transcription.";
     return;
   }
+  remoteLog("sidepanel-chat", "question start");
   const question = questionInput.value.trim();
   if (!question) {
     statusEl.textContent = "Type a question first.";
     questionInput.focus();
     return;
   }
-  if (!boundYtTabId)
+  if (boundYtTabId) {
+    try {
+      await chrome.tabs.get(boundYtTabId);
+    } catch {
+      boundYtTabId = null;
+      await chrome.storage.local.remove(["ytTabId", "ytTabTitle"]);
+    }
+  }
+  if (!boundYtTabId) {
+    remoteLog("sidepanel-chat", "no bound");
     return (statusEl.textContent = "Connect a YouTube tab first.");
+  }
 
   const mode = aiModeSelect.value;
+  const boundAiTabId = boundAiLabel.dataset.tabId;
+  if (mode === "tab" && boundAiTabId) {
+    try {
+      await chrome.tabs.get(Number(boundAiTabId));
+    } catch {
+      delete boundAiLabel.dataset.tabId;
+      delete boundAiLabel.dataset.tabTitle;
+      await chrome.storage.local.remove(["aiTabId", "aiTabTitle"]);
+      setAiIndicator("red", "No AI tab selected");
+    }
+  }
   if (mode === "tab" && !boundAiLabel.dataset.tabId) {
     try {
       const hasPermission = await requestAiUrlPermission();
+      remoteLog("sidepanel-chat", `permission ${hasPermission}`);
       if (!hasPermission) {
         statusEl.textContent =
           "Grant site access to open the preferred AI website.";
         return;
       }
     } catch (error) {
+      remoteLog("sidepanel-chat", `error ${error.message}`);
       statusEl.textContent = `Could not request AI website access: ${error.message}`;
       return;
     }
@@ -364,4 +388,3 @@ async function returnToYouTube() {
 }
 
 backToYoutubeBtn.addEventListener("click", returnToYouTube);
-
