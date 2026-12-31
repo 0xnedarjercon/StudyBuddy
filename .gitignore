@@ -10,4 +10,4 @@ vendor/
 .aider*
 opencode.json
 tests/__pycache__/
-*.cpython
+*.pyc
