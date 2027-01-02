@@ -46,11 +46,11 @@ function createOllamaSandbox(fetch) {
 }
 
 /**
- * verifies:REQ-L3-AI-OLLAMA-001
- * verifies:REQ-L3-AI-OLLAMA-002
- * verifies:REQ-L3-BG-RUNTIME-DISPATCH-003
+ * verifies:REQ-L2-AI-OLLAMA-001
+ * verifies:REQ-L2-AI-OLLAMA-002
+ * verifies:REQ-L2-BG-RUNTIME-DISPATCH-003
  */
-test("L3_ollama_sends_streaming_request_and_returns_final_answer", async () => {
+test("L2_ollama_sends_streaming_request_and_returns_final_answer", async () => {
   let request;
   const { sandbox, storage, messages } = createOllamaSandbox(async (url, options) => {
     request = { url, options };
@@ -81,9 +81,9 @@ test("L3_ollama_sends_streaming_request_and_returns_final_answer", async () => {
 });
 
 /**
- * verifies:REQ-L3-AI-OLLAMA-003
+ * verifies:REQ-L2-AI-OLLAMA-003
  */
-test("L3_ollama_reports_provider_and_network_errors", async () => {
+test("L2_ollama_reports_provider_and_network_errors", async () => {
   const provider = createOllamaSandbox(async () => ({
     ok: false,
     status: 503,

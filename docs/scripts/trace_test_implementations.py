@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run tests individually and compare their execution traces with L3 links."""
+"""Run tests individually and compare their execution traces with L2 links."""
 
 import ast
 import contextlib
@@ -44,7 +44,10 @@ EXT_TO_TS_LANG = {
 }
 UI_PATH_PREFIXES = ("extension/sidepanel/", "extension/content/")
 
-REQUIREMENT_FILES = (ROOT / "docs" / "04_L3_REQ_ChromeExtension.rst", ROOT / "docs" / "05_L3_REQ_BackendServer.rst")
+REQUIREMENT_FILES = (
+    ROOT / "docs" / "02_L2_REQ_ChromeExtension.rst",
+    ROOT / "docs" / "03_L2_REQ_BackendServer.rst",
+)
 TEST_INVENTORY = ROOT / "docs" / "07_tests.rst"
 REVIEWED_WARNINGS_PATH = ROOT / "docs" / "reviewed_traceability_warnings.json"
 PYTHON_TEST_DIRS = (ROOT / "backend" / "tests",)

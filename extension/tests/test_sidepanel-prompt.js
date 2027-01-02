@@ -20,8 +20,8 @@ vm.runInNewContext(promptBuilderSource[0], sandbox, {
 });
 
 /**
- * verifies:REQ-L3-SP-CONTEXT-PROMPT-001
- * verifies:REQ-L3-SP-CONTEXT-PROMPT-002
+ * verifies:REQ-L2-SP-CONTEXT-PROMPT-001
+ * verifies:REQ-L2-SP-CONTEXT-PROMPT-002
  */
 test("initial_prompts_include_context_and_follow-ups_omit_unchanged_context", /**
  * TEST-CE-CHT-002

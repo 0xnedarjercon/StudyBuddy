@@ -253,8 +253,8 @@ def find_missing_function_markers(file_path: Path) -> list[str]:
     return missing
 
 
-def synchronize_l3_implementation_links(docs_dir: Path, source_dirs: list[Path]) -> None:
-    """Synchronize source markers with L3 requirement implementation links."""
+def synchronize_l2_implementation_links(docs_dir: Path, source_dirs: list[Path]) -> None:
+    """Synchronize source markers with L2 requirement implementation links."""
     links: dict[str, set[str]] = defaultdict(set)
 
     implementation_files = list(iter_implementation_files(source_dirs))
@@ -269,7 +269,7 @@ def synchronize_l3_implementation_links(docs_dir: Path, source_dirs: list[Path])
             if file_has_module_implementation(file_path, function_names):
                 module_id = get_impl_id(file_path)
                 for req_id in get_top_requirement_markers(source):
-                    if req_id.startswith("REQ-L3-"):
+                    if req_id.startswith("REQ-L2-"):
                         links[req_id].add(module_id)
 
             if file_path.suffix.lower() == ".py":
@@ -278,7 +278,7 @@ def synchronize_l3_implementation_links(docs_dir: Path, source_dirs: list[Path])
                         continue
                     docstring = ast.get_docstring(node, clean=False) or ""
                     for req_id in get_requirement_markers(docstring):
-                        if req_id.startswith("REQ-L3-"):
+                        if req_id.startswith("REQ-L2-"):
                             links[req_id].add(get_impl_id(file_path, node.name))
 
             else:
@@ -286,24 +286,24 @@ def synchronize_l3_implementation_links(docs_dir: Path, source_dirs: list[Path])
                     for req_id in get_js_function_requirement_markers(
                         source, func_name
                     ):
-                        if req_id.startswith("REQ-L3-"):
+                        if req_id.startswith("REQ-L2-"):
                             links[req_id].add(get_impl_id(file_path, func_name))
 
         else:
             for req_id in get_asset_requirement_markers(file_path, source):
-                if req_id.startswith("REQ-L3-"):
+                if req_id.startswith("REQ-L2-"):
                     links[req_id].add(get_impl_id(file_path))
 
     for rst_file in (
-        docs_dir / "04_L3_REQ_ChromeExtension.rst",
-        docs_dir / "05_L3_REQ_BackendServer.rst",
+        docs_dir / "02_L2_REQ_ChromeExtension.rst",
+        docs_dir / "03_L2_REQ_BackendServer.rst",
     ):
         if not rst_file.is_file():
             continue
         lines = rst_file.read_text(encoding="utf-8", errors="ignore").splitlines()
         i = 0
         while i < len(lines):
-            match = re.match(r"^   :id:\s*(REQ-L3-[A-Za-z0-9_-]+)\s*$", lines[i])
+            match = re.match(r"^   :id:\s*(REQ-L2-[A-Za-z0-9_-]+)\s*$", lines[i])
             if not match:
                 i += 1
                 continue
@@ -443,7 +443,7 @@ def parse_satisfaction_links(docs_dir: Path, exclude_file: Path) -> tuple[dict[s
                 if not target.startswith("IMPL-"):
                     continue
                 linked[target].append(rst_file.name)
-                if "04_L3_" not in rst_file.name and "05_L3_" not in rst_file.name:
+                if "02_L2_" not in rst_file.name and "03_L2_" not in rst_file.name:
                     invalid_level_links[target].append(rst_file.name)
             collected_chunks = []
 
@@ -472,22 +472,22 @@ def parse_satisfaction_links(docs_dir: Path, exclude_file: Path) -> tuple[dict[s
     return linked, invalid_level_links
 
 
-def parse_l3_requirement_ids(docs_dir: Path) -> set[str]:
+def parse_l2_requirement_ids(docs_dir: Path) -> set[str]:
     requirement_ids: set[str] = set()
-    for name in ("04_L3_REQ_ChromeExtension.rst", "05_L3_REQ_BackendServer.rst"):
+    for name in ("02_L2_REQ_ChromeExtension.rst", "03_L2_REQ_BackendServer.rst"):
         rst_file = docs_dir / name
         if not rst_file.is_file():
             continue
         text = rst_file.read_text(encoding="utf-8", errors="ignore")
         requirement_ids.update(
-            re.findall(r"^\s*:id:\s*(REQ-L3-[A-Za-z0-9_-]+)\s*$", text, re.MULTILINE)
+            re.findall(r"^\s*:id:\s*(REQ-L2-[A-Za-z0-9_-]+)\s*$", text, re.MULTILINE)
         )
     return requirement_ids
 
 
 def parse_source_requirement_markers(source_dirs: list[Path]) -> dict[str, list[str]]:
     invalid_markers: dict[str, list[str]] = defaultdict(list)
-    l3_ids = parse_l3_requirement_ids(DOCS_DIR)
+    l2_ids = parse_l2_requirement_ids(DOCS_DIR)
 
     implementation_files = list(iter_implementation_files(source_dirs))
     build_docs = PROJECT_ROOT / "docs" / "scripts" / "build_docs.py"
@@ -501,7 +501,7 @@ def parse_source_requirement_markers(source_dirs: list[Path]) -> dict[str, list[
         else:
             requirement_ids = get_asset_requirement_markers(file_path, source)
         for requirement_id in requirement_ids:
-            if requirement_id not in l3_ids:
+            if requirement_id not in l2_ids:
                 invalid_markers[str(file_path.relative_to(PROJECT_ROOT))].append(requirement_id)
     return invalid_markers
 
@@ -518,7 +518,7 @@ def main() -> None:
 
     previous_ids = parse_existing_impl_ids(out_file)
     migrate_legacy_impl_ids(SOURCE_DIRS, docs_dir)
-    synchronize_l3_implementation_links(docs_dir, SOURCE_DIRS)
+    synchronize_l2_implementation_links(docs_dir, SOURCE_DIRS)
     linked_map, invalid_level_links = parse_satisfaction_links(docs_dir, out_file)
     invalid_source_markers = parse_source_requirement_markers(SOURCE_DIRS)
     grouped = group_files_by_folder(SOURCE_DIRS)
@@ -615,13 +615,13 @@ def main() -> None:
             print(f"  ! {item} (referenced in {files_str})")
 
     if invalid_level_links:
-        print("\n=== INVALID NON-L3 IMPLEMENTATION LINKS ===")
+        print("\n=== INVALID NON-L2 IMPLEMENTATION LINKS ===")
         for item in sorted(invalid_level_links):
             files_str = ", ".join(sorted(set(invalid_level_links[item])))
-            print(f"  ! {item} (referenced in {files_str}); use an L3 requirement instead")
+            print(f"  ! {item} (referenced in {files_str}); use an L2 requirement instead")
 
     if invalid_source_markers:
-        print("\n=== SOURCE MARKERS NOT LINKED TO L3 REQUIREMENTS ===")
+        print("\n=== SOURCE MARKERS NOT LINKED TO L2 REQUIREMENTS ===")
         for file_name, requirement_ids in sorted(invalid_source_markers.items()):
             print(f"  ! {file_name}: {', '.join(sorted(set(requirement_ids)))}")
 
@@ -638,7 +638,7 @@ def main() -> None:
     if missing_asset_markers:
         print("\n=== MISSING ASSET IMPLEMENTATION MARKERS ===")
         for file_name in sorted(missing_asset_markers):
-            print(f"  ! {file_name}: add an implements:REQ-L3-* comment or adjacent .req sidecar")
+            print(f"  ! {file_name}: add an implements:REQ-L2-* comment or adjacent .req sidecar")
 
 
 if __name__ == "__main__":

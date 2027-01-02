@@ -1,738 +1,701 @@
-CE Requirements
-===============
+Chrome Extension L2 Module Requirements
+========================================
 
-Purpose and Scope
+Purpose
+-------
+
+This document defines code-module requirements for the Chrome Extension. It
+identifies implemented behavior and separately records requirements that
+remain open.
+
+Layout Module
+-------------
+
+.. req:: REQ-L2-SP-LAYOUT-001: Collapsible Side Panel
+   :id: REQ-L2-SP-LAYOUT-001
+   :priority: Must
+   :status: implemented
+   :verified_by: TEST-extension-L2_sidepanel_layout_and_settings_view, TEST-extension-L2_context_visibility_and_ai_preferences_persist, TEST-extension-L2_preferred_ai_url_is_validated_and_persisted
+   :satisfied_by: IMPL-extension/assets/icon.png, IMPL-extension/manifest.json, IMPL-extension/sidepanel/sidepanel-core.js, IMPL-extension/sidepanel/sidepanel-settings.js, IMPL-extension/sidepanel/sidepanel-settings.js/initializeCollapsiblePanels, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
+
+   The side panel shall render the settings control, video library, and AI
+   source as independent sections or collapsible panels.
+
+.. req:: REQ-L2-SP-LAYOUT-002: Restore Main View
+   :id: REQ-L2-SP-LAYOUT-002
+   :priority: Must
+   :status: implemented
+   :verified_by: TEST-extension-L2_sidepanel_layout_and_settings_view
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-settings.js, IMPL-extension/sidepanel/sidepanel-settings.js/handleSettingsCloseButtonClick, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
+
+   When settings closes, the side panel shall restore the previous main view.
+
+.. req:: REQ-L2-SP-SETTINGS-VIEW-001: Settings View
+   :id: REQ-L2-SP-SETTINGS-VIEW-001
+   :priority: M
+   :status: implemented
+   :verified_by: TEST-extension-L2_sidepanel_layout_and_settings_view
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-settings.js, IMPL-extension/sidepanel/sidepanel-settings.js/handleSettingsButtonClick, IMPL-extension/sidepanel/sidepanel-settings.js/handleSettingsCloseButtonClick, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
+
+   The side panel shall replace its main view with a settings view and restore
+   the previous main view when settings closes.
+
+Content Script Module
+---------------------
+
+.. req:: REQ-L2-YT-CAPTION-CAPTURE-001: Caption Capture
+   :id: REQ-L2-YT-CAPTION-CAPTURE-001
+   :priority: Must
+   :status: implemented
+   :verified_by: TEST-extension-L2_caption_capture_records_new_caption_segments
+   :satisfied_by: IMPL-extension/content/content.js, IMPL-extension/content/content.js/getVideoId, IMPL-extension/content/content.js/resetIfVideoChanged, IMPL-extension/manifest.json
+
+   While bound to a YouTube video, the content script shall collect caption
+   segments.
+
+.. req:: REQ-L2-YT-CAPTION-CAPTURE-002: Context Return
+   :id: REQ-L2-YT-CAPTION-CAPTURE-002
+   :priority: Must
+   :status: implemented
+   :verified_by: TEST-extension-L2_caption_context_returns_recent_text_and_video_metadata, TEST-extension-L2_video_pause_resume_and_context_message_are_handled
+   :satisfied_by: IMPL-extension/content/content.js, IMPL-extension/content/content.js/getCleanContext, IMPL-extension/content/content.js/getVideoId, IMPL-extension/content/content.js/handlePauseAndGetContext
+
+   When the side panel requests context, the content script shall return caption
+   text within the configured lookback period.
+
+.. req:: REQ-L2-YT-CAPTION-CONTROL-001: Pause and Resume
+   :id: REQ-L2-YT-CAPTION-CONTROL-001
+   :priority: Must
+   :status: implemented
+   :verified_by: TEST-extension-L2_video_pause_resume_and_context_message_are_handled
+   :satisfied_by: IMPL-extension/content/content.js, IMPL-extension/content/content.js/handlePauseAndGetContext, IMPL-extension/content/content.js/handleResumeVideo
+
+   When the side panel requests submission pause control, the content script
+   shall pause or resume the bound YouTube player.
+
+.. req:: REQ-L2-YT-CONTEXT-RETENTION-001: Caption Retention
+   :id: REQ-L2-YT-CONTEXT-RETENTION-001
+   :priority: M
+   :status: implemented
+   :verified_by: TEST-extension-L2_caption_history_discards_entries_older_than_five_minutes
+   :satisfied_by: IMPL-extension/content/content.js, IMPL-extension/content/content.js/pruneCaptionHistory
+
+   When a caption entry is older than five minutes, the YouTube content script
+   shall discard that entry.
+
+.. req:: REQ-L2-YT-CONTEXT-RETENTION-002: Clear Changed Video Context
+   :id: REQ-L2-YT-CONTEXT-RETENTION-002
+   :priority: M
+   :status: implemented
+   :verified_by: TEST-extension-L2_changed_video_clears_previous_caption_context
+   :satisfied_by: IMPL-extension/content/content.js, IMPL-extension/content/content.js/getVideoId, IMPL-extension/content/content.js/resetIfVideoChanged
+
+   When the YouTube video ID changes, the content script shall clear stored
+   caption state for the previous video.
+
+Side Panel Module
 -----------------
 
-Describe the problem this document covers and what is out of scope.
-
-Requirements
-------------
-
-Layout Requirements
-~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. req:: REQ-L2-CE-LAY-001: Settings
-   :id: REQ-L2-CE-LAY-001
+.. req:: REQ-L2-SP-YOUTUBE-TAB-BINDING-001: YouTube Tab Binding
+   :id: REQ-L2-SP-YOUTUBE-TAB-BINDING-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-LAYOUT-001
+   :verified_by: TEST-extension-L2_sidepanel_binds_active_youtube_tab, TEST-extension-L2_question_submission_treats_closed_youtube_tab_as_unbound
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-youtube.js/sendMessageWithAutoInject, IMPL-extension/sidepanel/sidepanel.js/bindYouTubeTab, IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/sidepanel/sidepanel-chat-submit.js/askQuestion
 
-   The Settings button shall be a small cogwheel in the corner of the panel.
+   When the active browser tab is a YouTube video, the side panel shall bind
+   that tab as the context source and persist its identifier and title.
 
-.. req:: REQ-L2-CE-LAY-002: Video Library Panel
-   :id: REQ-L2-CE-LAY-002
+.. req:: REQ-L2-SP-CONTEXT-PROMPT-001: Context Prompt Construction
+   :id: REQ-L2-SP-CONTEXT-PROMPT-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-LAYOUT-001
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/sidepanel/sidepanel-chat-submit.js/askQuestion, IMPL-extension/sidepanel/sidepanel-prompt.js/buildContextualAiPrompt, IMPL-extension/sidepanel/sidepanel-recommendations.js/cacheContextIdentity, IMPL-extension/sidepanel/sidepanel-recommendations.js/getCachedContextIdentity, IMPL-extension/sidepanel/sidepanel-youtube.js/sendMessageWithAutoInject, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
+   :verified_by: TEST-extension-L2_context_prompt_initial_and_followup_format, TEST-extension-initial_prompts_include_context_and_follow-ups_omit_unchanged_context, TEST-extension-L2_question_submission_pauses_video_and_dispatches_ai_prompt, TEST-extension-L2_tab_question_opens_configured_ai_url_when_no_ai_tab_is_bound, TEST-extension-L2_tab_question_rebinds_when_the_previously_bound_ai_tab_is_closed, TEST-extension-L2_enter_and_shift_enter_have_distinct_submission_behavior, TEST-extension-L2_quick_prompt_populates_question_and_submits
 
-   The video library shall be within a collapsible window.
+   When a new conversation starts, the side panel shall construct a prompt
+   containing preferences, video metadata, transcript context, and the question.
 
-.. req:: REQ-L2-CE-LAY-003: AI Source Panel
-   :id: REQ-L2-CE-LAY-003
+.. req:: REQ-L2-SP-CONTEXT-PROMPT-002: Follow-up Prompt Construction
+   :id: REQ-L2-SP-CONTEXT-PROMPT-002
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-LAYOUT-001
+   :verified_by: TEST-extension-L2_context_prompt_initial_and_followup_format, TEST-extension-initial_prompts_include_context_and_follow-ups_omit_unchanged_context, TEST-extension-L2_followup_submission_routes_the_followup_prompt, TEST-extension-L2_enter_and_shift_enter_have_distinct_submission_behavior
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/sidepanel/sidepanel-chat-submit.js/sendFollowUp, IMPL-extension/sidepanel/sidepanel-prompt.js/buildContextualAiPrompt, IMPL-extension/sidepanel/sidepanel-recommendations.js/cacheContextIdentity, IMPL-extension/sidepanel/sidepanel-recommendations.js/getCachedContextIdentity, IMPL-extension/sidepanel/sidepanel-youtube.js/sendMessageWithAutoInject, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
 
-   The AI source shall be within a collapsible window.
+   When a follow-up conversation starts, the side panel shall omit context that
+   has not changed.
 
-Video Source Requirements
-~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-.. req:: REQ-L2-CE-VIS-001: Connect Button
-   :id: REQ-L2-CE-VIS-001
+.. req:: REQ-L2-SP-QUESTION-VALIDATION-001: Validate Question
+   :id: REQ-L2-SP-QUESTION-VALIDATION-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-YT-CAPTION-CAPTURE-001, REQ-L3-BG-TAB-CONTROL-001
+   :verified_by: TEST-extension-L2_empty_question_is_rejected_and_focused
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/sidepanel/sidepanel-chat-submit.js/askQuestion, IMPL-extension/sidepanel/sidepanel-core.js, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
 
-   The CE shall display a `Connect Video To Current Tab` button.
+   The side panel shall reject an empty question and focus the question input
+   when submission is attempted without question text.
 
-.. req:: REQ-L2-CE-VIS-001A: Connect current video
-   :id: REQ-L2-CE-VIS-001A
+.. req:: REQ-L2-SP-PAUSE-SUBMISSION-001: Pause Before Submission
+   :id: REQ-L2-SP-PAUSE-SUBMISSION-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-YT-CAPTION-CAPTURE-001, REQ-L3-BG-TAB-CONTROL-001
+   :verified_by: TEST-extension-L2_question_submission_pauses_video_and_dispatches_ai_prompt, TEST-extension-L2_tab_question_opens_configured_ai_url_when_no_ai_tab_is_bound, TEST-extension-L2_tab_question_rebinds_when_the_previously_bound_ai_tab_is_closed, TEST-extension-L2_enter_and_shift_enter_have_distinct_submission_behavior
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/sidepanel/sidepanel-chat-submit.js/askQuestion, IMPL-extension/sidepanel/sidepanel-youtube.js/sendMessageWithAutoInject, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
 
-   When the user presses `Connect Video To Current Tab`, the CE shall bind the
-   current YouTube tab as the context source.
+   The side panel shall pause the bound YouTube tab when a non-empty question
+   is submitted.
 
-.. req:: REQ-L2-CE-VIS-001B: Enable captions
-   :id: REQ-L2-CE-VIS-001B
+.. req:: REQ-L2-SP-FOLLOW-UP-SUBMISSION-001: Submit Follow-up
+   :id: REQ-L2-SP-FOLLOW-UP-SUBMISSION-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-YT-CAPTION-CAPTURE-001
+   :verified_by: TEST-extension-L2_followup_submission_routes_the_followup_prompt, TEST-extension-L2_enter_and_shift_enter_have_distinct_submission_behavior
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/sidepanel/sidepanel-chat-submit.js/sendFollowUp, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
 
-   After the CE binds a YouTube tab, the CE shall enable closed captions for
-   that tab.
+   The side panel shall submit a non-empty follow-up prompt to the active AI
+   conversation.
 
-.. req:: REQ-L2-CE-VIS-002: Connect Status
-   :id: REQ-L2-CE-VIS-002
+.. req:: REQ-L2-SP-ENTER-SUBMISSION-001: Enter Submission
+   :id: REQ-L2-SP-ENTER-SUBMISSION-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-YT-CAPTION-CAPTURE-001
+   :verified_by: TEST-extension-L2_enter_and_shift_enter_have_distinct_submission_behavior
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/sidepanel/sidepanel-chat-submit.js/askQuestion, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleFollowupKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuestionKeydown, IMPL-extension/sidepanel/sidepanel-chat-submit.js/sendFollowUp, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
 
-   The CE shall display one context-status indicator beside the connect control.
+   When Enter is pressed with the question or follow-up prompt focused, the side
+   panel shall submit that prompt.
 
-.. req:: REQ-L2-CE-VIS-002A: Disconnected status
-   :id: REQ-L2-CE-VIS-002A
+.. req:: REQ-L2-SP-ENTER-SUBMISSION-002: Shift-Enter Newline
+   :id: REQ-L2-SP-ENTER-SUBMISSION-002
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-YT-CAPTION-CAPTURE-001
+   :verified_by: TEST-extension-L2_enter_and_shift_enter_have_distinct_submission_behavior
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuestionKeydown, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
 
-   When no context source is bound, the CE shall show a red context indicator.
+   When Shift+Enter is pressed in the multiline question prompt, the side panel
+   shall insert a newline instead of submitting.
 
-.. req:: REQ-L2-CE-VIS-002B: Waiting status
-   :id: REQ-L2-CE-VIS-002B
+.. req:: REQ-L2-SP-QUICK-PROMPT-001: Quick Prompt Submission
+   :id: REQ-L2-SP-QUICK-PROMPT-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-YT-CAPTION-CAPTURE-001
+   :verified_by: TEST-extension-L2_quick_prompt_populates_question_and_submits
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/sidepanel/sidepanel-chat-submit.js/askQuestion, IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuickPromptClick, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
 
-   When a context source is bound without received context text, the CE shall
-   show a yellow context indicator.
+   The side panel shall contain four quick-prompt controls that submit their
+   configured prompt text.
 
-.. req:: REQ-L2-CE-VIS-002C: Connected status
-   :id: REQ-L2-CE-VIS-002C
+.. req:: REQ-L2-SP-CHAT-RENDERING-001: Chat Rendering
+   :id: REQ-L2-SP-CHAT-RENDERING-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-YT-CAPTION-CAPTURE-001
+   :verified_by: TEST-extension-L2_chat_rendering_and_context_clear, TEST-extension-OpenAI_and_Grok_use_compatible_chat-completion_APIs, TEST-extension-Anthropic_sends_its_Messages_API_format_and_displays_returned_text, TEST-extension-Google_Gemini_sends_contents_and_displays_candidate_text
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat.js, IMPL-extension/sidepanel/sidepanel-chat.js/appendUserBubble, IMPL-extension/sidepanel/sidepanel-chat.js/updateOrCreateAiBubble, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
 
-   When a context source and context text are available, the CE shall show a
-   green context indicator.
+   The side panel chat module shall render user messages and streamed AI
+   messages.
 
-.. req:: REQ-L2-CE-VIS-003: Collect Context
-   :id: REQ-L2-CE-VIS-003
+.. req:: REQ-L2-SP-CHAT-RENDERING-002: Clear Chat on Context Change
+   :id: REQ-L2-SP-CHAT-RENDERING-002
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-YT-CAPTION-CAPTURE-001
+   :verified_by: TEST-extension-L2_chat_rendering_and_context_clear
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat.js, IMPL-extension/sidepanel/sidepanel-chat.js/clearChatThread, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
 
-   While a context source is bound, the CE shall monitor closed captions.
+   When the bound video or AI source identity changes, the side panel shall
+   clear the existing chat thread.
 
-.. req:: REQ-L2-CE-VIS-003A: Store collected context
-   :id: REQ-L2-CE-VIS-003A
+.. req:: REQ-L2-SP-CHAT-RENDERING-003: Final Provider Response
+   :id: REQ-L2-SP-CHAT-RENDERING-003
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-YT-CAPTION-CAPTURE-001
+   :verified_by: TEST-extension-L2_chat_rendering_and_context_clear, TEST-extension-OpenAI_and_Grok_use_compatible_chat-completion_APIs, TEST-extension-Anthropic_sends_its_Messages_API_format_and_displays_returned_text, TEST-extension-Google_Gemini_sends_contents_and_displays_candidate_text
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat.js, IMPL-extension/sidepanel/sidepanel-chat.js/updateOrCreateAiBubble, IMPL-extension/sidepanel/sidepanel-runtime.js, IMPL-extension/sidepanel/sidepanel-runtime.js/handleAiResultMessage, IMPL-extension/sidepanel/sidepanel-runtime.js/handleSidepanelRuntimeMessage, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
 
-   While a context source is bound, the CE shall store collected closed-caption
-   text for later AI prompts.
+   When the provider sends a final response, the side panel shall display that
+   response in the chat thread.
 
-.. req:: REQ-L2-CE-VIS-004: Free Context
-   :id: REQ-L2-CE-VIS-004
+.. req:: REQ-L2-SP-LOOKBACK-PERSISTENCE-001: Lookback Persistence
+   :id: REQ-L2-SP-LOOKBACK-PERSISTENCE-001
+   :priority: M
+   :status: implemented
+   :verified_by: TEST-extension-L2_lookback_setting_is_saved_and_refreshes_context
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-youtube.js, IMPL-extension/sidepanel/sidepanel-youtube.js/initializeLookbackSetting, IMPL-extension/sidepanel/sidepanel-youtube.js/refreshContextBox, IMPL-extension/sidepanel/sidepanel-youtube.js/setYtIndicator, IMPL-extension/sidepanel/sidepanel-youtube.js/updateLookbackSetting, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
+
+   The side panel shall persist the transcript lookback setting.
+
+.. req:: REQ-L2-SP-AI-PREFERENCE-PERSISTENCE-001: AI Preference Persistence
+   :id: REQ-L2-SP-AI-PREFERENCE-PERSISTENCE-001
+   :priority: M
+   :status: implemented
+   :verified_by: TEST-extension-L2_context_visibility_and_ai_preferences_persist
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-settings.js, IMPL-extension/sidepanel/sidepanel-settings.js/handleAiPreferencesChange, IMPL-extension/sidepanel/sidepanel-settings.js/initializeAiPreferences, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
+
+   The side panel shall persist AI preferences in extension storage.
+
+.. req:: REQ-L2-SP-AI-URL-PERSISTENCE-001: Preferred AI URL Persistence
+   :id: REQ-L2-SP-AI-URL-PERSISTENCE-001
+   :priority: M
+   :status: implemented
+   :verified_by: TEST-extension-L2_preferred_ai_url_is_validated_and_persisted
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-settings.js, IMPL-extension/sidepanel/sidepanel-settings.js/handleAiUrlChange, IMPL-extension/sidepanel/sidepanel-settings.js/initializeAiUrl, IMPL-extension/sidepanel/sidepanel-settings.js/normalizeAiUrl, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
+
+   The side panel shall persist and validate the preferred AI URL.
+
+.. req:: REQ-L2-SP-CONTEXT-VISIBILITY-001: Context Visibility
+   :id: REQ-L2-SP-CONTEXT-VISIBILITY-001
+   :priority: M
+   :status: implemented
+   :verified_by: TEST-extension-L2_context_visibility_and_ai_preferences_persist, TEST-extension-L2_sidepanel_startup_applies_context_and_voice_states
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-settings.js, IMPL-extension/sidepanel/sidepanel-settings.js/handleShowContextChange, IMPL-extension/sidepanel/sidepanel-settings.js/setShowContext, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html, IMPL-extension/sidepanel/sidepanel.js
+
+   The side panel shall show or hide transcript context and persist that
+   preference.
+
+.. req:: REQ-L2-SP-QUESTION-CLEAR-001: Clear Question Prompt
+   :id: REQ-L2-SP-QUESTION-CLEAR-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-YT-CONTEXT-RETENTION-001
+   :verified_by: TEST-extension-L2_return_to_youtube_clears_question_and_resumes_video
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/sidepanel/sidepanel-chat-submit.js/returnToYouTube, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
 
-   The CE shall purge stored closed captions older than five minutes.
+   The side panel shall clear the question prompt when returning to YouTube.
 
-.. req:: REQ-L2-CE-VIS-005: Connect Button
-   :id: REQ-L2-CE-VIS-005
+.. req:: REQ-L2-SP-VOICE-INPUT-001: Voice Input
+   :id: REQ-L2-SP-VOICE-INPUT-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-YT-CONTEXT-RETENTION-001
+   :verified_by: TEST-extension-L2_voice_input_appends_to_both_prompt_targets, TEST-extension-L2_voice_input_starts_stops_and_appends_final_transcripts, TEST-extension-L2_sidepanel_startup_applies_context_and_voice_states
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-voice.js/appendVoiceTranscript, IMPL-extension/sidepanel/sidepanel-voice.js/getSpeechRecognitionConstructor, IMPL-extension/sidepanel/sidepanel-voice.js/handleVoiceInputClick, IMPL-extension/sidepanel/sidepanel-voice.js/setVoiceInputRecording, IMPL-extension/sidepanel/sidepanel-voice.js/startVoiceInput, IMPL-extension/sidepanel/sidepanel-voice.js/stopVoiceInput, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html, IMPL-extension/sidepanel/sidepanel.js
 
-   When the bound YouTube video changes, the CE shall clear the previous
-   context text.
+   When voice input is activated, the side panel shall capture speech using
+   browser speech recognition.
 
-Video Library Requirements
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. req:: REQ-L2-CE-LIB-001: Display Suggested Videos
-   :id: REQ-L2-CE-LIB-001
+.. req:: REQ-L2-SP-VOICE-INPUT-002: Voice Input Targets
+   :id: REQ-L2-SP-VOICE-INPUT-002
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-CATALOG-HIERARCHY-001
+   :verified_by: TEST-extension-L2_voice_input_appends_to_both_prompt_targets, TEST-extension-L2_voice_input_starts_stops_and_appends_final_transcripts, TEST-extension-L2_sidepanel_startup_applies_context_and_voice_states
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-voice.js/appendVoiceTranscript, IMPL-extension/sidepanel/sidepanel-voice.js/getSpeechRecognitionConstructor, IMPL-extension/sidepanel/sidepanel-voice.js/handleVoiceInputClick, IMPL-extension/sidepanel/sidepanel-voice.js/setVoiceInputRecording, IMPL-extension/sidepanel/sidepanel-voice.js/startVoiceInput, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html, IMPL-extension/sidepanel/sidepanel.js
 
-   The CE shall display a list of `suggested videos`
+   The side panel shall support voice input for both the initial question and
+   follow-up prompt fields.
 
-.. req:: REQ-L2-CE-LIB-002: Initialize Suggested Videos
-   :id: REQ-L2-CE-LIB-002
+.. req:: REQ-L2-SP-VOICE-INPUT-003: Voice Input Errors
+   :id: REQ-L2-SP-VOICE-INPUT-003
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-CATALOG-INITIALIZATION-001
+   :verified_by: TEST-extension-L2_voice_input_reports_unsupported_and_recognition_errors, TEST-extension-L2_sidepanel_startup_applies_context_and_voice_states
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-voice.js/getSpeechRecognitionConstructor, IMPL-extension/sidepanel/sidepanel-voice.js/speechRecognitionErrorMessage, IMPL-extension/sidepanel/sidepanel-voice.js/startVoiceInput, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html, IMPL-extension/sidepanel/sidepanel.js
 
-   When the CE initializes, the CE shall initialize suggested videos from the
-   bundled catalog and the locally stored catalog.
+   When voice recognition fails or is unsupported, the side panel shall expose
+   a visible error state.
 
-.. req:: REQ-L2-CE-LIB-003: Request Suggested Video Updates
-   :id: REQ-L2-CE-LIB-003
+.. req:: REQ-L2-SP-CATALOG-INITIALIZATION-001: Catalog Initialization
+   :id: REQ-L2-SP-CATALOG-INITIALIZATION-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-CATALOG-INITIALIZATION-001
+   :verified_by: TEST-extension-L2_catalog_normalization_merge_and_delta_updates, TEST-extension-L2_catalog_initialization_requests_and_merges_server_catalog, TEST-extension-L2_catalog_loading_merges_bundled_catalog_and_applies_server_delta, TEST-extension-L2_catalog_initialization_uses_cached_server_catalog_when_offline, TEST-extension-L2_sidepanel_startup_loads_catalog_and_binds_catalog_controls
+   :satisfied_by: IMPL-extension/sidepanel/recommendations.json, IMPL-extension/sidepanel/sidepanel-prompt.js/loadRecommendations, IMPL-extension/sidepanel/sidepanel-recommendations.js/mergeRecommendationCatalogs, IMPL-extension/sidepanel/sidepanel-recommendations.js/normalizeRecommendationCatalog, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html, IMPL-extension/sidepanel/sidepanel.js
 
-   When the CE initializes, the CE shall send the current catalog version to
-   the BS with the catalog update request.
+   When the side panel initializes, the recommendation module shall load the
+   built-in and locally stored catalogs.
 
-.. req:: REQ-L2-CE-LIB-004: Apply Suggested Video Updates
-   :id: REQ-L2-CE-LIB-004
+.. req:: REQ-L2-SP-CATALOG-INITIALIZATION-002: Catalog Update Request
+   :id: REQ-L2-SP-CATALOG-INITIALIZATION-002
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-CATALOG-DELTA-MERGE-001
+   :verified_by: TEST-extension-L2_catalog_initialization_requests_and_merges_server_catalog
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-prompt.js/loadRecommendations, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
 
-   When the CE receives a catalog response from the BS, the CE shall apply the
-   response to the displayed catalog and locally stored catalog.
+   When the side panel initializes, the recommendation module shall request
+   catalog updates from the backend.
 
-.. req:: REQ-L2-CE-LIB-004A: Update catalog version
-   :id: REQ-L2-CE-LIB-004A
+.. req:: REQ-L2-SP-CATALOG-DELTA-MERGE-001: Catalog Delta Merge
+   :id: REQ-L2-SP-CATALOG-DELTA-MERGE-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-CATALOG-DELTA-MERGE-001
+   :verified_by: TEST-extension-L2_catalog_initialization_requests_and_merges_server_catalog
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-prompt.js/loadRecommendations
 
-   When the CE receives a catalog response with a new version, the CE shall
-   persist that catalog version.
+   When the backend returns a full catalog, the recommendation module shall
+   replace the locally cached server catalog with that catalog.
 
-.. req:: REQ-L2-CE-LIB-005: Navigate Video Hierarchy
-   :id: REQ-L2-CE-LIB-005
+.. req:: REQ-L2-SP-CATALOG-DELTA-MERGE-002: Catalog Delta Items
+   :id: REQ-L2-SP-CATALOG-DELTA-MERGE-002
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-CATALOG-HIERARCHY-001
+   :verified_by: TEST-extension-L2_catalog_normalization_merge_and_delta_updates, TEST-extension-L2_catalog_loading_merges_bundled_catalog_and_applies_server_delta
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-prompt.js/loadRecommendations, IMPL-extension/sidepanel/sidepanel-recommendations.js/applyRecommendationUpdates, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
 
-   The CE shall present suggested videos in a navigable, categorized hierarchy.
+   When the backend returns catalog updates, the recommendation module shall
+   apply playlist and video upserts and deletions.
 
-.. req:: REQ-L2-CE-LIB-008: Open Video
-   :id: REQ-L2-CE-LIB-008
+.. req:: REQ-L2-SP-CATALOG-HIERARCHY-001: Catalog Hierarchy Rendering
+   :id: REQ-L2-SP-CATALOG-HIERARCHY-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-CATALOG-HIERARCHY-001, REQ-L3-BG-TAB-CONTROL-001
+   :verified_by: TEST-extension-L2_catalog_hierarchy_and_search_filter_rendered_videos, TEST-extension-L2_sidepanel_startup_loads_catalog_and_binds_catalog_controls
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-recommendations.js/getDescendantPlaylistIds, IMPL-extension/sidepanel/sidepanel-recommendations.js/getPlaylistPath, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderPlaylistBreadcrumb, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderPlaylistFolder, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderRecommendationVideo, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderRecommendations, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html, IMPL-extension/sidepanel/sidepanel.js
 
-   When the user selects a suggested video, the CE shall open that video in a
-   new browser tab.
+   The recommendation module shall render categorized hierarchy navigation.
 
-.. req:: REQ-L2-CE-LIB-008A: Bind selected video
-   :id: REQ-L2-CE-LIB-008A
+.. req:: REQ-L2-SP-RECOMMENDED-VIDEO-OPEN-001: Open Recommended Video
+   :id: REQ-L2-SP-RECOMMENDED-VIDEO-OPEN-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-BG-TAB-CONTROL-001
+   :verified_by: TEST-extension-L2_recommended_video_opens_and_binds_as_source
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-prompt.js/openRecommendedVideo, IMPL-extension/sidepanel/sidepanel-prompt.js/waitForTabLoad, IMPL-extension/sidepanel/sidepanel-youtube.js/refreshContextBox, IMPL-extension/sidepanel/sidepanel-youtube.js/sendMessageWithAutoInject, IMPL-extension/sidepanel/sidepanel-youtube.js/setYtIndicator, IMPL-extension/sidepanel/sidepanel.css
 
-   When the CE opens a selected suggested video, the CE shall bind that tab as
-   the context source.
+   When the user selects a recommended video, the side panel shall open its
+   URL and bind the new tab as the YouTube context source.
 
-.. req:: REQ-L2-CE-LIB-009: Search Suggested Videos
-   :id: REQ-L2-CE-LIB-009
+.. req:: REQ-L2-SP-CATALOG-SEARCH-001: Catalog Search
+   :id: REQ-L2-SP-CATALOG-SEARCH-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-CATALOG-SEARCH-001
+   :verified_by: TEST-extension-L2_catalog_hierarchy_and_search_filter_rendered_videos, TEST-extension-L2_sidepanel_startup_loads_catalog_and_binds_catalog_controls
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-recommendations.js/getDescendantPlaylistIds, IMPL-extension/sidepanel/sidepanel-recommendations.js/getPlaylistPath, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderRecommendationVideo, IMPL-extension/sidepanel/sidepanel-recommendations.js/renderRecommendations, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html, IMPL-extension/sidepanel/sidepanel.js
 
-   The CE shall filter the displayed suggested videos using the current search text.
+   The recommendation module shall filter displayed videos using search text.
 
-.. req:: REQ-L2-CE-LIB-006: Watch Later Button
-   :id: REQ-L2-CE-LIB-006
+.. req:: REQ-L2-SP-WATCH-LATER-CONTROL-001: Watch Later Star Control
+   :id: REQ-L2-SP-WATCH-LATER-CONTROL-001
    :priority: M
    :status: open
-   :satisfied_by: REQ-L3-SP-WATCH-LATER-CONTROL-001
 
-   The suggested-video list shall display a star control for each video.
+   The side panel shall provide a star control that toggles Watch Later state
+   for one suggested video when clicked by the user.
 
-.. req:: REQ-L2-CE-LIB-006A: Toggle Watch Later
-   :id: REQ-L2-CE-LIB-006A
+.. req:: REQ-L2-SP-WATCH-LATER-PERSISTENCE-001: Watch Later Persistence
+   :id: REQ-L2-SP-WATCH-LATER-PERSISTENCE-001
    :priority: M
    :status: open
-   :satisfied_by: REQ-L3-SP-WATCH-LATER-CONTROL-001
 
-   When the user activates a suggested video's star control, the CE shall toggle
-   that video's Watch Later state.
+   The side panel shall persist the set of Watch Later video IDs in
+   extension-local storage.
 
-.. req:: REQ-L2-CE-LIB-006B: Persist Watch Later
-   :id: REQ-L2-CE-LIB-006B
+.. req:: REQ-L2-SP-WATCH-LATER-SECTION-001: Watch Later Section
+   :id: REQ-L2-SP-WATCH-LATER-SECTION-001
    :priority: M
    :status: open
-   :satisfied_by: REQ-L3-SP-WATCH-LATER-PERSISTENCE-001
 
-   When a Watch Later state changes, the CE shall persist it in extension-local
-   storage.
+   The side panel shall display marked videos in a dedicated Watch Later
+   section in the `recommended videos` section.
 
-.. req:: REQ-L2-CE-LIB-007: Watch Later Section
-   :id: REQ-L2-CE-LIB-007
+.. req:: REQ-L2-SP-GEMINI-INITIAL-PROMPT-001: Gemini Initial Prompt Format
+   :id: REQ-L2-SP-GEMINI-INITIAL-PROMPT-001
    :priority: M
    :status: open
-   :satisfied_by: REQ-L3-SP-WATCH-LATER-PERSISTENCE-001, REQ-L3-SP-WATCH-LATER-SECTION-001
 
-   The CE shall display a dedicated section containing videos marked Watch Later.
+   The prompt module shall generate the Gemini initial prompt containing
+   preferences, details, video URL, timestamp, and question.
 
-.. req:: REQ-L2-CE-LIB-010: Collapse on connect
-   :id: REQ-L2-CE-LIB-010
-   :priority: M
-   :status: implemented
-   :satisfied_by: REQ-L3-SP-CATALOG-HIERARCHY-001, REQ-L3-BG-TAB-CONTROL-001
-
-   The `suggested videos` menu shall collapse when a suggested video is connected as the `context source`.
-
-AI Source Requirements
-~~~~~~~~~~~~~~~~~~~~~~
-
-.. req:: REQ-L2-CE-AIS-001: Mode Selection
-   :id: REQ-L2-CE-AIS-001
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001
-
-   The CE shall display a dropdown containing `Local`, `Browser`, and `API Key`.
-
-.. req:: REQ-L2-CE-AIS-002: Connect Button
-   :id: REQ-L2-CE-AIS-002
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001, REQ-L3-BG-TAB-CONTROL-001
-
-   When browser AI mode is selected, the CE shall display a
-   `Connect AI To Current Tab` button.
-
-.. req:: REQ-L2-CE-AIS-002A: Connect supported browser tab
-   :id: REQ-L2-CE-AIS-002A
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001
-
-   When the user presses `Connect AI To Current Tab` while a supported AI web
-   tab is active, the CE shall bind that tab as the AI source.
-
-.. req:: REQ-L2-CE-AIS-002B: Open configured browser AI
-   :id: REQ-L2-CE-AIS-002B
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001
-
-   When the user presses `Connect AI To Current Tab` while no supported AI web
-   tab is active, the CE shall open the configured AI URL and bind the resulting
-   tab as the AI source.
-
-.. req:: REQ-L2-CE-AIS-003: Local Model Name
-   :id: REQ-L2-CE-AIS-003
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001
-
-   When local AI mode is selected, the CE shall display a `Model Name` field.
-
-.. req:: REQ-L2-CE-AIS-004: API Key Input
-   :id: REQ-L2-CE-AIS-004
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001
-
-   When API-key mode is selected, the CE shall display an `API Key` field.
-
-.. req:: REQ-L2-CE-AIS-004A: Hide API key
-   :id: REQ-L2-CE-AIS-004A
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001
-
-   When the user toggles `Show key`, the CE shall show or mask the API-key field.
-
-.. req:: REQ-L2-CE-AIS-004B: Protect API key
-   :id: REQ-L2-CE-AIS-004B
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001
-
-   The CE shall keep the configured API key in extension-local storage.
-
-.. req:: REQ-L2-CE-AIS-005: Connect Status
-   :id: REQ-L2-CE-AIS-005
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-AI-SOURCE-STATUS-001
-
-   The CE shall display an indicator for the current AI source.
-
-.. req:: REQ-L2-CE-AIS-005A: Disconnected AI status
-   :id: REQ-L2-CE-AIS-005A
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-AI-SOURCE-STATUS-001
-
-   When no AI source is available, the CE shall show a red AI-source indicator.
-
-.. req:: REQ-L2-CE-AIS-005B: Connected AI status
-   :id: REQ-L2-CE-AIS-005B
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-AI-SOURCE-STATUS-001
-
-   When an AI source is available but no conversation has started, the CE shall
-   show a yellow AI-source indicator.
-
-.. req:: REQ-L2-CE-AIS-005C: Active AI status
-   :id: REQ-L2-CE-AIS-005C
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-AI-SOURCE-STATUS-001
-
-   When an AI source is available and a conversation has started, the CE shall
-   show a green AI-source indicator.
-
-.. req:: REQ-L2-CE-AIS-006: Reset context on model change
-   :id: REQ-L2-CE-AIS-006
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001
-
-   When the `ai model` changes, the CE shall reset the `context`
-
-.. req:: REQ-L2-CE-AIS-007: Create new tab on question
-   :id: REQ-L2-CE-AIS-007
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-AI-SOURCE-CONFIG-001, REQ-L3-AI-BROWSER-INJECTION-001
-
-   When browser mode is active, no AI source is bound, and the user submits a
-   non-empty question, the CE shall open the configured AI URL and bind it.
-
-.. req:: REQ-L2-CE-AIS-007A: Paste browser prompt
-   :id: REQ-L2-CE-AIS-007A
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-AI-BROWSER-INJECTION-001
-
-   When browser mode becomes ready with a non-empty question, the CE shall wait
-   for the AI tab and paste the generated prompt without submitting it.
-
-Chat Requirements
-~~~~~~~~~~~~~~~~~
-
-.. req:: REQ-L2-CE-CHT-001: Question Input
-   :id: REQ-L2-CE-CHT-001
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-SP-QUESTION-VALIDATION-001
-
-   The CE shall contain a text box to input a `question prompt`
-
-.. req:: REQ-L2-CE-CHT-002: Pause Video
-   :id: REQ-L2-CE-CHT-002
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-SP-PAUSE-SUBMISSION-001
-
-   The CE shall display an `Ask AI` button.
-
-.. req:: REQ-L2-CE-CHT-002A: Pause on submit
-   :id: REQ-L2-CE-CHT-002A
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-SP-PAUSE-SUBMISSION-001
-
-   When the user submits a non-empty question, the CE shall pause the bound
-   YouTube video.
-
-.. req:: REQ-L2-CE-CHT-003: Focus Empty Question
-   :id: REQ-L2-CE-CHT-003
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-SP-QUESTION-VALIDATION-001
-
-   When the `ask ai button` is pressed and the `question prompt` is empty the CE shall place the typing cursor in the `question prompt`
-
-.. req:: REQ-L2-CE-CHT-004: Contextual Prompt Format
-   :id: REQ-L2-CE-CHT-004
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-SP-CONTEXT-PROMPT-001
-   :verified_by: TEST-extension-L3_context_prompt_initial_and_followup_format
-
-   For a new conversation, the CE shall include AI preferences, video metadata,
-   current transcript context, and the question in the AI request.
-
-.. req:: REQ-L2-CE-CHT-004A: Follow-up prompt changes
-   :id: REQ-L2-CE-CHT-004A
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-SP-CONTEXT-PROMPT-001
-   :verified_by: TEST-extension-L3_context_prompt_initial_and_followup_format, TEST-extension-initial_prompts_include_context_and_follow-ups_omit_unchanged_context
-
-   For a follow-up request, the CE shall omit transcript and video information
-   that has not changed.
-
-.. req:: REQ-L2-CE-CHT-005: Gemini Video URL Prompt
-   :id: REQ-L2-CE-CHT-005
+.. req:: REQ-L2-SP-GEMINI-FOLLOWUP-PROMPT-001: Gemini Follow-up Prompt Format
+   :id: REQ-L2-SP-GEMINI-FOLLOWUP-PROMPT-001
    :priority: M
    :status: open
-   :satisfied_by: REQ-L3-SP-GEMINI-INITIAL-PROMPT-001, REQ-L3-SP-GEMINI-FOLLOWUP-PROMPT-001
 
-   When a Gemini request starts a new conversation, the CE shall include user
-   preferences, user details, the YouTube URL, the video timestamp, and the
-   question.
+   The Gemini prompt module shall omit unchanged video and context fields from
+   subsequent prompts.
 
-   :Note: This is because Gemini can uniquely access video transcripts, includes `API Key` and `web browser` modes
-
-.. req:: REQ-L2-CE-CHT-005A: Gemini follow-up prompt
-   :id: REQ-L2-CE-CHT-005A
+.. req:: REQ-L2-SP-RESPONSE-CONSENT-001: Response Submission Consent
+   :id: REQ-L2-SP-RESPONSE-CONSENT-001
    :priority: M
    :status: open
-   :satisfied_by: REQ-L3-SP-GEMINI-FOLLOWUP-PROMPT-001
 
-   When a Gemini follow-up request is sent, the CE shall omit unchanged video
-   URL, timestamp, and context fields.
+   The side panel shall require explicit privacy consent before transmitting
+   question and response data to the backend.
 
-.. req:: REQ-L2-CE-CHT-006: Paste to Browser AI
-   :id: REQ-L2-CE-CHT-006
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-AI-BROWSER-INJECTION-001, REQ-L3-BG-TAB-CONTROL-001
-
-   When browser mode is selected and a non-empty question is submitted, the CE
-   shall activate the bound AI tab.
-
-.. req:: REQ-L2-CE-CHT-006A: Paste browser request
-   :id: REQ-L2-CE-CHT-006A
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-AI-BROWSER-INJECTION-001
-
-   When browser mode is selected and a non-empty question is submitted, the CE
-   shall paste the generated AI request into the bound AI tab without submitting
-   it.
-
-   :Note: We cannot automatically submit as this may violate the providers ToS and must leave this step to the user
-
-.. req:: REQ-L2-CE-CHT-007: Return to YouTube
-   :id: REQ-L2-CE-CHT-007
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-BG-TAB-CONTROL-001, REQ-L3-SP-QUESTION-CLEAR-001
-
-   The CE shall display a `Back to YouTube` button.
-
-.. req:: REQ-L2-CE-CHT-007A: Return to YouTube
-   :id: REQ-L2-CE-CHT-007A
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-BG-TAB-CONTROL-001, REQ-L3-SP-QUESTION-CLEAR-001
-
-   When `Back to YouTube` is pressed, the CE shall clear the question prompt
-   and activate the bound YouTube tab.
-
-.. req:: REQ-L2-CE-CHT-008: Direct AI Request
-   :id: REQ-L2-CE-CHT-008
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-BG-RUNTIME-DISPATCH-001, REQ-L3-AI-API-PROVIDERS-001, REQ-L3-AI-OLLAMA-001
-
-   When API-key or local mode is selected and a non-empty question is submitted,
-   the CE shall send the AI request to the selected provider.
-
-.. req:: REQ-L2-CE-CHT-008A: Supported API providers
-   :id: REQ-L2-CE-CHT-008A
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-AI-API-PROVIDERS-001
-
-   In API-key mode, the CE shall support OpenAI, Google Gemini, Anthropic, and
-   xAI Grok.
-
-.. req:: REQ-L2-CE-CHT-010: Create Chat Window
-   :id: REQ-L2-CE-CHT-010
-   :priority: Must
-   :status: implemented
-   :satisfied_by: REQ-L3-SP-CHAT-RENDERING-001, REQ-L3-AI-API-PROVIDERS-001, REQ-L3-AI-OLLAMA-001
-
-   When API-key or local mode sends an AI request, the CE shall create a chat
-   thread and display the user's query.
-
-
-.. req:: REQ-L2-CE-CHT-009: Send Responses to Backend
-   :id: REQ-L2-CE-CHT-009
+.. req:: REQ-L2-SP-RESPONSE-PAYLOAD-001: Response Submission Payload
+   :id: REQ-L2-SP-RESPONSE-PAYLOAD-001
    :priority: M
    :status: open
-   :satisfied_by: REQ-L3-SP-RESPONSE-CONSENT-001, REQ-L3-SP-RESPONSE-PAYLOAD-001
 
-   When consent is granted and the CE receives an AI response, the CE shall
-   send the question, video timestamp, and AI response to the BS.
+   When response submission is consented, the side panel shall submit the
+   question, video timestamp, and AI response to the backend.
 
-   :Note: response in sent to BS to use for future features (showing other's questions+responses) MUST ensure this is in the Privacy policy/Permissions
+Background Module
+-----------------
 
-
-.. req:: REQ-L2-CE-CHT-011: Display AI Result
-   :id: REQ-L2-CE-CHT-011
+.. req:: REQ-L2-BG-RUNTIME-DISPATCH-001: Runtime Dispatch
+   :id: REQ-L2-BG-RUNTIME-DISPATCH-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-CHAT-RENDERING-001, REQ-L3-AI-API-PROVIDERS-001, REQ-L3-AI-OLLAMA-001
+   :verified_by: TEST-extension-L2_background_dispatches_api_ollama_and_tab_requests
+   :satisfied_by: IMPL-extension/background/background.js, IMPL-extension/background/background.js/dispatchAiPrompt, IMPL-extension/background/background.js/handleRuntimeMessage
 
-   When the CE receives an AI response, the CE shall render the response with
-   KaTeX and Markdown formatting in the chat thread.
+   When the side panel sends an API or Ollama request, the service worker shall
+   dispatch that request to the matching AI service.
 
-.. req:: REQ-L2-CE-CHT-012: Quick Prompts
-   :id: REQ-L2-CE-CHT-012
+.. req:: REQ-L2-BG-RUNTIME-DISPATCH-002: Browser Tab Dispatch
+   :id: REQ-L2-BG-RUNTIME-DISPATCH-002
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-QUICK-PROMPT-001
+   :verified_by: TEST-extension-L2_background_dispatches_api_ollama_and_tab_requests
+   :satisfied_by: IMPL-extension/background/background.js, IMPL-extension/background/background.js/dispatchAiPrompt, IMPL-extension/background/background.js/handleRuntimeMessage, IMPL-extension/background/background.js/sendToBoundBrowserTab
 
-   The CE shall display four quick-prompt buttons.
+   When the side panel sends a browser-tab request, the service worker shall
+   dispatch it to the bound browser tab.
 
-.. req:: REQ-L2-CE-CHT-012A: Quick prompt submission
-   :id: REQ-L2-CE-CHT-012A
+.. req:: REQ-L2-BG-RUNTIME-DISPATCH-003: AI Result Return
+   :id: REQ-L2-BG-RUNTIME-DISPATCH-003
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-QUICK-PROMPT-001
+   :verified_by: TEST-extension-OpenAI_and_Grok_use_compatible_chat-completion_APIs, TEST-extension-L2_ollama_sends_streaming_request_and_returns_final_answer
+   :satisfied_by: IMPL-extension/shared/api-service.js/requestOpenAiCompatible, IMPL-extension/shared/api-service.js/runApiChat, IMPL-extension/shared/ollama-service.js/runOllamaChat
 
-   When a quick-prompt button is pressed, the CE shall submit its configured
-   text as the question.
+   When an AI service or tab injector produces a result, the service worker
+   shall return that result through the extension runtime message channel.
 
-
-.. req:: REQ-L2-CE-CHT-013: Voice Input
-   :id: REQ-L2-CE-CHT-013
+.. req:: REQ-L2-BG-TAB-CONTROL-001: Bound Tab Control
+   :id: REQ-L2-BG-TAB-CONTROL-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-VOICE-INPUT-001
+   :verified_by: TEST-extension-L2_background_activates_bound_tab_and_returns_to_youtube
+   :satisfied_by: IMPL-extension/background/background.js, IMPL-extension/background/background.js/sendToBoundBrowserTab, IMPL-extension/manifest.json
 
-   The CE shall provide voice input controls for the question and follow-up
-   prompts.
+   When prompt injection is requested, the service worker shall activate the
+   bound AI tab.
 
-.. req:: REQ-L2-CE-CHT-013A: Append voice text
-   :id: REQ-L2-CE-CHT-013A
+.. req:: REQ-L2-BG-TAB-CONTROL-002: Restore YouTube Tab
+   :id: REQ-L2-BG-TAB-CONTROL-002
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-VOICE-INPUT-001
+   :verified_by: TEST-extension-L2_background_activates_bound_tab_and_returns_to_youtube
+   :satisfied_by: IMPL-extension/background/background.js, IMPL-extension/background/background.js/handleRuntimeMessage, IMPL-extension/background/background.js/switchBackToYouTubeTab
 
-   When voice recognition succeeds, the CE shall append recognized text to the
-   prompt from which voice input was activated.
+   When return-to-video is requested, the service worker shall activate the
+   bound YouTube tab.
 
-.. req:: REQ-L2-CE-CHT-014: Enter Handling
-   :id: REQ-L2-CE-CHT-014
+AI Source Module
+----------------
+
+.. req:: REQ-L2-AI-SOURCE-CONFIG-001: Provider and Mode Configuration
+   :id: REQ-L2-AI-SOURCE-CONFIG-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-ENTER-SUBMISSION-001
+   :verified_by: TEST-extension-L2_ai_provider_settings_and_source_status, TEST-extension-L2_ai_provider_selection_and_mode_are_persisted, TEST-extension-L2_sidepanel_startup_applies_context_and_voice_states, TEST-extension-L2_sidepanel_startup_loads_catalog_and_binds_catalog_controls, TEST-extension-L2_sidepanel_startup_binds_ai_source_controls_and_status
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-ai-source.js, IMPL-extension/sidepanel/sidepanel-ai-source.js/getApiProviderSettings, IMPL-extension/sidepanel/sidepanel-ai-source.js/updateApiProviderUI, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html, IMPL-extension/sidepanel/sidepanel.js, IMPL-extension/sidepanel/sidepanel.js/handleAiModeChange, IMPL-extension/sidepanel/sidepanel.js/handleOllamaModelChange, IMPL-extension/sidepanel/sidepanel.js/updateModeUI
 
-   When Enter is pressed in the question or follow-up prompt, the CE shall
-   submit that prompt.
+   When the user selects an AI mode, the AI source module shall configure the
+   corresponding local, browser, or API-key behavior.
 
-.. req:: REQ-L2-CE-CHT-014A: Shift Enter newline
-   :id: REQ-L2-CE-CHT-014A
+.. req:: REQ-L2-AI-SOURCE-CONFIG-002: Persist AI Settings
+   :id: REQ-L2-AI-SOURCE-CONFIG-002
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-ENTER-SUBMISSION-001
+   :verified_by: TEST-extension-L2_api_key_and_model_settings_are_saved, TEST-extension-L2_ai_provider_selection_and_mode_are_persisted, TEST-extension-L2_sidepanel_startup_binds_ai_source_controls_and_status
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html, IMPL-extension/sidepanel/sidepanel.js, IMPL-extension/sidepanel/sidepanel.js/handleApiKeyInput, IMPL-extension/sidepanel/sidepanel.js/handleApiModelInput, IMPL-extension/sidepanel/sidepanel.js/handleShowApiKeyToggle
 
-   When Shift+Enter is pressed in the multiline question prompt, the CE shall
-   insert a newline instead of submitting.
+   When provider, model, or API settings change, the AI source module shall
+   persist them in extension storage.
 
-
-Settings Requirements
-~~~~~~~~~~~~~~~~~~~~~
-
-.. req:: REQ-L2-CE-SET-001: Settings Menu
-   :id: REQ-L2-CE-SET-001
-   :priority: M
-   :status: implemented
-   :satisfied_by: REQ-L3-SP-SETTINGS-VIEW-001
-
-   When the Settings button is pressed, the CE shall replace the main side-panel
-   content with a dedicated settings view.
-
-.. req:: REQ-L2-CE-SET-001A: Restore settings view
-   :id: REQ-L2-CE-SET-001A
-   :priority: M
-   :status: implemented
-   :satisfied_by: REQ-L3-SP-SETTINGS-VIEW-001
-
-   When the settings view is closed, the CE shall restore the previous main
-   side-panel content and UI state.
-
-.. req:: REQ-L2-CE-SET-002: Lookback
-   :id: REQ-L2-CE-SET-002
-   :priority: M
-   :status: implemented
-   :satisfied_by: REQ-L3-SP-LOOKBACK-PERSISTENCE-001
-
-   The settings menu shall allow the user to configure the transcript lookback period from 15 to 300 seconds.
-
-.. req:: REQ-L2-CE-SET-003: showContext
-   :id: REQ-L2-CE-SET-003
-   :priority: M
-   :status: implemented
-   :satisfied_by: REQ-L3-SP-CONTEXT-VISIBILITY-001
-
-   The settings menu shall allow the user to show or hide the transcript context
-   section.
-
-.. req:: REQ-L2-CE-SET-003A: Persist context visibility
-   :id: REQ-L2-CE-SET-003A
-   :priority: M
-   :status: implemented
-   :satisfied_by: REQ-L3-SP-CONTEXT-VISIBILITY-001
-
-   The CE shall persist context-section visibility and default it to visible.
-
-.. req:: REQ-L2-CE-SET-004: ai preferences
-   :id: REQ-L2-CE-SET-004
-   :priority: M
-   :status: implemented
-   :satisfied_by: REQ-L3-SP-CONTEXT-PROMPT-001, REQ-L3-SP-AI-PREFERENCE-PERSISTENCE-001
-
-   The settings menu shall contain a text field for AI preferences.
-
-.. req:: REQ-L2-CE-SET-004A: Persist AI preferences
-   :id: REQ-L2-CE-SET-004A
-   :priority: M
-   :status: implemented
-   :satisfied_by: REQ-L3-SP-AI-PREFERENCE-PERSISTENCE-001
-
-   When the user changes AI preferences, the CE shall persist them for later
-   side-panel sessions.
-
-.. req:: REQ-L2-CE-SET-004B: Apply AI preferences
-   :id: REQ-L2-CE-SET-004B
-   :priority: M
-   :status: implemented
-   :satisfied_by: REQ-L3-SP-CONTEXT-PROMPT-001
-
-   When a new AI conversation starts, the CE shall include the persisted AI
-   preferences in the initial request.
-
-   Information: Preferences may include instructions such as "prefer Amazon for shopping" or "when I ask for in-depth details or how to implement something, mention possible existing projects which achieve a similar function".
-
-
-.. req:: REQ-L2-CE-SET-006: Preferred AI URL
-   :id: REQ-L2-CE-SET-006
+.. req:: REQ-L2-AI-SOURCE-CONFIG-003: Connect Supported AI Tab
+   :id: REQ-L2-AI-SOURCE-CONFIG-003
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-AI-URL-PERSISTENCE-001
+   :verified_by: TEST-extension-L2_supported_ai_tab_is_connected_and_configured_url_opens_as_fallback, TEST-extension-L2_sidepanel_startup_binds_ai_source_controls_and_status
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-settings.js/requestAiUrlPermission, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html, IMPL-extension/sidepanel/sidepanel.js, IMPL-extension/sidepanel/sidepanel.js/bindAiTab, IMPL-extension/sidepanel/sidepanel.js/connectAiTab, IMPL-extension/sidepanel/sidepanel.js/isAiWebTab
 
-   The settings menu shall contain a URL field for the preferred AI website.
+   When a supported browser AI tab is available, the AI source module shall
+   validate and bind that tab.
 
-.. req:: REQ-L2-CE-SET-006A: Validate preferred AI URL
-   :id: REQ-L2-CE-SET-006A
+.. req:: REQ-L2-AI-SOURCE-CONFIG-004: Open Configured AI URL
+   :id: REQ-L2-AI-SOURCE-CONFIG-004
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-AI-URL-PERSISTENCE-001
+   :verified_by: TEST-extension-L2_supported_ai_tab_is_connected_and_configured_url_opens_as_fallback, TEST-extension-L2_tab_question_opens_configured_ai_url_when_no_ai_tab_is_bound, TEST-extension-L2_tab_question_rebinds_when_the_previously_bound_ai_tab_is_closed, TEST-extension-L2_sidepanel_startup_binds_ai_source_controls_and_status
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-chat-submit.js, IMPL-extension/sidepanel/sidepanel-chat-submit.js/askQuestion, IMPL-extension/sidepanel/sidepanel-prompt.js/waitForTabLoad, IMPL-extension/sidepanel/sidepanel-settings.js/requestAiUrlPermission, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html, IMPL-extension/sidepanel/sidepanel.js/bindAiTab, IMPL-extension/sidepanel/sidepanel.js/createAndBindAiTab
 
-   When the preferred AI URL is changed, the CE shall accept HTTPS URLs and
-   HTTP URLs for local loopback addresses.
+   When no supported AI tab is available, the AI source module shall open the
+   configured HTTPS or loopback URL.
 
-.. req:: REQ-L2-CE-SET-006B: Persist preferred AI URL
-   :id: REQ-L2-CE-SET-006B
+.. req:: REQ-L2-AI-SOURCE-STATUS-001: Source Status
+   :id: REQ-L2-AI-SOURCE-STATUS-001
    :priority: Must
    :status: implemented
-   :satisfied_by: REQ-L3-SP-AI-URL-PERSISTENCE-001
+   :verified_by: TEST-extension-L2_ai_source_status_exposes_disconnected_and_connected_tab_states, TEST-extension-L2_ai_provider_settings_and_source_status, TEST-extension-L2_chat_rendering_and_context_clear, TEST-extension-L2_sidepanel_startup_binds_ai_source_controls_and_status
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-ai-source.js, IMPL-extension/sidepanel/sidepanel-ai-source.js/getAiSourceIdentity, IMPL-extension/sidepanel/sidepanel-ai-source.js/refreshAiIndicator, IMPL-extension/sidepanel/sidepanel-ai-source.js/setAiIndicator, IMPL-extension/sidepanel/sidepanel-core.js, IMPL-extension/sidepanel/sidepanel-runtime.js, IMPL-extension/sidepanel/sidepanel-runtime.js/handleAiStatusMessage, IMPL-extension/sidepanel/sidepanel-runtime.js/handleSidepanelRuntimeMessage, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html, IMPL-extension/sidepanel/sidepanel.js
 
-   The CE shall persist the preferred AI URL and default to
-   `https://www.google.com/search?udm=50`.
+   When no AI source is available, the AI source module shall expose the
+   disconnected status.
 
+.. req:: REQ-L2-AI-SOURCE-STATUS-002: Connected Without Conversation
+   :id: REQ-L2-AI-SOURCE-STATUS-002
+   :priority: Must
+   :status: implemented
+   :verified_by: TEST-extension-L2_ai_provider_settings_and_source_status, TEST-extension-L2_ai_source_status_exposes_disconnected_and_connected_tab_states
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-ai-source.js/getAiSourceIdentity, IMPL-extension/sidepanel/sidepanel-ai-source.js/refreshAiIndicator, IMPL-extension/sidepanel/sidepanel-ai-source.js/setAiIndicator, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
 
-Debug Requirements
-~~~~~~~~~~~~~~~~~~~~~
-.. req:: REQ-L2-CE-DEB-001: logging
-   :id: REQ-L2-CE-DEB-001
+   When an AI source is available without a conversation, the AI source module
+   shall expose the connected-without-conversation status.
+
+.. req:: REQ-L2-AI-SOURCE-STATUS-003: Connected With Conversation
+   :id: REQ-L2-AI-SOURCE-STATUS-003
+   :priority: Must
+   :status: implemented
+   :verified_by: TEST-extension-L2_ai_provider_settings_and_source_status, TEST-extension-L2_ai_source_status_exposes_disconnected_and_connected_tab_states
+   :satisfied_by: IMPL-extension/sidepanel/sidepanel-ai-source.js/getAiSourceIdentity, IMPL-extension/sidepanel/sidepanel-ai-source.js/refreshAiIndicator, IMPL-extension/sidepanel/sidepanel-ai-source.js/setAiIndicator, IMPL-extension/sidepanel/sidepanel.css, IMPL-extension/sidepanel/sidepanel.html
+
+   When an AI source is available with a conversation, the AI source module
+   shall expose the connected-with-conversation status.
+
+Shared AI Service Modules
+-------------------------
+
+.. req:: REQ-L2-AI-API-PROVIDERS-001: API Provider Requests
+   :id: REQ-L2-AI-API-PROVIDERS-001
+   :priority: Must
+   :status: implemented
+   :verified_by: TEST-extension-OpenAI_and_Grok_use_compatible_chat-completion_APIs
+   :satisfied_by: IMPL-extension/shared/api-service.js, IMPL-extension/shared/api-service.js/requestOpenAiCompatible, IMPL-extension/shared/api-service.js/runApiChat
+
+   The API service shall construct and stream OpenAI-compatible requests.
+
+.. req:: REQ-L2-AI-API-PROVIDERS-002: Anthropic Requests
+   :id: REQ-L2-AI-API-PROVIDERS-002
+   :priority: Must
+   :status: open
+   :satisfied_by: IMPL-extension/shared/api-service.js/requestAnthropic
+
+   The API service shall construct and stream Anthropic Messages API requests.
+
+.. req:: REQ-L2-AI-API-PROVIDERS-003: Google Requests
+   :id: REQ-L2-AI-API-PROVIDERS-003
+   :priority: Must
+   :status: open
+   :satisfied_by: IMPL-extension/shared/api-service.js/requestGoogle
+
+   The API service shall construct and stream Google Gemini requests.
+
+.. req:: REQ-L2-AI-API-PROVIDERS-004: Normalize Provider Response
+   :id: REQ-L2-AI-API-PROVIDERS-004
+   :priority: Must
+   :status: implemented
+   :verified_by: TEST-extension-OpenAI_and_Grok_use_compatible_chat-completion_APIs, TEST-extension-Anthropic_sends_its_Messages_API_format_and_displays_returned_text, TEST-extension-Google_Gemini_sends_contents_and_displays_candidate_text
+   :satisfied_by: IMPL-extension/shared/api-service.js, IMPL-extension/shared/api-service.js/requestAnthropic, IMPL-extension/shared/api-service.js/requestGoogle, IMPL-extension/shared/api-service.js/requestOpenAiCompatible, IMPL-extension/shared/api-service.js/runApiChat
+
+   The API service shall return normalized response text to the side-panel chat
+   module.
+
+.. req:: REQ-L2-AI-OLLAMA-001: Local Ollama Requests
+   :id: REQ-L2-AI-OLLAMA-001
+   :priority: Must
+   :status: implemented
+   :verified_by: TEST-extension-L2_ollama_sends_streaming_request_and_returns_final_answer
+   :satisfied_by: IMPL-extension/shared/ollama-service.js/runOllamaChat
+
+   The Ollama service shall send chat requests to the configured local model.
+
+.. req:: REQ-L2-AI-OLLAMA-002: Ollama Thinking and Streaming
+   :id: REQ-L2-AI-OLLAMA-002
+   :priority: Must
+   :status: implemented
+   :verified_by: TEST-extension-L2_ollama_sends_streaming_request_and_returns_final_answer
+   :satisfied_by: IMPL-extension/shared/ollama-service.js/runOllamaChat
+
+   The Ollama service shall stream responses and support the configured thinking
+   option.
+
+.. req:: REQ-L2-AI-OLLAMA-003: Ollama Errors
+   :id: REQ-L2-AI-OLLAMA-003
+   :priority: Must
+   :status: implemented
+   :verified_by: TEST-extension-L2_ollama_reports_provider_and_network_errors
+   :satisfied_by: IMPL-extension/shared/ollama-service.js/runOllamaChat
+
+   When Ollama networking or provider processing fails, the Ollama service shall
+   return an actionable error to the chat module.
+
+.. req:: REQ-L2-AI-BROWSER-INJECTION-001: Browser Prompt Injection
+   :id: REQ-L2-AI-BROWSER-INJECTION-001
+   :priority: Must
+   :status: implemented
+   :verified_by: TEST-extension-L2_browser_prompt_injection_pastes_without_submitting, TEST-extension-L2_background_activates_bound_tab_and_returns_to_youtube
+   :satisfied_by: IMPL-extension/background/background.js, IMPL-extension/background/background.js/sendToBoundBrowserTab, IMPL-extension/shared/tab-injector.js/injectPromptOnly
+
+   When a supported browser AI page is ready, the tab injector shall place the
+   generated prompt into its prompt editor.
+
+.. req:: REQ-L2-AI-BROWSER-INJECTION-002: Paste Without Submit
+   :id: REQ-L2-AI-BROWSER-INJECTION-002
+   :priority: Must
+   :status: implemented
+   :verified_by: TEST-extension-L2_browser_prompt_injection_pastes_without_submitting
+   :satisfied_by: IMPL-extension/shared/tab-injector.js/injectPromptOnly
+
+   The tab injector shall not submit or activate the prompt after inserting it.
+
+.. req:: REQ-L2-AI-BROWSER-INJECTION-003: Wait for Target
+   :id: REQ-L2-AI-BROWSER-INJECTION-003
+   :priority: Must
+   :status: open
+   :satisfied_by: IMPL-extension/shared/tab-injector.js/injectPromptOnly
+
+   When the target prompt editor is not yet ready, the tab injector shall wait
+   until it becomes ready or the injection attempt fails.
+
+Diagnostics Module
+------------------
+
+.. req:: REQ-L2-SP-DIAGNOSTICS-001: Extension Diagnostics
+   :id: REQ-L2-SP-DIAGNOSTICS-001
    :priority: M
    :status: implemented
-   :satisfied_by: REQ-L3-SP-DIAGNOSTICS-001
+   :verified_by: TEST-extension-L2_diagnostics_send_non_sensitive_event_to_backend
+   :satisfied_by: IMPL-extension/shared/utils.js/remoteLog
 
-   When non-production diagnostics are enabled, the CE shall send diagnostic
-   events to the BS.
+   When non-production diagnostics are enabled, the extension shall send
+   diagnostic events to the backend.
 
-.. req:: REQ-L2-CE-DEB-002: Disable diagnostics
-   :id: REQ-L2-CE-DEB-002
+.. req:: REQ-L2-SP-DIAGNOSTICS-002: Disable Production Diagnostics
+   :id: REQ-L2-SP-DIAGNOSTICS-002
+   :priority: M
+   :status: open
+
+   When the extension runs in production, it shall not send diagnostic events.
+
+.. req:: REQ-L2-SP-DIAGNOSTICS-003: Redact Diagnostics
+   :id: REQ-L2-SP-DIAGNOSTICS-003
+   :priority: M
+   :status: open
+
+   The extension shall exclude API secrets, request bodies, and response bodies
+   from diagnostic events.
+
+Project Documentation Module
+----------------------------
+
+.. req:: REQ-L2-DOC-BUILD-001: Documentation Build
+   :id: REQ-L2-DOC-BUILD-001
    :priority: M
    :status: implemented
-   :satisfied_by: REQ-L3-SP-DIAGNOSTICS-001
+   :verified_by: TEST-backend-build_script_passes_builder_output_and_strict_options_to_sphinx
+   :satisfied_by: IMPL-docs/scripts/build_docs.py, IMPL-docs/scripts/build_docs.py/main
 
-   When the CE runs in production, the CE shall not send diagnostic events.
+   The documentation build script shall invoke Sphinx with the selected builder,
+   configuration, and output directory.
 
-.. req:: REQ-L2-CE-DEB-003: Privacy-safe diagnostics
-   :id: REQ-L2-CE-DEB-003
-   :priority: M
-   :status: implemented
-   :satisfied_by: REQ-L3-SP-DIAGNOSTICS-001
+Gap Summary
+-----------
 
-   When the CE sends diagnostics, it shall omit API keys, request bodies, and
-   response bodies.
+The current L2 decomposition identifies these open implementation gaps:
+
+* Watch Later toggle, persistence, and section behavior
+  (REQ-L2-SP-WATCH-LATER-CONTROL-001, REQ-L2-SP-WATCH-LATER-PERSISTENCE-001,
+  and REQ-L2-SP-WATCH-LATER-SECTION-001).
+* Gemini initial and follow-up prompt formatting
+  (REQ-L2-SP-GEMINI-INITIAL-PROMPT-001 and
+  REQ-L2-SP-GEMINI-FOLLOWUP-PROMPT-001).
+* Privacy-consented AI response submission
+  (REQ-L2-SP-RESPONSE-CONSENT-001 and REQ-L2-SP-RESPONSE-PAYLOAD-001).
+* Anthropic and Google response streaming (REQ-L2-AI-API-PROVIDERS-002 and
+  REQ-L2-AI-API-PROVIDERS-003).
+* Waiting for a browser AI prompt editor to become available
+  (REQ-L2-AI-BROWSER-INJECTION-003).
+* Production diagnostic suppression and diagnostic data redaction
+  (REQ-L2-SP-DIAGNOSTICS-002 and REQ-L2-SP-DIAGNOSTICS-003).
+
+Verification coverage remains open for each new L1/L2 requirement.

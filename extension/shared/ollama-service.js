@@ -1,9 +1,9 @@
 /**
  *
- * implements:REQ-L3-AI-OLLAMA-001
- * implements:REQ-L3-AI-OLLAMA-002
- * implements:REQ-L3-AI-OLLAMA-003
- * implements:REQ-L3-BG-RUNTIME-DISPATCH-003
+ * implements:REQ-L2-AI-OLLAMA-001
+ * implements:REQ-L2-AI-OLLAMA-002
+ * implements:REQ-L2-AI-OLLAMA-003
+ * implements:REQ-L2-BG-RUNTIME-DISPATCH-003
  */
 async function runOllamaChat(
   modelName,

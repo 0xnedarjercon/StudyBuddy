@@ -14,15 +14,15 @@ SPEC.loader.exec_module(generator)
 class ImplementationGeneratorTests(unittest.TestCase):
     def test_top_asset_markers_inside_html_and_css_comments_are_read(self):
         sources = (
-            "<!--\nimplements:REQ-L3-TEST-001\n-->\n<!doctype html>\n",
-            "/*\nimplements:REQ-L3-TEST-001\n*/\nbody {}\n",
+            "<!--\nimplements:REQ-L2-TEST-001\n-->\n<!doctype html>\n",
+            "/*\nimplements:REQ-L2-TEST-001\n*/\nbody {}\n",
         )
 
         for source in sources:
             with self.subTest(source=source):
                 self.assertEqual(
                     generator.get_top_requirement_markers(source),
-                    ["REQ-L3-TEST-001"],
+                    ["REQ-L2-TEST-001"],
                 )
 
     def test_python_module_and_function_markers_are_synchronized(self):
@@ -34,18 +34,18 @@ class ImplementationGeneratorTests(unittest.TestCase):
             docs_dir.mkdir()
             source_file = source_dir / "module.py"
             source_file.write_text(
-                "# implements:REQ-L3-TEST-001\n"
+                "# implements:REQ-L2-TEST-001\n"
                 "VALUE = 1\n"
                 "\n"
                 "def run():\n"
-                '    """implements:REQ-L3-TEST-001"""\n'
+                '    """implements:REQ-L2-TEST-001"""\n'
                 "    return VALUE\n",
                 encoding="utf-8",
             )
-            requirement_file = docs_dir / "04_L3_REQ_ChromeExtension.rst"
+            requirement_file = docs_dir / "02_L2_REQ_ChromeExtension.rst"
             requirement_file.write_text(
-                ".. req:: REQ-L3-TEST-001: Test\n"
-                "   :id: REQ-L3-TEST-001\n"
+                ".. req:: REQ-L2-TEST-001: Test\n"
+                "   :id: REQ-L2-TEST-001\n"
                 "   :status: implemented\n"
                 "\n"
                 "   Test requirement.\n",
@@ -53,7 +53,7 @@ class ImplementationGeneratorTests(unittest.TestCase):
             )
 
             with patch.object(generator, "PROJECT_ROOT", root):
-                generator.synchronize_l3_implementation_links(
+                generator.synchronize_l2_implementation_links(
                     docs_dir, [source_dir]
                 )
 
@@ -73,25 +73,25 @@ class ImplementationGeneratorTests(unittest.TestCase):
             source_file = source_dir / "server.py"
             source_file.write_text(
                 "def flatten_recommendation_tree(catalog):\n"
-                '    """implements:REQ-L3-TEST-001"""\n'
+                '    """implements:REQ-L2-TEST-001"""\n'
                 "    def visit(node):\n"
-                '        """implements:REQ-L3-TEST-002"""\n'
+                '        """implements:REQ-L2-TEST-002"""\n'
                 "        return node\n"
                 "    def helper_without_marker():\n"
                 "        return catalog\n"
                 "    return visit(catalog)\n",
                 encoding="utf-8",
             )
-            requirement_file = docs_dir / "05_L3_REQ_BackendServer.rst"
+            requirement_file = docs_dir / "03_L2_REQ_BackendServer.rst"
             requirement_file.write_text(
-                ".. req:: REQ-L3-TEST-001: Outer function\n"
-                "   :id: REQ-L3-TEST-001\n"
+                ".. req:: REQ-L2-TEST-001: Outer function\n"
+                "   :id: REQ-L2-TEST-001\n"
                 "   :status: implemented\n"
                 "\n"
                 "   Outer requirement.\n"
                 "\n"
-                ".. req:: REQ-L3-TEST-002: Nested function\n"
-                "   :id: REQ-L3-TEST-002\n"
+                ".. req:: REQ-L2-TEST-002: Nested function\n"
+                "   :id: REQ-L2-TEST-002\n"
                 "   :status: implemented\n"
                 "\n"
                 "   Nested requirement.\n",
@@ -120,7 +120,7 @@ class ImplementationGeneratorTests(unittest.TestCase):
             )
             self.assertNotIn("IMPL-backend/server.py/visit", generated_implementations)
             nested_requirement = generated_links.split(
-                ".. req:: REQ-L3-TEST-002:", maxsplit=1
+                ".. req:: REQ-L2-TEST-002:", maxsplit=1
             )[1]
             self.assertNotIn(":satisfied_by:", nested_requirement)
 
@@ -134,17 +134,17 @@ class ImplementationGeneratorTests(unittest.TestCase):
             build_scripts_dir.mkdir(parents=True)
             build_docs = build_scripts_dir / "build_docs.py"
             build_docs.write_text(
-                "# implements:REQ-L3-TEST-001\n"
+                "# implements:REQ-L2-TEST-001\n"
                 "ROOT = 1\n"
                 "def main():\n"
-                '    """implements:REQ-L3-TEST-001"""\n'
+                '    """implements:REQ-L2-TEST-001"""\n'
                 "    return ROOT\n",
                 encoding="utf-8",
             )
-            requirement_file = docs_dir / "04_L3_REQ_ChromeExtension.rst"
+            requirement_file = docs_dir / "02_L2_REQ_ChromeExtension.rst"
             requirement_file.write_text(
-                ".. req:: REQ-L3-TEST-001: Test\n"
-                "   :id: REQ-L3-TEST-001\n"
+                ".. req:: REQ-L2-TEST-001: Test\n"
+                "   :id: REQ-L2-TEST-001\n"
                 "   :status: implemented\n"
                 "\n"
                 "   Test requirement.\n",

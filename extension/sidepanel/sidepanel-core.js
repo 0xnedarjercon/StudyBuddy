@@ -1,6 +1,6 @@
-// implements:REQ-L3-SP-LAYOUT-001
-// implements:REQ-L3-AI-SOURCE-STATUS-001
-// implements:REQ-L3-SP-QUESTION-VALIDATION-001
+// implements:REQ-L2-SP-LAYOUT-001
+// implements:REQ-L2-AI-SOURCE-STATUS-001
+// implements:REQ-L2-SP-QUESTION-VALIDATION-001
 const boundAiLabel = document.getElementById("bound-ai-label");
 const aiStatusText = document.getElementById("ai-status-text");
 const aiModeSelect = document.getElementById("ai-mode");

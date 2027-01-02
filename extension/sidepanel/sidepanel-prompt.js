@@ -2,8 +2,8 @@
  * Builds an AI prompt without repeating unchanged transcript context.
  *
  * IMPL-extension/sidepanel/sidepanel-prompt.js/buildContextualAiPrompt
- * implements:REQ-L3-SP-CONTEXT-PROMPT-001
- * implements:REQ-L3-SP-CONTEXT-PROMPT-002
+ * implements:REQ-L2-SP-CONTEXT-PROMPT-001
+ * implements:REQ-L2-SP-CONTEXT-PROMPT-002
  *
  * Args:
  *   prompt (object): Conversation identity, context, preferences, and question.
@@ -39,10 +39,10 @@ function buildContextualAiPrompt(prompt) {
 
 /**
  *
- * implements:REQ-L3-SP-CATALOG-INITIALIZATION-001
- * implements:REQ-L3-SP-CATALOG-INITIALIZATION-002
- * implements:REQ-L3-SP-CATALOG-DELTA-MERGE-001
- * implements:REQ-L3-SP-CATALOG-DELTA-MERGE-002
+ * implements:REQ-L2-SP-CATALOG-INITIALIZATION-001
+ * implements:REQ-L2-SP-CATALOG-INITIALIZATION-002
+ * implements:REQ-L2-SP-CATALOG-DELTA-MERGE-001
+ * implements:REQ-L2-SP-CATALOG-DELTA-MERGE-002
  */
 async function loadRecommendations() {
   try {
@@ -132,8 +132,8 @@ async function loadRecommendations() {
  * Waits for a browser tab to finish loading.
  *
  * IMPL-extension/sidepanel/sidepanel-prompt.js/waitForTabLoad
- * implements:REQ-L3-AI-SOURCE-CONFIG-004
- * implements:REQ-L3-SP-RECOMMENDED-VIDEO-OPEN-001
+ * implements:REQ-L2-AI-SOURCE-CONFIG-004
+ * implements:REQ-L2-SP-RECOMMENDED-VIDEO-OPEN-001
  *
  * Args:
  *   tabId (number): ID of the tab to wait for.
@@ -179,7 +179,7 @@ async function waitForTabLoad(tabId) {
  * Opens a recommended video and connects it as the YouTube context source.
  *
  * IMPL-extension/sidepanel/sidepanel-prompt.js/openRecommendedVideo
- * implements:REQ-L3-SP-RECOMMENDED-VIDEO-OPEN-001
+ * implements:REQ-L2-SP-RECOMMENDED-VIDEO-OPEN-001
  *
  * Args:
  *   video (object): Recommended video to open.

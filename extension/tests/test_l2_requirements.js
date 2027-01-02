@@ -432,13 +432,13 @@ function createSidepanelStartupSandbox({
 }
 
 /**
- * verifies:REQ-L3-AI-SOURCE-CONFIG-001
- * verifies:REQ-L3-SP-CONTEXT-VISIBILITY-001
- * verifies:REQ-L3-SP-VOICE-INPUT-001
- * verifies:REQ-L3-SP-VOICE-INPUT-002
- * verifies:REQ-L3-SP-VOICE-INPUT-003
+ * verifies:REQ-L2-AI-SOURCE-CONFIG-001
+ * verifies:REQ-L2-SP-CONTEXT-VISIBILITY-001
+ * verifies:REQ-L2-SP-VOICE-INPUT-001
+ * verifies:REQ-L2-SP-VOICE-INPUT-002
+ * verifies:REQ-L2-SP-VOICE-INPUT-003
  */
-test("L3_sidepanel_startup_applies_context_and_voice_states", () => {
+test("L2_sidepanel_startup_applies_context_and_voice_states", () => {
   const supported = createSidepanelStartupSandbox({
     storedValues: { showContext: false },
   });
@@ -471,12 +471,12 @@ test("L3_sidepanel_startup_applies_context_and_voice_states", () => {
 });
 
 /**
- * verifies:REQ-L3-AI-SOURCE-CONFIG-001
- * verifies:REQ-L3-SP-CATALOG-INITIALIZATION-001
- * verifies:REQ-L3-SP-CATALOG-HIERARCHY-001
- * verifies:REQ-L3-SP-CATALOG-SEARCH-001
+ * verifies:REQ-L2-AI-SOURCE-CONFIG-001
+ * verifies:REQ-L2-SP-CATALOG-INITIALIZATION-001
+ * verifies:REQ-L2-SP-CATALOG-HIERARCHY-001
+ * verifies:REQ-L2-SP-CATALOG-SEARCH-001
  */
-test("L3_sidepanel_startup_loads_catalog_and_binds_catalog_controls", () => {
+test("L2_sidepanel_startup_loads_catalog_and_binds_catalog_controls", () => {
   const startup = createSidepanelStartupSandbox();
   const { sandbox } = startup;
 
@@ -494,13 +494,13 @@ test("L3_sidepanel_startup_loads_catalog_and_binds_catalog_controls", () => {
 });
 
 /**
- * verifies:REQ-L3-AI-SOURCE-CONFIG-001
- * verifies:REQ-L3-AI-SOURCE-CONFIG-002
- * verifies:REQ-L3-AI-SOURCE-CONFIG-003
- * verifies:REQ-L3-AI-SOURCE-CONFIG-004
- * verifies:REQ-L3-AI-SOURCE-STATUS-001
+ * verifies:REQ-L2-AI-SOURCE-CONFIG-001
+ * verifies:REQ-L2-AI-SOURCE-CONFIG-002
+ * verifies:REQ-L2-AI-SOURCE-CONFIG-003
+ * verifies:REQ-L2-AI-SOURCE-CONFIG-004
+ * verifies:REQ-L2-AI-SOURCE-STATUS-001
  */
-test("L3_sidepanel_startup_binds_ai_source_controls_and_status", async () => {
+test("L2_sidepanel_startup_binds_ai_source_controls_and_status", async () => {
   const startup = createSidepanelStartupSandbox();
   const { sandbox, elements, storage, createdTabs } = startup;
 
@@ -525,10 +525,10 @@ test("L3_sidepanel_startup_binds_ai_source_controls_and_status", async () => {
 });
 
 /**
- * verifies:REQ-L3-SP-CONTEXT-PROMPT-001
- * verifies:REQ-L3-SP-CONTEXT-PROMPT-002
+ * verifies:REQ-L2-SP-CONTEXT-PROMPT-001
+ * verifies:REQ-L2-SP-CONTEXT-PROMPT-002
  */
-test("L3_context_prompt_initial_and_followup_format", () => {
+test("L2_context_prompt_initial_and_followup_format", () => {
   const sandbox = runSource("sidepanel/sidepanel-prompt.js");
   const first = sandbox.buildContextualAiPrompt({
     identityChanged: true,
@@ -557,11 +557,11 @@ test("L3_context_prompt_initial_and_followup_format", () => {
 });
 
 /**
- * verifies:REQ-L3-SP-LAYOUT-001
- * verifies:REQ-L3-SP-LAYOUT-002
- * verifies:REQ-L3-SP-SETTINGS-VIEW-001
+ * verifies:REQ-L2-SP-LAYOUT-001
+ * verifies:REQ-L2-SP-LAYOUT-002
+ * verifies:REQ-L2-SP-SETTINGS-VIEW-001
  */
-test("L3_sidepanel_layout_and_settings_view", () => {
+test("L2_sidepanel_layout_and_settings_view", () => {
   const elements = elementMap([
     "mainView",
     "settingsView",
@@ -597,11 +597,11 @@ test("L3_sidepanel_layout_and_settings_view", () => {
 });
 
 /**
- * verifies:REQ-L3-SP-LAYOUT-001
- * verifies:REQ-L3-SP-CONTEXT-VISIBILITY-001
- * verifies:REQ-L3-SP-AI-PREFERENCE-PERSISTENCE-001
+ * verifies:REQ-L2-SP-LAYOUT-001
+ * verifies:REQ-L2-SP-CONTEXT-VISIBILITY-001
+ * verifies:REQ-L2-SP-AI-PREFERENCE-PERSISTENCE-001
  */
-test("L3_context_visibility_and_ai_preferences_persist", async () => {
+test("L2_context_visibility_and_ai_preferences_persist", async () => {
   const stored = {};
   const elements = elementMap([
     "mainView",
@@ -649,10 +649,10 @@ test("L3_context_visibility_and_ai_preferences_persist", async () => {
 });
 
 /**
- * verifies:REQ-L3-SP-LAYOUT-001
- * verifies:REQ-L3-SP-AI-URL-PERSISTENCE-001
+ * verifies:REQ-L2-SP-LAYOUT-001
+ * verifies:REQ-L2-SP-AI-URL-PERSISTENCE-001
  */
-test("L3_preferred_ai_url_is_validated_and_persisted", async () => {
+test("L2_preferred_ai_url_is_validated_and_persisted", async () => {
   const stored = {};
   const elements = elementMap([
     "mainView",
@@ -706,9 +706,9 @@ test("L3_preferred_ai_url_is_validated_and_persisted", async () => {
 });
 
 /**
- * verifies:REQ-L3-SP-LOOKBACK-PERSISTENCE-001
+ * verifies:REQ-L2-SP-LOOKBACK-PERSISTENCE-001
  */
-test("L3_lookback_setting_is_saved_and_refreshes_context", () => {
+test("L2_lookback_setting_is_saved_and_refreshes_context", () => {
   const elements = elementMap([
     "bind-yt-btn",
     "yt-status-text",
@@ -740,10 +740,10 @@ test("L3_lookback_setting_is_saved_and_refreshes_context", () => {
 });
 
 /**
- * verifies:REQ-L3-SP-VOICE-INPUT-001
- * verifies:REQ-L3-SP-VOICE-INPUT-002
+ * verifies:REQ-L2-SP-VOICE-INPUT-001
+ * verifies:REQ-L2-SP-VOICE-INPUT-002
  */
-test("L3_voice_input_appends_to_both_prompt_targets", () => {
+test("L2_voice_input_appends_to_both_prompt_targets", () => {
   const sandbox = runSource("sidepanel/sidepanel-voice.js", {
     window: { SpeechRecognition: function SpeechRecognition() {} },
   });
@@ -759,10 +759,10 @@ test("L3_voice_input_appends_to_both_prompt_targets", () => {
 });
 
 /**
- * verifies:REQ-L3-SP-VOICE-INPUT-001
- * verifies:REQ-L3-SP-VOICE-INPUT-002
+ * verifies:REQ-L2-SP-VOICE-INPUT-001
+ * verifies:REQ-L2-SP-VOICE-INPUT-002
  */
-test("L3_voice_input_starts_stops_and_appends_final_transcripts", () => {
+test("L2_voice_input_starts_stops_and_appends_final_transcripts", () => {
   const recognitions = [];
   class FakeSpeechRecognition {
     start() {
@@ -843,9 +843,9 @@ test("L3_voice_input_starts_stops_and_appends_final_transcripts", () => {
 });
 
 /**
- * verifies:REQ-L3-SP-VOICE-INPUT-003
+ * verifies:REQ-L2-SP-VOICE-INPUT-003
  */
-test("L3_voice_input_reports_unsupported_and_recognition_errors", () => {
+test("L2_voice_input_reports_unsupported_and_recognition_errors", () => {
   const sandbox = runSource("sidepanel/sidepanel-voice.js", {
     window: {},
     navigator: { language: "en-US" },
@@ -868,9 +868,9 @@ test("L3_voice_input_reports_unsupported_and_recognition_errors", () => {
 });
 
 /**
- * verifies:REQ-L3-SP-QUESTION-VALIDATION-001
+ * verifies:REQ-L2-SP-QUESTION-VALIDATION-001
  */
-test("L3_empty_question_is_rejected_and_focused", async () => {
+test("L2_empty_question_is_rejected_and_focused", async () => {
   const coreElementIds = [];
   const submission = createChatSubmitSandbox({ question: "   " });
   runSource("sidepanel/sidepanel-core.js", {
@@ -895,9 +895,9 @@ test("L3_empty_question_is_rejected_and_focused", async () => {
 });
 
 /**
- * verifies:REQ-L3-SP-YOUTUBE-TAB-BINDING-001
+ * verifies:REQ-L2-SP-YOUTUBE-TAB-BINDING-001
  */
-test("L3_sidepanel_binds_active_youtube_tab", async () => {
+test("L2_sidepanel_binds_active_youtube_tab", async () => {
   const stored = [];
   const sentMessages = [];
   const indicatorUpdates = [];
@@ -964,10 +964,10 @@ test("L3_sidepanel_binds_active_youtube_tab", async () => {
 });
 
 /**
- * verifies:REQ-L3-SP-PAUSE-SUBMISSION-001
- * verifies:REQ-L3-SP-CONTEXT-PROMPT-001
+ * verifies:REQ-L2-SP-PAUSE-SUBMISSION-001
+ * verifies:REQ-L2-SP-CONTEXT-PROMPT-001
  */
-test("L3_question_submission_pauses_video_and_dispatches_ai_prompt", async () => {
+test("L2_question_submission_pauses_video_and_dispatches_ai_prompt", async () => {
   const submission = createChatSubmitSandbox({
     question: "  Explain gravity  ",
   });
@@ -989,7 +989,10 @@ test("L3_question_submission_pauses_video_and_dispatches_ai_prompt", async () =>
   assert.equal(submission.storage.aiContextVideoId, "video-1");
 });
 
-test("L3_question_submission_treats_closed_youtube_tab_as_unbound", async () => {
+/**
+ * verifies:REQ-L2-SP-YOUTUBE-TAB-BINDING-001
+ */
+test("L2_question_submission_treats_closed_youtube_tab_as_unbound", async () => {
   const submission = createChatSubmitSandbox({
     question: "Explain gravity",
   });
@@ -1009,11 +1012,11 @@ test("L3_question_submission_treats_closed_youtube_tab_as_unbound", async () => 
 });
 
 /**
- * verifies:REQ-L3-AI-SOURCE-CONFIG-004
- * verifies:REQ-L3-SP-CONTEXT-PROMPT-001
- * verifies:REQ-L3-SP-PAUSE-SUBMISSION-001
+ * verifies:REQ-L2-AI-SOURCE-CONFIG-004
+ * verifies:REQ-L2-SP-CONTEXT-PROMPT-001
+ * verifies:REQ-L2-SP-PAUSE-SUBMISSION-001
  */
-test("L3_tab_question_opens_configured_ai_url_when_no_ai_tab_is_bound", async () => {
+test("L2_tab_question_opens_configured_ai_url_when_no_ai_tab_is_bound", async () => {
   const submission = createChatSubmitSandbox({
     question: "Explain gravity",
   });
@@ -1040,7 +1043,12 @@ test("L3_tab_question_opens_configured_ai_url_when_no_ai_tab_is_bound", async ()
   assert.match(submission.sentMessages[0].prompt, /I am watching YT Video/);
 });
 
-test("L3_tab_question_rebinds_when_the_previously_bound_ai_tab_is_closed", async () => {
+/**
+ * verifies:REQ-L2-AI-SOURCE-CONFIG-004
+ * verifies:REQ-L2-SP-CONTEXT-PROMPT-001
+ * verifies:REQ-L2-SP-PAUSE-SUBMISSION-001
+ */
+test("L2_tab_question_rebinds_when_the_previously_bound_ai_tab_is_closed", async () => {
   const submission = createChatSubmitSandbox({
     question: "Explain gravity",
   });
@@ -1074,10 +1082,10 @@ test("L3_tab_question_rebinds_when_the_previously_bound_ai_tab_is_closed", async
 });
 
 /**
- * verifies:REQ-L3-SP-FOLLOW-UP-SUBMISSION-001
- * verifies:REQ-L3-SP-CONTEXT-PROMPT-002
+ * verifies:REQ-L2-SP-FOLLOW-UP-SUBMISSION-001
+ * verifies:REQ-L2-SP-CONTEXT-PROMPT-002
  */
-test("L3_followup_submission_routes_the_followup_prompt", async () => {
+test("L2_followup_submission_routes_the_followup_prompt", async () => {
   const submission = createChatSubmitSandbox({
     followup: "  Give an example  ",
     storedValues: {
@@ -1106,14 +1114,14 @@ test("L3_followup_submission_routes_the_followup_prompt", async () => {
 });
 
 /**
- * verifies:REQ-L3-SP-ENTER-SUBMISSION-001
- * verifies:REQ-L3-SP-ENTER-SUBMISSION-002
- * verifies:REQ-L3-SP-CONTEXT-PROMPT-001
- * verifies:REQ-L3-SP-CONTEXT-PROMPT-002
- * verifies:REQ-L3-SP-PAUSE-SUBMISSION-001
- * verifies:REQ-L3-SP-FOLLOW-UP-SUBMISSION-001
+ * verifies:REQ-L2-SP-ENTER-SUBMISSION-001
+ * verifies:REQ-L2-SP-ENTER-SUBMISSION-002
+ * verifies:REQ-L2-SP-CONTEXT-PROMPT-001
+ * verifies:REQ-L2-SP-CONTEXT-PROMPT-002
+ * verifies:REQ-L2-SP-PAUSE-SUBMISSION-001
+ * verifies:REQ-L2-SP-FOLLOW-UP-SUBMISSION-001
  */
-test("L3_enter_and_shift_enter_have_distinct_submission_behavior", async () => {
+test("L2_enter_and_shift_enter_have_distinct_submission_behavior", async () => {
   const submission = createChatSubmitSandbox({
     question: "Explain gravity",
     followup: "Give an example",
@@ -1143,10 +1151,10 @@ test("L3_enter_and_shift_enter_have_distinct_submission_behavior", async () => {
 });
 
 /**
- * verifies:REQ-L3-SP-QUICK-PROMPT-001
- * verifies:REQ-L3-SP-CONTEXT-PROMPT-001
+ * verifies:REQ-L2-SP-QUICK-PROMPT-001
+ * verifies:REQ-L2-SP-CONTEXT-PROMPT-001
  */
-test("L3_quick_prompt_populates_question_and_submits", async () => {
+test("L2_quick_prompt_populates_question_and_submits", async () => {
   const quickPrompt = new FakeElement();
   quickPrompt.dataset.prompt = "Summarize this";
   const submission = createChatSubmitSandbox({
@@ -1170,9 +1178,9 @@ test("L3_quick_prompt_populates_question_and_submits", async () => {
 });
 
 /**
- * verifies:REQ-L3-SP-QUESTION-CLEAR-001
+ * verifies:REQ-L2-SP-QUESTION-CLEAR-001
  */
-test("L3_return_to_youtube_clears_question_and_resumes_video", async () => {
+test("L2_return_to_youtube_clears_question_and_resumes_video", async () => {
   const sent = [];
   const submission = createChatSubmitSandbox({ question: "old question" });
   submission.sandbox.sendMessageWithAutoInject = async (tabId, message) => {
@@ -1191,12 +1199,12 @@ test("L3_return_to_youtube_clears_question_and_resumes_video", async () => {
 });
 
 /**
- * verifies:REQ-L3-SP-CHAT-RENDERING-001
- * verifies:REQ-L3-SP-CHAT-RENDERING-002
- * verifies:REQ-L3-SP-CHAT-RENDERING-003
- * verifies:REQ-L3-AI-SOURCE-STATUS-001
+ * verifies:REQ-L2-SP-CHAT-RENDERING-001
+ * verifies:REQ-L2-SP-CHAT-RENDERING-002
+ * verifies:REQ-L2-SP-CHAT-RENDERING-003
+ * verifies:REQ-L2-AI-SOURCE-STATUS-001
  */
-test("L3_chat_rendering_and_context_clear", () => {
+test("L2_chat_rendering_and_context_clear", () => {
   const chatThread = new FakeElement();
   const followupSection = new FakeElement();
   const aiBubble = new FakeElement();
@@ -1280,10 +1288,10 @@ test("L3_chat_rendering_and_context_clear", () => {
 });
 
 /**
- * verifies:REQ-L3-SP-CATALOG-INITIALIZATION-001
- * verifies:REQ-L3-SP-CATALOG-DELTA-MERGE-002
+ * verifies:REQ-L2-SP-CATALOG-INITIALIZATION-001
+ * verifies:REQ-L2-SP-CATALOG-DELTA-MERGE-002
  */
-test("L3_catalog_normalization_merge_and_delta_updates", () => {
+test("L2_catalog_normalization_merge_and_delta_updates", () => {
   const sandbox = runSource("sidepanel/sidepanel-recommendations.js");
   const bundled = sandbox.normalizeRecommendationCatalog({
     recommendations: [
@@ -1338,11 +1346,11 @@ test("L3_catalog_normalization_merge_and_delta_updates", () => {
 });
 
 /**
- * verifies:REQ-L3-SP-CATALOG-INITIALIZATION-001
- * verifies:REQ-L3-SP-CATALOG-INITIALIZATION-002
- * verifies:REQ-L3-SP-CATALOG-DELTA-MERGE-001
+ * verifies:REQ-L2-SP-CATALOG-INITIALIZATION-001
+ * verifies:REQ-L2-SP-CATALOG-INITIALIZATION-002
+ * verifies:REQ-L2-SP-CATALOG-DELTA-MERGE-001
  */
-test("L3_catalog_initialization_requests_and_merges_server_catalog", async () => {
+test("L2_catalog_initialization_requests_and_merges_server_catalog", async () => {
   const stored = {
     serverRecommendationCatalog: {
       playlists: [],
@@ -1432,10 +1440,10 @@ test("L3_catalog_initialization_requests_and_merges_server_catalog", async () =>
 });
 
 /**
- * verifies:REQ-L3-SP-CATALOG-INITIALIZATION-001
- * verifies:REQ-L3-SP-CATALOG-DELTA-MERGE-002
+ * verifies:REQ-L2-SP-CATALOG-INITIALIZATION-001
+ * verifies:REQ-L2-SP-CATALOG-DELTA-MERGE-002
  */
-test("L3_catalog_loading_merges_bundled_catalog_and_applies_server_delta", async () => {
+test("L2_catalog_loading_merges_bundled_catalog_and_applies_server_delta", async () => {
   const stored = {
     serverRecommendationCatalog: {
       playlists: [],
@@ -1520,9 +1528,9 @@ test("L3_catalog_loading_merges_bundled_catalog_and_applies_server_delta", async
 });
 
 /**
- * verifies:REQ-L3-SP-CATALOG-INITIALIZATION-001
+ * verifies:REQ-L2-SP-CATALOG-INITIALIZATION-001
  */
-test("L3_catalog_initialization_uses_cached_server_catalog_when_offline", async () => {
+test("L2_catalog_initialization_uses_cached_server_catalog_when_offline", async () => {
   const stored = {
     serverRecommendationCatalog: {
       playlists: [],
@@ -1576,10 +1584,10 @@ test("L3_catalog_initialization_uses_cached_server_catalog_when_offline", async 
 });
 
 /**
- * verifies:REQ-L3-SP-CATALOG-HIERARCHY-001
- * verifies:REQ-L3-SP-CATALOG-SEARCH-001
+ * verifies:REQ-L2-SP-CATALOG-HIERARCHY-001
+ * verifies:REQ-L2-SP-CATALOG-SEARCH-001
  */
-test("L3_catalog_hierarchy_and_search_filter_rendered_videos", () => {
+test("L2_catalog_hierarchy_and_search_filter_rendered_videos", () => {
   const elements = {
     playlistBreadcrumb: new FakeElement(),
     playlistBackButton: new FakeElement(),
@@ -1641,9 +1649,9 @@ test("L3_catalog_hierarchy_and_search_filter_rendered_videos", () => {
 });
 
 /**
- * verifies:REQ-L3-SP-RECOMMENDED-VIDEO-OPEN-001
+ * verifies:REQ-L2-SP-RECOMMENDED-VIDEO-OPEN-001
  */
-test("L3_recommended_video_opens_and_binds_as_source", async () => {
+test("L2_recommended_video_opens_and_binds_as_source", async () => {
   const createdTabs = [];
   const sentMessages = [];
   const stored = [];
@@ -1743,12 +1751,12 @@ test("L3_recommended_video_opens_and_binds_as_source", async () => {
 });
 
 /**
- * verifies:REQ-L3-AI-SOURCE-CONFIG-001
- * verifies:REQ-L3-AI-SOURCE-STATUS-001
- * verifies:REQ-L3-AI-SOURCE-STATUS-002
- * verifies:REQ-L3-AI-SOURCE-STATUS-003
+ * verifies:REQ-L2-AI-SOURCE-CONFIG-001
+ * verifies:REQ-L2-AI-SOURCE-STATUS-001
+ * verifies:REQ-L2-AI-SOURCE-STATUS-002
+ * verifies:REQ-L2-AI-SOURCE-STATUS-003
  */
-test("L3_ai_provider_settings_and_source_status", async () => {
+test("L2_ai_provider_settings_and_source_status", async () => {
   const elements = {
     apiProviderSelect: { value: "google" },
     apiKeyLabel: new FakeElement(),
@@ -1800,11 +1808,11 @@ test("L3_ai_provider_settings_and_source_status", async () => {
 });
 
 /**
- * verifies:REQ-L3-AI-SOURCE-STATUS-001
- * verifies:REQ-L3-AI-SOURCE-STATUS-002
- * verifies:REQ-L3-AI-SOURCE-STATUS-003
+ * verifies:REQ-L2-AI-SOURCE-STATUS-001
+ * verifies:REQ-L2-AI-SOURCE-STATUS-002
+ * verifies:REQ-L2-AI-SOURCE-STATUS-003
  */
-test("L3_ai_source_status_exposes_disconnected_and_connected_tab_states", async () => {
+test("L2_ai_source_status_exposes_disconnected_and_connected_tab_states", async () => {
   const boundAiLabel = new FakeElement();
   const aiStatusText = new FakeElement();
   const sandbox = runSource("sidepanel/sidepanel-ai-source.js", {
@@ -1830,9 +1838,9 @@ test("L3_ai_source_status_exposes_disconnected_and_connected_tab_states", async 
 });
 
 /**
- * verifies:REQ-L3-AI-SOURCE-CONFIG-002
+ * verifies:REQ-L2-AI-SOURCE-CONFIG-002
  */
-test("L3_api_key_and_model_settings_are_saved", async () => {
+test("L2_api_key_and_model_settings_are_saved", async () => {
   const stored = {};
   const sandbox = {
     apiProviderSelect: { value: "openai" },
@@ -1867,10 +1875,10 @@ test("L3_api_key_and_model_settings_are_saved", async () => {
 });
 
 /**
- * verifies:REQ-L3-AI-SOURCE-CONFIG-001
- * verifies:REQ-L3-AI-SOURCE-CONFIG-002
+ * verifies:REQ-L2-AI-SOURCE-CONFIG-001
+ * verifies:REQ-L2-AI-SOURCE-CONFIG-002
  */
-test("L3_ai_provider_selection_and_mode_are_persisted", async () => {
+test("L2_ai_provider_selection_and_mode_are_persisted", async () => {
   const stored = { apiKeys: { google: "key" }, apiModels: { google: "model" } };
   const apiProviderSelect = new FakeElement();
   apiProviderSelect.value = "google";
@@ -1947,10 +1955,10 @@ test("L3_ai_provider_selection_and_mode_are_persisted", async () => {
 });
 
 /**
- * verifies:REQ-L3-AI-SOURCE-CONFIG-003
- * verifies:REQ-L3-AI-SOURCE-CONFIG-004
+ * verifies:REQ-L2-AI-SOURCE-CONFIG-003
+ * verifies:REQ-L2-AI-SOURCE-CONFIG-004
  */
-test("L3_supported_ai_tab_is_connected_and_configured_url_opens_as_fallback", async () => {
+test("L2_supported_ai_tab_is_connected_and_configured_url_opens_as_fallback", async () => {
   const stored = {};
   const statusEl = new FakeElement();
   const boundAiLabel = new FakeElement();
@@ -2029,10 +2037,10 @@ test("L3_supported_ai_tab_is_connected_and_configured_url_opens_as_fallback", as
 });
 
 /**
- * verifies:REQ-L3-AI-BROWSER-INJECTION-001
- * verifies:REQ-L3-AI-BROWSER-INJECTION-002
+ * verifies:REQ-L2-AI-BROWSER-INJECTION-001
+ * verifies:REQ-L2-AI-BROWSER-INJECTION-002
  */
-test("L3_browser_prompt_injection_pastes_without_submitting", () => {
+test("L2_browser_prompt_injection_pastes_without_submitting", () => {
   const editor = new FakeElement();
   editor.tagName = "TEXTAREA";
   const messages = [];
@@ -2069,10 +2077,10 @@ test("L3_browser_prompt_injection_pastes_without_submitting", () => {
 });
 
 /**
- * verifies:REQ-L3-BG-RUNTIME-DISPATCH-001
- * verifies:REQ-L3-BG-RUNTIME-DISPATCH-002
+ * verifies:REQ-L2-BG-RUNTIME-DISPATCH-001
+ * verifies:REQ-L2-BG-RUNTIME-DISPATCH-002
  */
-test("L3_background_dispatches_api_ollama_and_tab_requests", () => {
+test("L2_background_dispatches_api_ollama_and_tab_requests", () => {
   const calls = [];
   const tabLookups = [];
   const sandbox = {
@@ -2124,11 +2132,11 @@ test("L3_background_dispatches_api_ollama_and_tab_requests", () => {
 });
 
 /**
- * verifies:REQ-L3-BG-TAB-CONTROL-001
- * verifies:REQ-L3-BG-TAB-CONTROL-002
- * verifies:REQ-L3-AI-BROWSER-INJECTION-001
+ * verifies:REQ-L2-BG-TAB-CONTROL-001
+ * verifies:REQ-L2-BG-TAB-CONTROL-002
+ * verifies:REQ-L2-AI-BROWSER-INJECTION-001
  */
-test("L3_background_activates_bound_tab_and_returns_to_youtube", async () => {
+test("L2_background_activates_bound_tab_and_returns_to_youtube", async () => {
   const calls = [];
   const scheduled = [];
   const sandbox = {
@@ -2173,9 +2181,9 @@ test("L3_background_activates_bound_tab_and_returns_to_youtube", async () => {
 });
 
 /**
- * verifies:REQ-L3-SP-DIAGNOSTICS-001
+ * verifies:REQ-L2-SP-DIAGNOSTICS-001
  */
-test("L3_diagnostics_send_non_sensitive_event_to_backend", async () => {
+test("L2_diagnostics_send_non_sensitive_event_to_backend", async () => {
   const requests = [];
   const sandbox = runSource("shared/utils.js", {
     fetch: async (...args) => {

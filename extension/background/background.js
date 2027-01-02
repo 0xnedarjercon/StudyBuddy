@@ -1,8 +1,8 @@
-// implements:REQ-L3-AI-BROWSER-INJECTION-001
-// implements:REQ-L3-BG-RUNTIME-DISPATCH-001
-// implements:REQ-L3-BG-RUNTIME-DISPATCH-002
-// implements:REQ-L3-BG-TAB-CONTROL-001
-// implements:REQ-L3-BG-TAB-CONTROL-002
+// implements:REQ-L2-AI-BROWSER-INJECTION-001
+// implements:REQ-L2-BG-RUNTIME-DISPATCH-001
+// implements:REQ-L2-BG-RUNTIME-DISPATCH-002
+// implements:REQ-L2-BG-TAB-CONTROL-001
+// implements:REQ-L2-BG-TAB-CONTROL-002
 importScripts(
   "../shared/ollama-service.js",
   "../shared/api-service.js",
@@ -18,9 +18,9 @@ chrome.sidePanel
 
 /**
  *
- * implements:REQ-L3-AI-BROWSER-INJECTION-001
- * implements:REQ-L3-BG-RUNTIME-DISPATCH-002
- * implements:REQ-L3-BG-TAB-CONTROL-001
+ * implements:REQ-L2-AI-BROWSER-INJECTION-001
+ * implements:REQ-L2-BG-RUNTIME-DISPATCH-002
+ * implements:REQ-L2-BG-TAB-CONTROL-001
  */
 function sendToBoundBrowserTab(promptText) {
   chrome.storage.local.get(["aiTabId"], ({ aiTabId }) => {
@@ -50,7 +50,7 @@ function sendToBoundBrowserTab(promptText) {
  *
  * Switches focus back to the stored YouTube tab if available.
  *
- * implements:REQ-L3-BG-TAB-CONTROL-002
+ * implements:REQ-L2-BG-TAB-CONTROL-002
  *
  * @returns {Promise<void>}
  */
@@ -65,8 +65,8 @@ async function switchBackToYouTubeTab() {
  *
  * Routes an incoming prompt to the configured AI backend (Ollama, external API, or bound browser tab).
  *
- * implements:REQ-L3-BG-RUNTIME-DISPATCH-001
- * implements:REQ-L3-BG-RUNTIME-DISPATCH-002
+ * implements:REQ-L2-BG-RUNTIME-DISPATCH-001
+ * implements:REQ-L2-BG-RUNTIME-DISPATCH-002
  *
  * @param {Object} msg - Incoming extension runtime message payload.
  */
@@ -95,9 +95,9 @@ function dispatchAiPrompt(msg) {
 /**
  *
  * Handles incoming runtime messages for logging, AI prompt routing, and tab switching.
- * implements: REQ-L3-BG-RUNTIME-DISPATCH-001
- * implements: REQ-L3-BG-RUNTIME-DISPATCH-002
- * implements: REQ-L3-BG-TAB-CONTROL-002
+ * implements: REQ-L2-BG-RUNTIME-DISPATCH-001
+ * implements: REQ-L2-BG-RUNTIME-DISPATCH-002
+ * implements: REQ-L2-BG-TAB-CONTROL-002
  * @param {Object} msg - Incoming extension runtime message.
  */
 function handleRuntimeMessage(msg) {

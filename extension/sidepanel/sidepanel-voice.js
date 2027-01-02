@@ -1,13 +1,13 @@
-// implements:REQ-L3-SP-VOICE-INPUT-001
-// implements:REQ-L3-SP-VOICE-INPUT-002
-// implements:REQ-L3-SP-VOICE-INPUT-003
+// implements:REQ-L2-SP-VOICE-INPUT-001
+// implements:REQ-L2-SP-VOICE-INPUT-002
+// implements:REQ-L2-SP-VOICE-INPUT-003
 /**
  * Returns the browser's supported speech recognition constructor.
  *
  * IMPL-extension/sidepanel/sidepanel-voice.js/getSpeechRecognitionConstructor
- * implements:REQ-L3-SP-VOICE-INPUT-001
- * implements:REQ-L3-SP-VOICE-INPUT-002
- * implements:REQ-L3-SP-VOICE-INPUT-003
+ * implements:REQ-L2-SP-VOICE-INPUT-001
+ * implements:REQ-L2-SP-VOICE-INPUT-002
+ * implements:REQ-L2-SP-VOICE-INPUT-003
  *
  * Args:
  *   None.
@@ -24,8 +24,8 @@ function getSpeechRecognitionConstructor() {
  * Updates the selected voice button's recording state and accessible label.
  *
  * IMPL-extension/sidepanel/sidepanel-voice.js/setVoiceInputRecording
- * implements:REQ-L3-SP-VOICE-INPUT-001
- * implements:REQ-L3-SP-VOICE-INPUT-002
+ * implements:REQ-L2-SP-VOICE-INPUT-001
+ * implements:REQ-L2-SP-VOICE-INPUT-002
  *
  * Args:
  *   recording (boolean): Whether recognition is active.
@@ -48,8 +48,8 @@ function setVoiceInputRecording(recording, controls) {
  * Appends recognized speech to the selected prompt without replacing its text.
  *
  * IMPL-extension/sidepanel/sidepanel-voice.js/appendVoiceTranscript
- * implements:REQ-L3-SP-VOICE-INPUT-001
- * implements:REQ-L3-SP-VOICE-INPUT-002
+ * implements:REQ-L2-SP-VOICE-INPUT-001
+ * implements:REQ-L2-SP-VOICE-INPUT-002
  *
  * Args:
  *   transcript (string): Final recognized speech.
@@ -69,7 +69,7 @@ function appendVoiceTranscript(transcript, input) {
  * Maps the browser's speech recognition error code to user-facing text.
  *
  * IMPL-extension/sidepanel/sidepanel-voice.js/speechRecognitionErrorMessage
- * implements:REQ-L3-SP-VOICE-INPUT-003
+ * implements:REQ-L2-SP-VOICE-INPUT-003
  *
  * Args:
  *   errorCode (string): Browser speech recognition error code.
@@ -94,9 +94,9 @@ function speechRecognitionErrorMessage(errorCode) {
  * Starts speech recognition and appends its final transcript to the selected prompt.
  *
  * IMPL-extension/sidepanel/sidepanel-voice.js/startVoiceInput
- * implements:REQ-L3-SP-VOICE-INPUT-001
- * implements:REQ-L3-SP-VOICE-INPUT-002
- * implements:REQ-L3-SP-VOICE-INPUT-003
+ * implements:REQ-L2-SP-VOICE-INPUT-001
+ * implements:REQ-L2-SP-VOICE-INPUT-002
+ * implements:REQ-L2-SP-VOICE-INPUT-003
  *
  * Args:
  *   controls (object): Input, button, label, status, and prompt name.
@@ -126,10 +126,10 @@ function startVoiceInput(controls) {
   setVoiceInputRecording(true, controls);
   controls.status.textContent = "Starting voice input...";
 
-  recognition.onstart = /** implements:REQ-L3-SP-VOICE-INPUT-002 */ () => {
+  recognition.onstart = /** implements:REQ-L2-SP-VOICE-INPUT-002 */ () => {
     controls.status.textContent = "Listening...";
   };
-  recognition.onresult = /** implements:REQ-L3-SP-VOICE-INPUT-002 */ (event) => {
+  recognition.onresult = /** implements:REQ-L2-SP-VOICE-INPUT-002 */ (event) => {
     let interimTranscript = "";
     for (let index = event.resultIndex; index < event.results.length; index++) {
       const result = event.results[index];
@@ -144,10 +144,10 @@ function startVoiceInput(controls) {
       ? `Listening: ${interimTranscript}`
       : "Listening...";
   };
-  recognition.onerror = /** implements:REQ-L3-SP-VOICE-INPUT-002 */ (event) => {
+  recognition.onerror = /** implements:REQ-L2-SP-VOICE-INPUT-002 */ (event) => {
     recognitionError = speechRecognitionErrorMessage(event.error);
   };
-  recognition.onend = /** implements:REQ-L3-SP-VOICE-INPUT-002 */ () => {
+  recognition.onend = /** implements:REQ-L2-SP-VOICE-INPUT-002 */ () => {
     if (activeSpeechRecognition !== recognition) return;
     activeSpeechRecognition = null;
     activeVoiceInputControls = null;
@@ -179,7 +179,7 @@ function startVoiceInput(controls) {
  * Stops the active speech recognition session.
  *
  * IMPL-extension/sidepanel/sidepanel-voice.js/stopVoiceInput
- * implements:REQ-L3-SP-VOICE-INPUT-001
+ * implements:REQ-L2-SP-VOICE-INPUT-001
  *
  * Args:
  *   None.
@@ -207,8 +207,8 @@ function stopVoiceInput() {
  * Starts or stops speech recognition for the button that was pressed.
  *
  * IMPL-extension/sidepanel/sidepanel-voice.js/handleVoiceInputClick
- * implements:REQ-L3-SP-VOICE-INPUT-001
- * implements:REQ-L3-SP-VOICE-INPUT-002
+ * implements:REQ-L2-SP-VOICE-INPUT-001
+ * implements:REQ-L2-SP-VOICE-INPUT-002
  *
  * Args:
  *   event (MouseEvent): Click event from either voice input button.

@@ -1,5 +1,5 @@
-// implements:REQ-L3-AI-SOURCE-CONFIG-001
-// implements:REQ-L3-AI-SOURCE-STATUS-001
+// implements:REQ-L2-AI-SOURCE-CONFIG-001
+// implements:REQ-L2-AI-SOURCE-STATUS-001
 const API_PROVIDERS = {
   openai: {
     name: "OpenAI",
@@ -29,7 +29,7 @@ const API_PROVIDERS = {
 
 /**
  *
- * implements:REQ-L3-AI-SOURCE-CONFIG-001
+ * implements:REQ-L2-AI-SOURCE-CONFIG-001
  */
 function getApiProviderSettings(provider = apiProviderSelect.value) {
   return API_PROVIDERS[provider] || API_PROVIDERS.openai;
@@ -37,7 +37,7 @@ function getApiProviderSettings(provider = apiProviderSelect.value) {
 
 /**
  *
- * implements:REQ-L3-AI-SOURCE-CONFIG-001
+ * implements:REQ-L2-AI-SOURCE-CONFIG-001
  */
 function updateApiProviderUI(keys = {}, models = {}) {
   const provider = apiProviderSelect.value;
@@ -51,9 +51,9 @@ function updateApiProviderUI(keys = {}, models = {}) {
 }
 
 /**
- * implements:REQ-L3-AI-SOURCE-STATUS-001
- * implements:REQ-L3-AI-SOURCE-STATUS-002
- * implements:REQ-L3-AI-SOURCE-STATUS-003
+ * implements:REQ-L2-AI-SOURCE-STATUS-001
+ * implements:REQ-L2-AI-SOURCE-STATUS-002
+ * implements:REQ-L2-AI-SOURCE-STATUS-003
  */
 function getAiSourceIdentity() {
   if (aiModeSelect.value === "tab") {
@@ -66,9 +66,9 @@ function getAiSourceIdentity() {
 }
 
 /**
- * implements:REQ-L3-AI-SOURCE-STATUS-001
- * implements:REQ-L3-AI-SOURCE-STATUS-002
- * implements:REQ-L3-AI-SOURCE-STATUS-003
+ * implements:REQ-L2-AI-SOURCE-STATUS-001
+ * implements:REQ-L2-AI-SOURCE-STATUS-002
+ * implements:REQ-L2-AI-SOURCE-STATUS-003
  */
 function setAiIndicator(state, message) {
   boundAiLabel.classList.remove("badge-red", "badge-yellow", "badge-green");
@@ -77,9 +77,9 @@ function setAiIndicator(state, message) {
 }
 
 /**
- * implements:REQ-L3-AI-SOURCE-STATUS-001
- * implements:REQ-L3-AI-SOURCE-STATUS-002
- * implements:REQ-L3-AI-SOURCE-STATUS-003
+ * implements:REQ-L2-AI-SOURCE-STATUS-001
+ * implements:REQ-L2-AI-SOURCE-STATUS-002
+ * implements:REQ-L2-AI-SOURCE-STATUS-003
  */
 async function refreshAiIndicator() {
   if (aiModeSelect.value === "tab") {

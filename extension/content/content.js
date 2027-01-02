@@ -1,8 +1,8 @@
-// implements:REQ-L3-YT-CAPTION-CAPTURE-001
-// implements:REQ-L3-YT-CAPTION-CAPTURE-002
-// implements:REQ-L3-YT-CAPTION-CONTROL-001
-// implements:REQ-L3-YT-CONTEXT-RETENTION-001
-// implements:REQ-L3-YT-CONTEXT-RETENTION-002
+// implements:REQ-L2-YT-CAPTION-CAPTURE-001
+// implements:REQ-L2-YT-CAPTION-CAPTURE-002
+// implements:REQ-L2-YT-CAPTION-CONTROL-001
+// implements:REQ-L2-YT-CONTEXT-RETENTION-001
+// implements:REQ-L2-YT-CONTEXT-RETENTION-002
 window._ytStudyCompanionState ??= {
   captionRetentionMs: 5 * 60 * 1000,
   captionHistory: [],
@@ -12,7 +12,7 @@ window._ytStudyCompanionState ??= {
 
 /**
  *
- * implements:REQ-L3-YT-CAPTION-CAPTURE-002
+ * implements:REQ-L2-YT-CAPTION-CAPTURE-002
  */
 function getCleanContext(lookbackSeconds) {
   const video = document.querySelector("video");
@@ -59,7 +59,7 @@ function getCleanContext(lookbackSeconds) {
 
 /**
  *
- * implements:REQ-L3-YT-CONTEXT-RETENTION-001
+ * implements:REQ-L2-YT-CONTEXT-RETENTION-001
  */
 function pruneCaptionHistory() {
   const state = window._ytStudyCompanionState;
@@ -71,9 +71,9 @@ function pruneCaptionHistory() {
 
 /**
  *
- * implements:REQ-L3-YT-CAPTION-CAPTURE-002
- * implements:REQ-L3-YT-CAPTION-CAPTURE-001
- * implements:REQ-L3-YT-CONTEXT-RETENTION-002
+ * implements:REQ-L2-YT-CAPTION-CAPTURE-002
+ * implements:REQ-L2-YT-CAPTION-CAPTURE-001
+ * implements:REQ-L2-YT-CONTEXT-RETENTION-002
  */
 function getVideoId() {
   return new URLSearchParams(window.location.search).get("v");
@@ -81,8 +81,8 @@ function getVideoId() {
 
 /**
  *
- * implements:REQ-L3-YT-CONTEXT-RETENTION-002
- * implements:REQ-L3-YT-CAPTION-CAPTURE-001
+ * implements:REQ-L2-YT-CONTEXT-RETENTION-002
+ * implements:REQ-L2-YT-CAPTION-CAPTURE-001
  */
 function resetIfVideoChanged() {
   const state = window._ytStudyCompanionState;
@@ -103,8 +103,8 @@ function resetIfVideoChanged() {
  *
  * Pauses the active YouTube video and returns the recent transcript context.
  *
- * implements:REQ-L3-YT-CAPTION-CAPTURE-002
- * implements:REQ-L3-YT-CAPTION-CONTROL-001
+ * implements:REQ-L2-YT-CAPTION-CAPTURE-002
+ * implements:REQ-L2-YT-CAPTION-CONTROL-001
  */
 function handlePauseAndGetContext(lookbackSeconds, sendResponse) {
   const video = document.querySelector("video");
@@ -119,7 +119,7 @@ function handlePauseAndGetContext(lookbackSeconds, sendResponse) {
  *
  * Resumes playback on the active YouTube video element.
  *
- * implements:REQ-L3-YT-CAPTION-CONTROL-001
+ * implements:REQ-L2-YT-CAPTION-CONTROL-001
  */
 function handleResumeVideo(sendResponse) {
   const video = document.querySelector("video");

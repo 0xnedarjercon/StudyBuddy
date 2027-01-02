@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# implements:REQ-L3-DOC-BUILD-001
+# implements:REQ-L2-DOC-BUILD-001
 """Build the StudyBuddy Sphinx documentation."""
 
 import argparse
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def main():
 
     """IMPL-docs/scripts/build_docs.py/main
-    implements:REQ-L3-DOC-BUILD-001
+    implements:REQ-L2-DOC-BUILD-001
     """
 
     parser = argparse.ArgumentParser(

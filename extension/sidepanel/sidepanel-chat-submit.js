@@ -1,23 +1,25 @@
-// implements:REQ-L3-AI-SOURCE-CONFIG-004
-// implements:REQ-L3-SP-CONTEXT-PROMPT-001
-// implements:REQ-L3-SP-CONTEXT-PROMPT-002
-// implements:REQ-L3-SP-ENTER-SUBMISSION-001
-// implements:REQ-L3-SP-ENTER-SUBMISSION-002
-// implements:REQ-L3-SP-FOLLOW-UP-SUBMISSION-001
-// implements:REQ-L3-SP-PAUSE-SUBMISSION-001
-// implements:REQ-L3-SP-QUESTION-CLEAR-001
-// implements:REQ-L3-SP-QUESTION-VALIDATION-001
-// implements:REQ-L3-SP-QUICK-PROMPT-001
+// implements:REQ-L2-AI-SOURCE-CONFIG-004
+// implements:REQ-L2-SP-CONTEXT-PROMPT-001
+// implements:REQ-L2-SP-CONTEXT-PROMPT-002
+// implements:REQ-L2-SP-ENTER-SUBMISSION-001
+// implements:REQ-L2-SP-ENTER-SUBMISSION-002
+// implements:REQ-L2-SP-FOLLOW-UP-SUBMISSION-001
+// implements:REQ-L2-SP-PAUSE-SUBMISSION-001
+// implements:REQ-L2-SP-QUESTION-CLEAR-001
+// implements:REQ-L2-SP-QUESTION-VALIDATION-001
+// implements:REQ-L2-SP-YOUTUBE-TAB-BINDING-001
+// implements:REQ-L2-SP-QUICK-PROMPT-001
 /**
  * Builds the initial request for a question and routes it to the selected AI provider.
  *
  * IMPL-extension/sidepanel/sidepanel-chat-submit.js/askQuestion
- * implements:REQ-L3-SP-QUESTION-VALIDATION-001
- * implements:REQ-L3-SP-PAUSE-SUBMISSION-001
- * implements:REQ-L3-SP-ENTER-SUBMISSION-001
- * implements:REQ-L3-SP-QUICK-PROMPT-001
- * implements:REQ-L3-SP-CONTEXT-PROMPT-001
- * implements:REQ-L3-AI-SOURCE-CONFIG-004
+ * implements:REQ-L2-SP-QUESTION-VALIDATION-001
+ * implements:REQ-L2-SP-PAUSE-SUBMISSION-001
+ * implements:REQ-L2-SP-ENTER-SUBMISSION-001
+ * implements:REQ-L2-SP-QUICK-PROMPT-001
+ * implements:REQ-L2-SP-CONTEXT-PROMPT-001
+ * implements:REQ-L2-AI-SOURCE-CONFIG-004
+ * implements:REQ-L2-SP-YOUTUBE-TAB-BINDING-001
  *
  * Args:
  *   None.
@@ -197,9 +199,9 @@ document.getElementById("ask-btn").addEventListener("click", askQuestion);
  * Builds and routes a follow-up request, starting a new conversation if its context changed.
  *
  * IMPL-extension/sidepanel/sidepanel-chat-submit.js/sendFollowUp
- * implements:REQ-L3-SP-CONTEXT-PROMPT-002
- * implements:REQ-L3-SP-FOLLOW-UP-SUBMISSION-001
- * implements:REQ-L3-SP-ENTER-SUBMISSION-001
+ * implements:REQ-L2-SP-CONTEXT-PROMPT-002
+ * implements:REQ-L2-SP-FOLLOW-UP-SUBMISSION-001
+ * implements:REQ-L2-SP-ENTER-SUBMISSION-001
  *
  * Args:
  *   suggestedPrompt (string): Optional prompt supplied by a suggested action.
@@ -298,7 +300,7 @@ document.getElementById("followup-btn").addEventListener("click", sendFollowUp);
  *
  * Populates the main question input with a quick-prompt preset and submits it.
  *
- * implements:REQ-L3-SP-QUICK-PROMPT-001
+ * implements:REQ-L2-SP-QUICK-PROMPT-001
  *
  * @param {MouseEvent} event - Click event from a `.quick-prompt-btn` button.
  */
@@ -313,7 +315,7 @@ function handleQuickPromptClick(event) {
  * Submits the follow-up message when the user presses Enter inside the follow-up input.
  *
  * IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleFollowupKeydown
- * implements:REQ-L3-SP-ENTER-SUBMISSION-001
+ * implements:REQ-L2-SP-ENTER-SUBMISSION-001
  *
  * Args:
  *   event (KeyboardEvent): Keydown event from `followupInput`.
@@ -334,8 +336,8 @@ function handleFollowupKeydown(event) {
  * Submits the main question when Enter is pressed; Shift+Enter inserts a newline.
  *
  * IMPL-extension/sidepanel/sidepanel-chat-submit.js/handleQuestionKeydown
- * implements:REQ-L3-SP-ENTER-SUBMISSION-001
- * implements:REQ-L3-SP-ENTER-SUBMISSION-002
+ * implements:REQ-L2-SP-ENTER-SUBMISSION-001
+ * implements:REQ-L2-SP-ENTER-SUBMISSION-002
  *
  * Args:
  *   event (KeyboardEvent): Keydown event from `questionInput`.
@@ -365,7 +367,7 @@ questionInput.addEventListener("keydown", handleQuestionKeydown);
 
 /**
  *
- * implements:REQ-L3-SP-QUESTION-CLEAR-001
+ * implements:REQ-L2-SP-QUESTION-CLEAR-001
  */
 async function returnToYouTube() {
   const { ytTabId } = await chrome.storage.local.get(["ytTabId"]);

@@ -9,7 +9,7 @@ from docs.scripts import build_docs
 
 class DocumentationBuildTests(unittest.TestCase):
     def test_build_script_passes_builder_output_and_strict_options_to_sphinx(self):
-        """verifies:REQ-L3-DOC-BUILD-001"""
+        """verifies:REQ-L2-DOC-BUILD-001"""
         output = Path("test-doc-output")
         with (
             patch.object(

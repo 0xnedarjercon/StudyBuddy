@@ -87,9 +87,9 @@ function createContentScript() {
 }
 
 /**
- * verifies:REQ-L3-YT-CAPTION-CAPTURE-001
+ * verifies:REQ-L2-YT-CAPTION-CAPTURE-001
  */
-test("L3_caption_capture_records_new_caption_segments", () => {
+test("L2_caption_capture_records_new_caption_segments", () => {
   const content = createContentScript();
 
   content.observe();
@@ -104,9 +104,9 @@ test("L3_caption_capture_records_new_caption_segments", () => {
 });
 
 /**
- * verifies:REQ-L3-YT-CAPTION-CAPTURE-002
+ * verifies:REQ-L2-YT-CAPTION-CAPTURE-002
  */
-test("L3_caption_context_returns_recent_text_and_video_metadata", () => {
+test("L2_caption_context_returns_recent_text_and_video_metadata", () => {
   const content = createContentScript();
   content.window._ytStudyCompanionState.captionHistory = [
     { time: 50, text: "Old segment" },
@@ -124,9 +124,9 @@ test("L3_caption_context_returns_recent_text_and_video_metadata", () => {
 });
 
 /**
- * verifies:REQ-L3-YT-CONTEXT-RETENTION-001
+ * verifies:REQ-L2-YT-CONTEXT-RETENTION-001
  */
-test("L3_caption_history_discards_entries_older_than_five_minutes", () => {
+test("L2_caption_history_discards_entries_older_than_five_minutes", () => {
   const content = createContentScript();
   const now = Date.now();
   content.window._ytStudyCompanionState.captionHistory = [
@@ -146,9 +146,9 @@ test("L3_caption_history_discards_entries_older_than_five_minutes", () => {
 });
 
 /**
- * verifies:REQ-L3-YT-CONTEXT-RETENTION-002
+ * verifies:REQ-L2-YT-CONTEXT-RETENTION-002
  */
-test("L3_changed_video_clears_previous_caption_context", () => {
+test("L2_changed_video_clears_previous_caption_context", () => {
   const content = createContentScript();
   const state = content.window._ytStudyCompanionState;
   state.currentVideoId = "old-video";
@@ -164,10 +164,10 @@ test("L3_changed_video_clears_previous_caption_context", () => {
 });
 
 /**
- * verifies:REQ-L3-YT-CAPTION-CONTROL-001
- * verifies:REQ-L3-YT-CAPTION-CAPTURE-002
+ * verifies:REQ-L2-YT-CAPTION-CONTROL-001
+ * verifies:REQ-L2-YT-CAPTION-CAPTURE-002
  */
-test("L3_video_pause_resume_and_context_message_are_handled", async () => {
+test("L2_video_pause_resume_and_context_message_are_handled", async () => {
   const content = createContentScript();
   content.window._ytStudyCompanionState.captionHistory = [
     { time: 95, text: "Recent lesson" },

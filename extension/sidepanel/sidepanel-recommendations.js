@@ -1,5 +1,5 @@
 /**
- * implements:REQ-L3-SP-CATALOG-INITIALIZATION-001
+ * implements:REQ-L2-SP-CATALOG-INITIALIZATION-001
  */
 function normalizeRecommendationCatalog(catalog) {
   if (
@@ -69,7 +69,7 @@ function normalizeRecommendationCatalog(catalog) {
 }
 
 /**
- * implements:REQ-L3-SP-CATALOG-INITIALIZATION-001
+ * implements:REQ-L2-SP-CATALOG-INITIALIZATION-001
  */
 function mergeRecommendationCatalogs(...catalogs) {
   const playlistsById = new Map();
@@ -114,7 +114,7 @@ function mergeRecommendationCatalogs(...catalogs) {
 
 /**
  *
- * implements:REQ-L3-SP-CATALOG-DELTA-MERGE-002
+ * implements:REQ-L2-SP-CATALOG-DELTA-MERGE-002
  */
 function applyRecommendationUpdates(catalog, updates) {
   const playlists = new Map(catalog.playlists.map((item) => [item.id, item]));
@@ -134,8 +134,8 @@ function applyRecommendationUpdates(catalog, updates) {
 }
 
 /**
- * implements:REQ-L3-SP-CONTEXT-PROMPT-001
- * implements:REQ-L3-SP-CONTEXT-PROMPT-002
+ * implements:REQ-L2-SP-CONTEXT-PROMPT-001
+ * implements:REQ-L2-SP-CONTEXT-PROMPT-002
  */
 async function getCachedContextIdentity() {
   return chrome.storage.local.get([
@@ -150,8 +150,8 @@ async function getCachedContextIdentity() {
 }
 
 /**
- * implements:REQ-L3-SP-CONTEXT-PROMPT-001
- * implements:REQ-L3-SP-CONTEXT-PROMPT-002
+ * implements:REQ-L2-SP-CONTEXT-PROMPT-001
+ * implements:REQ-L2-SP-CONTEXT-PROMPT-002
  */
 async function cacheContextIdentity(identity) {
   await chrome.storage.local.set({
@@ -167,8 +167,8 @@ async function cacheContextIdentity(identity) {
 
 /**
  *
- * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
- * implements:REQ-L3-SP-CATALOG-SEARCH-001
+ * implements:REQ-L2-SP-CATALOG-HIERARCHY-001
+ * implements:REQ-L2-SP-CATALOG-SEARCH-001
  */
 function getPlaylistPath(playlistId) {
   const byId = new Map(
@@ -186,8 +186,8 @@ function getPlaylistPath(playlistId) {
 
 /**
  *
- * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
- * implements:REQ-L3-SP-CATALOG-SEARCH-001
+ * implements:REQ-L2-SP-CATALOG-HIERARCHY-001
+ * implements:REQ-L2-SP-CATALOG-SEARCH-001
  */
 function getDescendantPlaylistIds(playlistId) {
   const descendants = new Set([playlistId]);
@@ -211,7 +211,7 @@ function getDescendantPlaylistIds(playlistId) {
 /**
  *
  * renders the folder history
- * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
+ * implements:REQ-L2-SP-CATALOG-HIERARCHY-001
  */
 function renderPlaylistBreadcrumb() {
   playlistBreadcrumb.replaceChildren();
@@ -243,7 +243,7 @@ function renderPlaylistBreadcrumb() {
 
 /**
  *
- * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
+ * implements:REQ-L2-SP-CATALOG-HIERARCHY-001
  */
 function renderPlaylistFolder(playlist) {
   const button = document.createElement("button");
@@ -276,8 +276,8 @@ function renderPlaylistFolder(playlist) {
 
 /**
  *
- * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
- * implements:REQ-L3-SP-CATALOG-SEARCH-001
+ * implements:REQ-L2-SP-CATALOG-HIERARCHY-001
+ * implements:REQ-L2-SP-CATALOG-SEARCH-001
  */
 function renderRecommendationVideo(video, searching) {
   const button = document.createElement("button");
@@ -312,8 +312,8 @@ function renderRecommendationVideo(video, searching) {
 
 /**
  *
- * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
- * implements:REQ-L3-SP-CATALOG-SEARCH-001
+ * implements:REQ-L2-SP-CATALOG-HIERARCHY-001
+ * implements:REQ-L2-SP-CATALOG-SEARCH-001
  */
 function renderRecommendations() {
   const search = recommendationSearchInput.value.trim().toLowerCase();

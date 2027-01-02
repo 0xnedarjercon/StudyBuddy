@@ -1,17 +1,17 @@
-// implements:REQ-L3-AI-SOURCE-CONFIG-001
-// implements:REQ-L3-AI-SOURCE-CONFIG-003
-// implements:REQ-L3-AI-SOURCE-CONFIG-002
-// implements:REQ-L3-SP-CATALOG-INITIALIZATION-001
-// implements:REQ-L3-SP-CATALOG-HIERARCHY-001
-// implements:REQ-L3-SP-CATALOG-SEARCH-001
-// implements:REQ-L3-SP-CONTEXT-VISIBILITY-001
-// implements:REQ-L3-SP-VOICE-INPUT-001
-// implements:REQ-L3-SP-VOICE-INPUT-002
-// implements:REQ-L3-SP-VOICE-INPUT-003
-// implements:REQ-L3-AI-SOURCE-STATUS-001
+// implements:REQ-L2-AI-SOURCE-CONFIG-001
+// implements:REQ-L2-AI-SOURCE-CONFIG-003
+// implements:REQ-L2-AI-SOURCE-CONFIG-002
+// implements:REQ-L2-SP-CATALOG-INITIALIZATION-001
+// implements:REQ-L2-SP-CATALOG-HIERARCHY-001
+// implements:REQ-L2-SP-CATALOG-SEARCH-001
+// implements:REQ-L2-SP-CONTEXT-VISIBILITY-001
+// implements:REQ-L2-SP-VOICE-INPUT-001
+// implements:REQ-L2-SP-VOICE-INPUT-002
+// implements:REQ-L2-SP-VOICE-INPUT-003
+// implements:REQ-L2-AI-SOURCE-STATUS-001
 /**
  *
- * implements:REQ-L3-AI-SOURCE-CONFIG-001
+ * implements:REQ-L2-AI-SOURCE-CONFIG-001
  */
 function updateModeUI(mode) {
   tabTargetSection.style.display = mode === "tab" ? "block" : "none";
@@ -100,11 +100,11 @@ recommendationCategorySelect.addEventListener("change", renderRecommendations);
 playlistBackButton.addEventListener(
   "click",
   /**
-   * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
+   * implements:REQ-L2-SP-CATALOG-HIERARCHY-001
    */ () => {
     const current = recommendationPlaylists.find(
       /**
-       * implements:REQ-L3-SP-CATALOG-HIERARCHY-001
+       * implements:REQ-L2-SP-CATALOG-HIERARCHY-001
        */ (playlist) => playlist.id === selectedPlaylistId,
     );
     selectedPlaylistId = current?.parent_id || null;
@@ -128,7 +128,7 @@ loadRecommendations();
  *
  * Resets the active AI conversation state and saves the newly selected AI mode.
  *
- * implements:REQ-L3-AI-SOURCE-CONFIG-001
+ * implements:REQ-L2-AI-SOURCE-CONFIG-001
  */
 function handleAiModeChange() {
   aiConversationStarted = false;
@@ -166,7 +166,7 @@ apiProviderSelect.addEventListener("change", async () => {
  *
  * Saves the API key for the active provider and refreshes the AI status indicator.
  *
- * implements:REQ-L3-AI-SOURCE-CONFIG-002
+ * implements:REQ-L2-AI-SOURCE-CONFIG-002
  *
  * @returns {Promise<void>}
  */
@@ -181,7 +181,7 @@ async function handleApiKeyInput() {
  *
  * Saves the custom model name for the active provider, resets conversation state, and refreshes the indicator.
  *
- * implements:REQ-L3-AI-SOURCE-CONFIG-002
+ * implements:REQ-L2-AI-SOURCE-CONFIG-002
  *
  * @returns {Promise<void>}
  */
@@ -197,7 +197,7 @@ async function handleApiModelInput() {
  *
  * Toggles the API key input field between plain text and masked password visibility.
  *
- * implements:REQ-L3-AI-SOURCE-CONFIG-002
+ * implements:REQ-L2-AI-SOURCE-CONFIG-002
  */
 function handleShowApiKeyToggle() {
   apiKeyInput.type = showApiKeyCheckbox.checked ? "text" : "password";
@@ -207,7 +207,7 @@ function handleShowApiKeyToggle() {
  *
  * Resets the active AI conversation state and refreshes the indicator when the Ollama model changes.
  *
- * implements:REQ-L3-AI-SOURCE-CONFIG-001
+ * implements:REQ-L2-AI-SOURCE-CONFIG-001
  */
 function handleOllamaModelChange() {
   aiConversationStarted = false;
@@ -225,7 +225,7 @@ ollamaModelInput.addEventListener("change", handleOllamaModelChange);
  * Connects the active YouTube tab as the context source.
  *
  * IMPL-extension/sidepanel/sidepanel.js/bindYouTubeTab
- * implements:REQ-L3-SP-YOUTUBE-TAB-BINDING-001
+ * implements:REQ-L2-SP-YOUTUBE-TAB-BINDING-001
  *
  * Args:
  *   None.
@@ -268,7 +268,7 @@ document
  * Checks whether a URL belongs to a supported browser-based AI destination.
  *
  * IMPL-extension/sidepanel/sidepanel.js/isAiWebTab
- * implements:REQ-L3-AI-SOURCE-CONFIG-003
+ * implements:REQ-L2-AI-SOURCE-CONFIG-003
  *
  * Args:
  *   tabUrl (string): URL of the active browser tab.
@@ -319,7 +319,7 @@ function isAiWebTab(tabUrl) {
  * Saves an AI tab as the configured source and updates its connection indicator.
  *
  * IMPL-extension/sidepanel/sidepanel.js/connectAiTab
- * implements:REQ-L3-AI-SOURCE-CONFIG-003
+ * implements:REQ-L2-AI-SOURCE-CONFIG-003
  *
  * Args:
  *   tab (object): Connected browser tab.
@@ -348,7 +348,7 @@ async function connectAiTab(tab) {
  * Opens and connects a tab at the preferred AI URL after it finishes loading.
  *
  * IMPL-extension/sidepanel/sidepanel.js/createAndBindAiTab
- * implements:REQ-L3-AI-SOURCE-CONFIG-004
+ * implements:REQ-L2-AI-SOURCE-CONFIG-004
  *
  * Args:
  *   None.
@@ -373,8 +373,8 @@ async function createAndBindAiTab() {
  * Connects to the active AI tab or opens the preferred AI URL as a fallback.
  *
  * IMPL-extension/sidepanel/sidepanel.js/bindAiTab
- * implements:REQ-L3-AI-SOURCE-CONFIG-003
- * implements:REQ-L3-AI-SOURCE-CONFIG-004
+ * implements:REQ-L2-AI-SOURCE-CONFIG-003
+ * implements:REQ-L2-AI-SOURCE-CONFIG-004
  *
  * Args:
  *   None.

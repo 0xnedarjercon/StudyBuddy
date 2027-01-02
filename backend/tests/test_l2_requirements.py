@@ -59,7 +59,7 @@ def valid_update(version="1.0.0", tree=None):
 class DiagnosticsRequirementTests(unittest.TestCase):
     def test_log_endpoint_appends_structured_diagnostic_event(self):
         """TEST-BS-DIAGNOSTICS-RECEIVE-001
-        verifies:REQ-L3-BS-DIAGNOSTICS-RECEIVE-001
+        verifies:REQ-L2-BS-DIAGNOSTICS-RECEIVE-001
         """
         payload = {
             "source": "sidepanel",
@@ -92,8 +92,8 @@ class DiagnosticsRequirementTests(unittest.TestCase):
 
 class CatalogModelRequirementTests(unittest.TestCase):
     def test_catalog_models_validate_catalog_and_sync_shapes(self):
-        """TEST-L3-BS-CATALOG-MODELS-001
-        verifies:REQ-L3-BS-CATALOG-MODELS-001
+        """TEST-L2-BS-CATALOG-MODELS-001
+        verifies:REQ-L2-BS-CATALOG-MODELS-001
         """
         video = Recommendation(
             id="v1",
@@ -117,8 +117,8 @@ class CatalogModelRequirementTests(unittest.TestCase):
 
 class CatalogParsingRequirementTests(unittest.TestCase):
     def test_tree_normalization_flattens_nodes_and_rejects_bad_children(self):
-        """TEST-L3-BS-CATALOG-TREE-NORMALIZATION-001
-        verifies:REQ-L3-BS-CATALOG-TREE-NORMALIZATION-001
+        """TEST-L2-BS-CATALOG-TREE-NORMALIZATION-001
+        verifies:REQ-L2-BS-CATALOG-TREE-NORMALIZATION-001
         """
         normalized = flatten_recommendation_tree(valid_tree())
         self.assertEqual(normalized["playlists"][0]["id"], "course")
@@ -133,8 +133,8 @@ class CatalogParsingRequirementTests(unittest.TestCase):
             )
 
     def test_version_parser_accepts_supported_forms_and_resolves_snapshot_names(self):
-        """TEST-L3-BS-CATALOG-VERSION-PARSING-001
-        verifies:REQ-L3-BS-CATALOG-VERSION-PARSING-001
+        """TEST-L2-BS-CATALOG-VERSION-PARSING-001
+        verifies:REQ-L2-BS-CATALOG-VERSION-PARSING-001
         """
         self.assertEqual(parse_recommendation_version("2.4"), (2, 4, 0))
         self.assertEqual(parse_recommendation_version("2.4.6"), (2, 4, 6))
@@ -146,7 +146,7 @@ class CatalogParsingRequirementTests(unittest.TestCase):
             parse_recommendation_version("2.4.invalid")
 
     def test_version_lookup_requires_an_exact_snapshot(self):
-        """verifies:REQ-L3-BS-CATALOG-VERSION-PARSING-001"""
+        """verifies:REQ-L2-BS-CATALOG-VERSION-PARSING-001"""
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
             snapshot = base / "2_4_0_recommendations.json"
@@ -161,8 +161,8 @@ class CatalogParsingRequirementTests(unittest.TestCase):
                 self.assertIsNone(find_recommendation_version_file("2.5.0"))
 
     def test_catalog_validation_rejects_invalid_references_and_urls(self):
-        """TEST-L3-BS-CATALOG-REFERENTIAL-VALIDATION-001
-        verifies:REQ-L3-BS-CATALOG-REFERENTIAL-VALIDATION-001
+        """TEST-L2-BS-CATALOG-REFERENTIAL-VALIDATION-001
+        verifies:REQ-L2-BS-CATALOG-REFERENTIAL-VALIDATION-001
         """
         invalid_trees = [
             {
@@ -228,8 +228,8 @@ class SynchronizationRequirementTests(unittest.TestCase):
         )
 
     def test_missing_requested_snapshot_returns_full_catalog(self):
-        """TEST-L3-BS-SYNC-SNAPSHOT-FALLBACK-001
-        verifies:REQ-L3-BS-SYNC-SNAPSHOT-FALLBACK-001
+        """TEST-L2-BS-SYNC-SNAPSHOT-FALLBACK-001
+        verifies:REQ-L2-BS-SYNC-SNAPSHOT-FALLBACK-001
         """
         with tempfile.TemporaryDirectory() as directory:
             patches = self._with_catalog_paths(directory)
@@ -241,7 +241,7 @@ class SynchronizationRequirementTests(unittest.TestCase):
 
     def test_missing_version_returns_full_catalog(self):
         """TEST-backend-missing_version_returns_full_catalog
-        verifies:REQ-L3-BS-SYNC-FULL-CATALOG-001
+        verifies:REQ-L2-BS-SYNC-FULL-CATALOG-001
         """
         with tempfile.TemporaryDirectory() as directory:
             patches = self._with_catalog_paths(directory)
@@ -253,7 +253,7 @@ class SynchronizationRequirementTests(unittest.TestCase):
 
     def test_invalid_snapshot_returns_full_catalog(self):
         """TEST-backend-invalid_snapshot_returns_full_catalog
-        verifies:REQ-L3-BS-SYNC-SNAPSHOT-FALLBACK-001
+        verifies:REQ-L2-BS-SYNC-SNAPSHOT-FALLBACK-001
         """
         with tempfile.TemporaryDirectory() as directory:
             patches = self._with_catalog_paths(directory)
@@ -268,8 +268,8 @@ class SynchronizationRequirementTests(unittest.TestCase):
 
 class UpdateRequirementTests(unittest.TestCase):
     def test_update_endpoint_rejects_when_updates_are_disabled(self):
-        """TEST-L3-BS-UPDATE-ADMIN-AUTHENTICATION-001
-        verifies:REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-001
+        """TEST-L2-BS-UPDATE-ADMIN-AUTHENTICATION-001
+        verifies:REQ-L2-BS-UPDATE-ADMIN-AUTHENTICATION-001
         """
         with patch.dict(os.environ, {}, clear=True):
             with self.assertRaises(HTTPException) as error:
@@ -277,8 +277,8 @@ class UpdateRequirementTests(unittest.TestCase):
         self.assertEqual(error.exception.status_code, 503)
 
     def test_update_endpoint_rejects_an_invalid_admin_token(self):
-        """TEST-L3-BS-UPDATE-ADMIN-AUTHENTICATION-002
-        verifies:REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-002
+        """TEST-L2-BS-UPDATE-ADMIN-AUTHENTICATION-002
+        verifies:REQ-L2-BS-UPDATE-ADMIN-AUTHENTICATION-002
         """
         with patch.dict(os.environ, {"RECOMMENDATIONS_ADMIN_TOKEN": "expected"}):
             with self.assertRaises(HTTPException) as error:
@@ -286,8 +286,8 @@ class UpdateRequirementTests(unittest.TestCase):
         self.assertEqual(error.exception.status_code, 401)
 
     def test_update_endpoint_uses_constant_time_token_comparison(self):
-        """TEST-L3-BS-UPDATE-ADMIN-AUTHENTICATION-003
-        verifies:REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-003
+        """TEST-L2-BS-UPDATE-ADMIN-AUTHENTICATION-003
+        verifies:REQ-L2-BS-UPDATE-ADMIN-AUTHENTICATION-003
         """
         with tempfile.TemporaryDirectory() as directory:
             backend_directory = Path(directory)
@@ -308,8 +308,8 @@ class UpdateRequirementTests(unittest.TestCase):
         compare.assert_called_once_with("supplied", "expected")
 
     def test_update_endpoint_rejects_a_version_downgrade(self):
-        """TEST-L3-BS-UPDATE-VALIDATION-001
-        verifies:REQ-L3-BS-UPDATE-VALIDATION-001
+        """TEST-L2-BS-UPDATE-VALIDATION-001
+        verifies:REQ-L2-BS-UPDATE-VALIDATION-001
         """
         with tempfile.TemporaryDirectory() as directory:
             backend_directory = Path(directory)
@@ -334,8 +334,8 @@ class UpdateRequirementTests(unittest.TestCase):
         self.assertEqual(error.exception.status_code, 409)
 
     def test_update_endpoint_preserves_content_for_an_existing_version(self):
-        """TEST-L3-BS-UPDATE-VALIDATION-002
-        verifies:REQ-L3-BS-UPDATE-VALIDATION-002
+        """TEST-L2-BS-UPDATE-VALIDATION-002
+        verifies:REQ-L2-BS-UPDATE-VALIDATION-002
         """
         with tempfile.TemporaryDirectory() as directory:
             backend_directory = Path(directory)
@@ -362,8 +362,8 @@ class UpdateRequirementTests(unittest.TestCase):
         self.assertEqual(error.exception.status_code, 409)
 
     def test_atomic_json_write_replaces_the_target_with_complete_json(self):
-        """TEST-L3-BS-UPDATE-ATOMIC-WRITE-001
-        verifies:REQ-L3-BS-UPDATE-ATOMIC-WRITE-001
+        """TEST-L2-BS-UPDATE-ATOMIC-WRITE-001
+        verifies:REQ-L2-BS-UPDATE-ATOMIC-WRITE-001
         """
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / "catalog.json"

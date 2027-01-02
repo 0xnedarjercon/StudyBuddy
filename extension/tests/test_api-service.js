@@ -47,11 +47,11 @@ function successfulJsonResponse(payload) {
 }
 
 /**
- * verifies:REQ-L3-AI-API-PROVIDERS-001
- * verifies:REQ-L3-AI-API-PROVIDERS-004
- * verifies:REQ-L3-BG-RUNTIME-DISPATCH-003
- * verifies:REQ-L3-SP-CHAT-RENDERING-001
- * verifies:REQ-L3-SP-CHAT-RENDERING-003
+ * verifies:REQ-L2-AI-API-PROVIDERS-001
+ * verifies:REQ-L2-AI-API-PROVIDERS-004
+ * verifies:REQ-L2-BG-RUNTIME-DISPATCH-003
+ * verifies:REQ-L2-SP-CHAT-RENDERING-001
+ * verifies:REQ-L2-SP-CHAT-RENDERING-003
  */
 test("OpenAI_and_Grok_use_compatible_chat-completion_APIs", /**
  *
@@ -114,9 +114,9 @@ test("OpenAI_and_Grok_use_compatible_chat-completion_APIs", /**
 });
 
 /**
- * verifies:REQ-L3-AI-API-PROVIDERS-004
- * verifies:REQ-L3-SP-CHAT-RENDERING-001
- * verifies:REQ-L3-SP-CHAT-RENDERING-003
+ * verifies:REQ-L2-AI-API-PROVIDERS-004
+ * verifies:REQ-L2-SP-CHAT-RENDERING-001
+ * verifies:REQ-L2-SP-CHAT-RENDERING-003
  */
 test("Anthropic_sends_its_Messages_API_format_and_displays_returned_text", /**
  * TEST-CE-CHT-001
@@ -161,9 +161,9 @@ test("Anthropic_sends_its_Messages_API_format_and_displays_returned_text", /**
 });
 
 /**
- * verifies:REQ-L3-AI-API-PROVIDERS-004
- * verifies:REQ-L3-SP-CHAT-RENDERING-001
- * verifies:REQ-L3-SP-CHAT-RENDERING-003
+ * verifies:REQ-L2-AI-API-PROVIDERS-004
+ * verifies:REQ-L2-SP-CHAT-RENDERING-001
+ * verifies:REQ-L2-SP-CHAT-RENDERING-003
  */
 test("Google_Gemini_sends_contents_and_displays_candidate_text", /**
  * TEST-CE-CHT-001

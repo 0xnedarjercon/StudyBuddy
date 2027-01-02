@@ -1,8 +1,8 @@
 /**
  *
- * implements:REQ-L3-AI-BROWSER-INJECTION-001
- * implements:REQ-L3-AI-BROWSER-INJECTION-002
- * implements:REQ-L3-AI-BROWSER-INJECTION-003
+ * implements:REQ-L2-AI-BROWSER-INJECTION-001
+ * implements:REQ-L2-AI-BROWSER-INJECTION-002
+ * implements:REQ-L2-AI-BROWSER-INJECTION-003
  */
 function injectPromptOnly(promptText, tabTitle) {
   const log = (message, data = null) => {

@@ -13,16 +13,7 @@ def parse_requirements(docs_dir: Path) -> list[dict]:
         if rst_file.name in EXCLUDE_FILES:
             continue
 
-        # Infer requirement level from the filename.
-        level = (
-            "L1"
-            if "L1" in rst_file.name
-            else (
-                "L2"
-                if "L2" in rst_file.name
-                else "L3" if "L3" in rst_file.name else "OTHER"
-            )
-        )
+        level = "L1" if "_L1_" in rst_file.name else "L2" if "_L2_" in rst_file.name else "OTHER"
 
         lines = rst_file.read_text(encoding="utf-8", errors="ignore").splitlines()
         current_req = None

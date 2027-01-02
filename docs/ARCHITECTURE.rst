@@ -15,7 +15,7 @@ StudyBuddy Architecture
         Worker->>AI: Dispatch request
         AI-->>Worker: Stream response
         Worker-->>Panel: Render response
-        Note over Panel,YouTube: L3: REQ-L3-YT-CAPTION-CAPTURE-001 / REQ-L3-SP-CONTEXT-PROMPT-001<br/>REQ-L3-SP-PAUSE-SUBMISSION-001 / REQ-L3-SP-CHAT-RENDERING-001
+        Note over Panel,YouTube: L2: REQ-L2-YT-CAPTION-CAPTURE-001 / REQ-L2-SP-CONTEXT-PROMPT-001<br/>REQ-L2-SP-PAUSE-SUBMISSION-001 / REQ-L2-SP-CHAT-RENDERING-001
 
 
 .. mermaid::
@@ -34,7 +34,7 @@ StudyBuddy Architecture
         Panel->>Worker: Return to video
         Panel->>Panel: Clear question prompt
         Worker->>YouTube: Activate bound tab
-        Note over Panel,BrowserAI: L3: REQ-L3-AI-BROWSER-INJECTION-001 / REQ-L3-BG-TAB-CONTROL-001<br/>REQ-L3-SP-QUESTION-CLEAR-001
+        Note over Panel,BrowserAI: L2: REQ-L2-AI-BROWSER-INJECTION-001 / REQ-L2-BG-TAB-CONTROL-001<br/>REQ-L2-SP-QUESTION-CLEAR-001
 
 
 .. mermaid::
@@ -48,7 +48,7 @@ StudyBuddy Architecture
         Worker->>Provider: Send provider request
         Provider-->>Worker: Stream or return text
         Worker-->>Panel: Deliver normalized response
-        Note over Worker,Provider: L3: REQ-L3-BG-RUNTIME-DISPATCH-001 / REQ-L3-AI-API-PROVIDERS-001<br/>REQ-L3-AI-OLLAMA-001
+        Note over Worker,Provider: L2: REQ-L2-BG-RUNTIME-DISPATCH-001 / REQ-L2-AI-API-PROVIDERS-001<br/>REQ-L2-AI-OLLAMA-001
 
 
 .. mermaid::
@@ -63,7 +63,7 @@ StudyBuddy Architecture
         API-->>Panel: Return full catalog or delta
         Panel->>Storage: Merge and persist updates
         Panel-->>Panel: Render catalog
-        Note over Panel,API: L3: REQ-L3-SP-CATALOG-INITIALIZATION-001 / REQ-L3-SP-CATALOG-DELTA-MERGE-001<br/>REQ-L3-BS-SYNC-FULL-CATALOG-001 / REQ-L3-BS-SYNC-EMPTY-CATALOG-001<br/>REQ-L3-BS-SYNC-MINOR-DELTA-001
+        Note over Panel,API: L2: REQ-L2-SP-CATALOG-INITIALIZATION-001 / REQ-L2-SP-CATALOG-DELTA-MERGE-001<br/>REQ-L2-BS-SYNC-FULL-CATALOG-001 / REQ-L2-BS-SYNC-EMPTY-CATALOG-001<br/>REQ-L2-BS-SYNC-MINOR-DELTA-001
 
 
 .. mermaid::
@@ -79,7 +79,7 @@ StudyBuddy Architecture
         Validator-->>API: Accept valid update
         API->>Files: Atomically write current and versioned catalogs
         API-->>Admin: Return update result
-        Note over API,Files: L3: REQ-L3-BS-UPDATE-ADMIN-AUTHENTICATION-001<br/>REQ-L3-BS-UPDATE-VALIDATION-001 / REQ-L3-BS-UPDATE-ATOMIC-WRITE-001
+        Note over API,Files: L2: REQ-L2-BS-UPDATE-ADMIN-AUTHENTICATION-001<br/>REQ-L2-BS-UPDATE-VALIDATION-001 / REQ-L2-BS-UPDATE-ATOMIC-WRITE-001
 
 
 .. mermaid::
@@ -93,7 +93,7 @@ StudyBuddy Architecture
         Panel->>Storage: Read and persist preferences
         User->>Speech: Start voice input
         Speech-->>Panel: Append recognized transcript
-        Note over Panel,Storage: L3: REQ-L3-SP-LOOKBACK-PERSISTENCE-001 / REQ-L3-SP-AI-PREFERENCE-PERSISTENCE-001<br/>REQ-L3-SP-AI-URL-PERSISTENCE-001 / REQ-L3-SP-CONTEXT-VISIBILITY-001<br/>REQ-L3-SP-VOICE-INPUT-001
+        Note over Panel,Storage: L2: REQ-L2-SP-LOOKBACK-PERSISTENCE-001 / REQ-L2-SP-AI-PREFERENCE-PERSISTENCE-001<br/>REQ-L2-SP-AI-URL-PERSISTENCE-001 / REQ-L2-SP-CONTEXT-VISIBILITY-001<br/>REQ-L2-SP-VOICE-INPUT-001
 
 
 .. mermaid::
@@ -105,7 +105,7 @@ StudyBuddy Architecture
         participant Log as Diagnostic Log
         Extension->>API: Send non-production metadata
         API->>Log: Record method, path, status, size, duration
-        Note over Extension,Log: L3: REQ-L3-SP-DIAGNOSTICS-001 / REQ-L3-BS-HTTP-LOGGING-001
+        Note over Extension,Log: L2: REQ-L2-SP-DIAGNOSTICS-001 / REQ-L2-BS-HTTP-LOGGING-001
 
 
 .. mermaid::
@@ -120,5 +120,5 @@ StudyBuddy Architecture
         Panel->>API: Submit question, timestamp, response, policy
         API->>Store: Validate and persist allowed fields
         API-->>Panel: Return acceptance or rejection
-        Note over Panel,Store: L3: REQ-L3-SP-RESPONSE-CONSENT-001 / REQ-L3-SP-RESPONSE-PAYLOAD-001<br/>REQ-L3-BS-STORAGE-FIELD-VALIDATION-001 / REQ-L3-BS-STORAGE-CONSENT-CHECK-001<br/>REQ-L3-BS-STORAGE-PRIVACY-PERSISTENCE-001
+        Note over Panel,Store: L2: REQ-L2-SP-RESPONSE-CONSENT-001 / REQ-L2-SP-RESPONSE-PAYLOAD-001<br/>REQ-L2-BS-STORAGE-FIELD-VALIDATION-001 / REQ-L2-BS-STORAGE-CONSENT-CHECK-001<br/>REQ-L2-BS-STORAGE-PRIVACY-PERSISTENCE-001
 
